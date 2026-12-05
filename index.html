@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цасан Фото Бүхээг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, cozy, a little retro
+   IDEA: a mall photobooth; two people far apart share one printed strip
+   PICTURE: live camera in a lace frame, then the strip dropping from a dispenser
+   COLOUR and TYPE: warm paper cream, ink black, one holly red; Onest 900 + Onest (Mongolian Cyrillic: Ө Ү)
+   LAYOUT: copy left, booth right; stacks title → booth → controls on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4e9db,#1a1513);--ink:light-dark(#1b1712,#f4e9db);--mut:light-dark(#76685a,#b5a796);--red:#b3262d;--paper:light-dark(#fffaf2,#2a221e);--line:light-dark(#e3d3bf,#3d322c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:100svh}
+.brand{font-size:13px;color:var(--mut)}
+.star{width:48px;height:48px;margin:16px 0 6px;fill:var(--ink)}
+h1{font:900 clamp(42px,6.4vw,76px)/.98 Onest,system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 16px;text-transform:uppercase}
+h1 span{display:block}
+.lead{max-width:36ch;color:var(--mut);margin:0 0 18px}
+.invite{display:none;background:var(--red);color:#fff;border-radius:14px;padding:14px 18px;margin:0 0 18px;font-weight:600}
+.modes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.modes button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:700;font-size:14px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.name{display:none;margin-bottom:16px}
+.name label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.name input{width:min(100%,280px);min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px}
+.dots{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;font:700 12px/1 Onest;font-style:normal}
+.dots i.on{background:var(--ink);color:var(--bg)}.dots i.now{border-color:var(--red)}
+.dots b{width:8px}
+.btn{min-height:48px;padding:0 26px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:12px;max-width:40ch}
+.resume{display:none;background:none;border:0;color:var(--ink);text-decoration:underline;padding:10px 0;font-size:14px}
+</style>
+<main class="wrap" id="intro">
+<section>
+  <div class="brand">цасан фото бүхээг · 2026</div>
+  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6 5.4 21.5l1.7-7.4-5.6-5 7.4-.7z"/></svg>
+  <h1 id="h1"><span>2 хүн</span><span>4 поз</span><span>1 тууз</span></h1>
+  <div class="invite" id="invite"></div>
+  <p class="lead" id="lead">Хосоороо: та 4 зураг аваад найздаа холбоос илгээнэ. Найз тань мөн 4 зураг авахад хоёулаа нэг туузан дээр зэрэгцэж гарна.</p>
+  <div class="modes" id="modes">
+    <button id="mPair" aria-pressed="true">Хосоороо · 4 поз</button>
+    <button id="mSolo" aria-pressed="false">Ганцаараа · 8 поз</button>
+  </div>
+  <div class="name" id="nameBox"><label for="name">Таны нэр (туузан дээр гарна)</label><input id="name" maxlength="16" placeholder="Жишээ нь: Анар" autocomplete="given-name"></div>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="go">Эхлэх ★</button>
+  <button class="resume" id="resume">Сүүлийн урилгаа харах →</button>
+  <p class="note" id="note">Камерын зөвшөөрөл асуухад «Allow» дарна уу.</p>
+</section>
+<style>
+.booth{position:relative;justify-self:center;width:min(100%,460px)}
+.lace{padding:22px;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -30px rgba(40,20,10,.45);background-image:radial-gradient(circle,var(--line) 2px,transparent 2.5px);background-size:14px 14px}
+.cam{position:relative;aspect-ratio:4/5;background:#222;overflow:hidden;border:6px solid var(--paper)}
+.cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.cam video{transform:scaleX(-1)}
+.cnt{position:absolute;top:10px;right:12px;color:#fff;font:700 14px Onest;text-shadow:0 1px 4px #000}
+.idle{position:absolute;inset:0;display:grid;place-items:center;color:#cfc4b6;text-align:center;padding:24px;font-size:15px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .5s ease-out}@keyframes fl{0%{opacity:1}to{opacity:0}}
+.pose{font:800 clamp(20px,3vw,26px)/1.15 Onest,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-align:center;margin:16px 0 10px;min-height:1.2em}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.manual{display:none;margin-top:14px;text-align:center}
+</style>
+<section class="booth" aria-label="Фото бүхээг">
+  <div class="lace"><div class="cam">
+    <div class="idle" id="idle">Эхлэх товчийг дарахад<br>камер энд гарч ирнэ</div>
+    <video id="vid" playsinline muted hidden></video><img id="prev" alt="" hidden>
+    <div class="cnt" id="cnt"></div><div class="flash" id="flash"></div>
+  </div></div>
+  <div class="pose" id="pose">Бэлэн үү?</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="manual" id="manual"><button class="btn" id="snap">Зураг авах</button><input type="file" id="file" accept="image/*" capture="user" hidden></div>
+</section>
+</main>
+
+<style>
+.out{display:none;max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);min-height:100svh;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,64px);align-items:center}
+.out.show{display:grid}
+.out h2{font:900 clamp(32px,4.6vw,52px)/1.02 Onest,system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.send{display:none;margin-top:24px;padding:18px;border-radius:16px;background:var(--paper);border:2px solid var(--line);max-width:460px}
+.send h3{margin:0 0 6px;font-size:18px}
+.send p{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.link{display:flex;gap:8px}
+.link input{flex:1;min-height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.status{margin-top:12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+.status.done i{background:#2f8f4e;animation:none}
+@keyframes pulse{50%{opacity:.25}}
+.disp{width:min(86vw,380px);justify-self:center;position:relative}
+.top{height:40px;margin:0 6%;background:var(--paper);border-radius:10px 10px 4px 4px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.top i{width:38%;height:6px;background:var(--ink);border-radius:9px}
+.rods{position:relative;margin:0 12%;padding:26px 8% 0;overflow:hidden}
+.rods::before,.rods::after{content:"";position:absolute;top:0;bottom:0;width:6px;border-radius:3px;background:linear-gradient(90deg,#bdb3a8,#f3ede6,#bdb3a8)}
+.rods::before{left:0}.rods::after{right:0}
+.rods img{display:block;width:100%;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transform:translateY(-104%) rotate(-1.5deg);animation:drop 2.4s cubic-bezier(.2,.7,.2,1) .3s forwards}
+@keyframes drop{to{transform:rotate(-1.5deg)}}
+.tray{height:54px;background:var(--paper);border-radius:4px 4px 12px 12px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
+@media(max-width:760px){.wrap,.out{grid-template-columns:minmax(0,1fr);min-height:0}h1 span{display:inline}h1 span+span::before{content:" "}}
+</style>
+<section class="out" id="out">
+  <div>
+    <h2 id="outT">Таны тууз бэлэн!</h2>
+    <p class="lead" id="outP">Утсан дээр зургийг удаан дараад хадгална. Компьютер дээр «Татах» товчийг дарна.</p>
+    <div class="acts">
+      <a class="btn" id="dl" download="photobooth.png" href="#">Татах</a>
+      <button class="btn ghost" id="again">Дахин авах</button>
+    </div>
+    <div class="send" id="send">
+      <h3>Найздаа илгээх</h3>
+      <p id="sendP">Энэ холбоосыг илгээгээрэй. Найз тань нээгээд 4 зураг авахад баруун талын хоосон зай дүүрнэ.</p>
+      <div class="link"><input id="link" readonly aria-label="Урилгын холбоос"><button class="btn" id="copy">Хуулах</button></div>
+      <div class="status" id="status"><i></i><span id="statusT">Найзыгаа хүлээж байна…</span></div>
+      <div class="acts"><button class="btn ghost" id="turn">Хажууд байгаа бол: ээлжээр авах</button></div>
+    </div>
+  </div>
+  <div class="disp">
+    <div class="top"><i></i></div>
+    <div class="rods"><img id="strip" alt="Хар цагаан фото тууз"></div>
+    <div class="tray"></div>
+  </div>
+</section>
+
+<script>
+{
+const BASE="https://claude.ai/artifact/1q6HkZgKtCKyjTEJyPMN1j";
+const SOLO=["Том инээмсэглэл","Ичимхий харц","Хоёр гар хацар дээр","Нүд ирмэх","Гайхсан царай","Үнсэлт илгээх","Хажуу тийш хар","Чангаар инээ"];
+const PAIR=["Гараараа хагас зүрх","Уурласан царай","Хацраа дарж тэнэг царай","Хажуу тийшээ ичингүй харц"];
+const HOLD=2600,CW=300,CH=375,$=id=>document.getElementById(id);
+const vid=$("vid"),bar=$("bar"),pose=$("pose"),flash=$("flash");
+let mode="pair",role="host",host=null,mine=[],total=4,busy=false,stream=null,camOK=null;
+let db=null,uid=null,dlApi=null,mySid=null,unsub=null,lastBlob=null;
+
+const sid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const myName=()=>($("name").value.trim()||"Би").slice(0,16);
+const poses=()=>mode=="solo"?SOLO:PAIR;
+
+function drawDots(){total=poses().length;
+  $("dots").innerHTML=Array.from({length:total},(_,i)=>(total==8&&i==4?"<b></b>":"")+`<i class="${i<mine.length?"on":i==mine.length&&busy?"now":""}">${i<mine.length?"★":""}</i>`).join("");
+  $("cnt").textContent=busy?`${Math.min(mine.length+1,total)}/${total}`:""}
+function setMode(m){mode=m;$("mPair").setAttribute("aria-pressed",m=="pair");$("mSolo").setAttribute("aria-pressed",m=="solo");
+  $("nameBox").style.display=m=="pair"?"block":"none";
+  $("h1").innerHTML=m=="pair"?"<span>2 хүн</span><span>4 поз</span><span>1 тууз</span>":"<span>8 поз</span><span>8 секунд</span><span>2 багана</span>";
+  if(role=="host")$("lead").textContent=m=="pair"?"Хосоороо: та 4 зураг аваад найздаа холбоос илгээнэ. Найз тань мөн 4 зураг авахад хоёулаа нэг туузан дээр зэрэгцэж гарна.":"Поз бүрт нэг зураг. Зурвас дүүрэхэд флаш асна. Үнэгүй, хэдэн ч удаа хамаагүй.";
+  drawDots()}
+$("mPair").onclick=()=>setMode("pair");$("mSolo").onclick=()=>setMode("solo");
+setMode("pair");
+
+const fill=ms=>new Promise(r=>{bar.style.transition="none";bar.style.width="0";bar.offsetWidth;bar.style.transition=`width ${ms}ms linear`;bar.style.width="100%";setTimeout(r,ms)});
+const doFlash=()=>{flash.classList.remove("go");flash.offsetWidth;flash.classList.add("go")};
+
+// crop to 4:5, black & white with grain → small jpeg data URL
+function frame(src,sw,sh,mirror){
+  const c=document.createElement("canvas");c.width=CW;c.height=CH;const x=c.getContext("2d");
+  const s=Math.max(CW/sw,CH/sh),dw=sw*s,dh=sh*s;
+  if(mirror){x.translate(CW,0);x.scale(-1,1)}
+  x.drawImage(src,(CW-dw)/2,(CH-dh)/2,dw,dh);x.setTransform(1,0,0,1,0,0);
+  const d=x.getImageData(0,0,CW,CH),p=d.data;
+  for(let i=0;i<p.length;i+=4){let g=.3*p[i]+.59*p[i+1]+.11*p[i+2];g=(g-128)*1.18+136+(Math.random()-.5)*14;p[i]=p[i+1]=p[i+2]=g}
+  x.putImageData(d,0,0);return c.toDataURL("image/jpeg",.78)}
+
+let fileWait=null;
+$("snap").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f||!fileWait)return;const im=new Image();
+  im.onload=()=>{const u=frame(im,im.naturalWidth,im.naturalHeight,false);URL.revokeObjectURL(im.src);e.target.value="";const r=fileWait;fileWait=null;r(u)};
+  im.src=URL.createObjectURL(f)};
+
+async function openCam(){
+  if(camOK===false)return false;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280}},audio:false});
+    vid.srcObject=stream;vid.hidden=false;await vid.play();camOK=true;return true}catch(e){camOK=false;return false}}
+
+async function capture(){
+  const P=poses();mine=[];busy=true;drawDots();$("go").disabled=true;$("idle").hidden=true;$("prev").hidden=true;
+  scrollTo({top:document.querySelector(".booth").offsetTop-10,behavior:"smooth"});
+  const live=await openCam();
+  if(live){pose.textContent="Бэлдээрэй…";await fill(1500)}
+  else{$("manual").style.display="block";$("idle").hidden=false;$("idle").innerHTML="Энэ хуудсанд шууд камер нээгдсэнгүй.<br>Поз бүрт доорх товчоор зураг аваарай.";$("note").textContent="Утсан дээр «Зураг авах» дарахад камер нээгдэнэ."}
+  for(let i=0;i<P.length;i++){
+    pose.textContent=P[i];drawDots();
+    let u;
+    if(live){await fill(HOLD);u=frame(vid,vid.videoWidth,vid.videoHeight,true)}
+    else{u=await new Promise(r=>fileWait=r);$("idle").hidden=true;$("prev").src=u;$("prev").hidden=false;bar.style.transition="width .3s";bar.style.width=((i+1)/P.length*100)+"%"}
+    doFlash();mine.push(u);drawDots();if(live)await sleep(450);
+  }
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  vid.hidden=true;$("manual").style.display="none";busy=false;$("go").disabled=false;drawDots();return mine.slice()}
+
+const load=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+function heart(x,cx,cy,s){x.beginPath();x.moveTo(cx,cy+s*.42);x.bezierCurveTo(cx-s*1.05,cy-s*.15,cx-s*.5,cy-s*.95,cx,cy-s*.42);x.bezierCurveTo(cx+s*.5,cy-s*.95,cx+s*1.05,cy-s*.15,cx,cy+s*.42);
+  x.fillStyle="#d1242f";x.fill();x.lineWidth=3;x.strokeStyle="#8e1219";x.stroke();x.beginPath();x.ellipse(cx-s*.32,cy-s*.36,s*.1,s*.06,-.6,0,7);x.fillStyle="rgba(255,255,255,.55)";x.fill()}
+function starO(x,cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}x.closePath();x.fillStyle="#fff";x.fill();x.lineWidth=2;x.strokeStyle="#1b1712";x.stroke()}
+
+// one strip: 4 rows, left column + right column (null = waiting)
+async function buildStrip(L,R,caption){
+  const pad=22,gap=4,rg=12,foot=86,W=pad*2+CW*2+gap,H=pad+4*CH+3*rg+foot;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fffdf8";x.fillRect(0,0,W,H);
+  try{await Promise.all([document.fonts.load("900 30px Onest"),document.fonts.load("500 15px Onest")])}catch(e){}
+  const li=await Promise.all(L.map(load)),ri=R?await Promise.all(R.map(load)):null;
+  for(let k=0;k<4;k++){const y=pad+k*(CH+rg);
+    x.drawImage(li[k],pad,y,CW,CH);
+    if(ri)x.drawImage(ri[k],pad+CW+gap,y,CW,CH);
+    else{x.fillStyle="#ece6dd";x.fillRect(pad+CW+gap,y,CW,CH);x.fillStyle="#b3a898";x.font="900 64px Onest, sans-serif";x.textAlign="center";x.fillText("?",pad+CW+gap+CW/2,y+CH/2+22)}}
+  heart(x,pad+CW+gap/2,pad+CH*.56,66);
+  starO(x,W-pad-6,pad+2*(CH+rg)+CH-8,16);
+  x.fillStyle="#1b1712";x.textAlign="center";x.font="900 30px Onest, sans-serif";x.fillText(caption,W/2,H-foot+46);
+  x.font="500 15px Onest, sans-serif";x.fillStyle="#76685a";
+  x.fillText(new Date().toLocaleDateString("mn-MN",{year:"numeric",month:"2-digit",day:"2-digit"})+" · цасан бүхээг",W/2,H-foot+72);
+  const url=c.toDataURL("image/png");c.toBlob(b=>{lastBlob=b},"image/png");return url}
+
+async function show(L,R,caption){
+  const url=await buildStrip(L,R,caption);const img=$("strip");img.src=url;$("dl").href=url;
+  img.style.animation="none";img.offsetWidth;img.style.animation="";
+  $("intro").style.display="none";$("out").classList.add("show");scrollTo(0,0)}
+
+function setStatus(done,t){$("status").className="status"+(done?" done":"");$("statusT").textContent=t}
+
+// partner arrives → fill the right column
+function waitPartner(L,name,s){
+  if(unsub)unsub();if(!db)return;
+  unsub=db.collection("halves").where("pair","==",s).limit(1).onSnapshot(async q=>{
+    if(q.empty)return;const d=q.docs[0].data()||{};
+    if(!Array.isArray(d.photos)||d.photos.length<4||!d.photos.every(p=>typeof p=="string"&&p.startsWith("data:image/")))return;
+    const pn=String(d.name||"Найз").slice(0,16);
+    await show(L,d.photos.slice(0,4),`${name} ♥ ${pn}`);
+    $("outT").textContent="Хоёулаа нэг туузан дээр!";setStatus(true,`${pn} зургаа авлаа!`);$("turn").style.display="none"},()=>{})}
+
+async function start(){
+  const shots=await capture();
+  if(mode=="solo"){$("send").style.display="none";$("outT").textContent="Таны тууз бэлэн!";await show(shots.slice(0,4),shots.slice(4,8),"★ ЦАСАН БҮХЭЭГ ★");return}
+  const me=myName();
+  if(role=="guest"){
+    await show(host.photos,shots,`${host.name} ♥ ${me}`);$("send").style.display="none";$("outT").textContent="Хоёулаа нэг туузан дээр!";
+    try{await db.doc("halves/"+uid).set({sid:sid(),name:me,photos:shots,pair:host.sid,ts:Date.now()});
+      $("outP").textContent=`${host.name} хуудсаа нээхэд энэ тууз автоматаар гарч ирнэ. Та ч бас хадгалж аваарай.`}
+    catch(e){$("outP").textContent=`Туузыг ${host.name} руу автоматаар илгээж чадсангүй. «Татах» дарж хадгалаад өөрөө илгээгээрэй.`}
+    return}
+  // host
+  await show(shots,null,`${me} ♥ ?`);$("outT").textContent="Одоо найздаа илгээ!";
+  $("outP").textContent="Таны тал бэлэн. Баруун талыг найз тань бөглөнө.";$("send").style.display="block";$("turn").style.display="";
+  $("turn").onclick=async()=>{if(unsub)unsub();$("out").classList.remove("show");$("intro").style.display="";const sh2=await capture();
+    await show(shots,sh2,`${me} ♥ ${me=="Би"?"Чи":"Найз"}`);$("outT").textContent="Хоёулаа нэг туузан дээр!";$("send").style.display="none"};
+  if(!db||!uid){$("link").value="";$("sendP").textContent="Найз руу илгээх нь Claude дээр нээгдсэн, нэвтэрсэн үед л ажиллана. Хажууд байгаа бол ээлжээр аваарай.";setStatus(false,"Холбогдоогүй");return}
+  mySid=sid();setStatus(false,"Хадгалж байна…");
+  try{await db.doc("halves/"+uid).set({sid:mySid,name:me,photos:shots,ts:Date.now()});
+    $("link").value=BASE+"#booth-"+mySid;setStatus(false,"Найзыгаа хүлээж байна…");waitPartner(shots,me,mySid)}
+  catch(e){setStatus(false,"Хадгалж чадсангүй. Дахин оролдоно уу.")}}
+
+$("go").onclick=start;
+$("copy").onclick=async()=>{const v=$("link").value;if(!v)return;
+  try{await navigator.clipboard.writeText(v);$("copy").textContent="Хуулсан ✓"}catch(e){$("link").select();$("copy").textContent="Сонгосон"}
+  setTimeout(()=>$("copy").textContent="Хуулах",2000)};
+$("dl").onclick=async e=>{if(!dlApi||!lastBlob)return;e.preventDefault();try{await dlApi.save({filename:"photobooth.png",data:lastBlob})}catch(err){}};
+$("again").onclick=()=>{if(unsub){unsub();unsub=null}$("out").classList.remove("show");$("intro").style.display="";mine=[];bar.style.width="0";pose.textContent="Бэлэн үү?";
+  $("prev").hidden=true;$("idle").hidden=false;$("idle").innerHTML="Эхлэх товчийг дарахад<br>камер энд гарч ирнэ";
+  if(role=="guest"){role="host";host=null;$("invite").style.display="none";$("modes").style.display="";setMode("pair")}drawDots()};
+
+// platform features (only inside Claude)
+const inv=(location.hash.match(/^#booth-([a-z0-9]{6,16})$/)||[])[1];
+if(inv)$("note").textContent="Урилгыг ачаалж байна…";
+(async()=>{
+  if(!(window.claude&&claude.use)){if(inv)$("note").textContent="Урилгыг зөвхөн Claude дээр нээх боломжтой.";return}
+  claude.use("downloads").then(d=>{dlApi=d}).catch(()=>{});
+  const [d,u]=await Promise.all([claude.use("db").catch(()=>null),claude.use("user").catch(()=>null)]);
+  db=d;try{uid=u?await u.id():null}catch(e){uid=null}
+  if(!db){if(inv)$("note").textContent="Урилгыг харахын тулд Claude-д нэвтэрнэ үү.";return}
+  if(inv){
+    try{const q=await db.collection("halves").where("sid","==",inv).limit(1).get();
+      const h=q.empty?null:q.docs[0].data();
+      if(!h||!Array.isArray(h.photos)||h.photos.length<4||!h.photos.every(p=>typeof p=="string"&&p.startsWith("data:image/"))){$("note").textContent="Урилга олдсонгүй. Холбоосоо шалгаарай.";return}
+      host={sid:inv,name:String(h.name||"Найз").slice(0,16),photos:h.photos.slice(0,4)};role="guest";setMode("pair");
+      $("modes").style.display="none";$("invite").style.display="block";$("invite").textContent=`${host.name} таныг фото бүхээгт урьж байна ♥`;
+      $("lead").textContent=`4 поз аваарай. Таны зураг ${host.name}-ийн зурагтай зэрэгцэж нэг туузан дээр гарна.`;$("note").textContent="Камерын зөвшөөрөл асуухад «Allow» дарна уу."}
+    catch(e){$("note").textContent="Урилгыг ачаалж чадсангүй."}
+    return}
+  // host coming back: offer their latest invite
+  if(uid){try{const s=await db.doc("halves/"+uid).get();const h=s.exists?s.data():null;
+    if(h&&!h.pair&&typeof h.sid=="string"&&Array.isArray(h.photos)&&h.photos.length>=4){
+      $("resume").style.display="block";
+      $("resume").onclick=async()=>{const nm=String(h.name||"Би").slice(0,16),L=h.photos.slice(0,4);
+        await show(L,null,`${nm} ♥ ?`);$("outT").textContent="Таны урилга";$("outP").textContent="Найз тань зургаа авахад энд гарч ирнэ.";
+        $("send").style.display="block";$("turn").style.display="none";$("link").value=BASE+"#booth-"+h.sid;setStatus(false,"Найзыгаа хүлээж байна…");waitPartner(L,nm,h.sid)}}}catch(e){}}
+})();
+}
+</script>
+</body>
+</html>
