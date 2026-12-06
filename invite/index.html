@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Болзооны урилга</title>
+<meta name="description" content="Чамд зориулсан урилга ирлээ. Нээж үзээрэй 💌">
+<meta property="og:title" content="Чамд урилга ирлээ 💌">
+<meta property="og:description" content="Нээж үзээд хариугаа өгөөрэй.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful
+   IDEA: a little 3D picnic world built just for one person
+   PICTURE: full-screen three.js scene; the question floats on a blush card
+   COLOUR and TYPE: blush paper, plum ink, rose accent, gold; Lobster + Onest
+   LAYOUT: scene fills the screen, cards sit at the bottom on phones */
+:root{--paper:#fff1ea;--ink:#1a1025;--rose:#ff3468;--rose2:#ff6b8f;--plum:#3a1f5d;--gold:#ffb238;--mut:#7d6878}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd9e2;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+.ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+.card{pointer-events:auto;width:min(100%,440px);background:rgba(255,241,234,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;padding:22px 20px;box-shadow:0 24px 60px rgba(58,31,93,.25),inset 0 0 0 1px rgba(255,255,255,.7);animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.card[hidden]{display:none}
+.from{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.q{font:400 clamp(30px,8.5vw,40px)/1.12 Lobster,cursive;color:var(--plum);margin:6px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative;min-height:56px}
+#btnRow{min-height:96px;align-items:flex-start}
+.yes,.no,.btn{border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:700;font-size:16px}
+.yes,.btn{background:linear-gradient(#ff5a83,var(--rose));color:#fff;box-shadow:0 8px 20px rgba(255,52,104,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s}
+.no{background:#fff;color:var(--plum);box-shadow:0 4px 12px rgba(58,31,93,.12);transition:transform .25s}
+.no.run{position:absolute;transition:left .25s,top .25s}
+.yes{position:relative;z-index:2}
+.ghost{background:none;border:2px solid var(--plum);color:var(--plum);border-radius:999px;min-height:48px;padding:0 20px;font-weight:700}
+.det{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:8px}
+.det li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;font-size:15px}
+.det b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.msg{font-style:italic;color:var(--plum)}
+.mark{position:fixed;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:3;font-size:11px;font-weight:600;color:rgba(58,31,93,.6);pointer-events:auto;text-decoration:none}
+.tag{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--plum);white-space:nowrap;pointer-events:none}
+</style>
+<div class="tag" id="tag" hidden></div>
+<a class="mark" id="mark" href="/" hidden></a>
+
+<div class="ui">
+  <!-- recipient: the question -->
+  <section class="card" id="ask" hidden>
+    <div class="from" id="askFrom"></div>
+    <h1 class="q" id="askQ"></h1>
+    <div class="row" id="btnRow"><button class="yes" id="yes">Тийм 💗</button><button class="no" id="no">Үгүй</button></div>
+  </section>
+
+  <!-- recipient: after yes -->
+  <section class="card" id="done" hidden>
+    <div class="from">Уулзалт тохиролцлоо</div>
+    <h2 class="q" id="doneQ">Яй! 🥰</h2>
+    <ul class="det" id="det"></ul>
+    <div class="row"><button class="btn" id="reply">Хариу илгээх 💌</button><button class="ghost" id="ics">📅 Календарьт</button></div>
+  </section>
+
+<style>
+.make{max-height:min(58svh,720px);overflow:auto;overscroll-behavior:contain}
+.make h1{font:400 30px/1.1 Lobster,cursive;color:var(--plum);margin:0 0 4px}
+.make p.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.f input,.f textarea{width:100%;min-height:46px;border:1.5px solid #f0d6cf;border-radius:14px;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink)}
+.f textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #f0d6cf;background:#fff;color:var(--plum);font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.out{margin-top:12px;display:none}
+.out.show{display:block}
+.link{display:flex;gap:8px}
+.link input{flex:1;min-height:46px;border:1.5px solid #f0d6cf;border-radius:14px;padding:0 12px;font-size:14px;background:#fff}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+</style>
+  <!-- creator -->
+  <section class="card make" id="make" hidden>
+    <h1>Болзоонд урих 💌</h1>
+    <p class="sub">Бөглөөд холбоосоо илгээгээрэй. Дээрх 3D дүр зураг таны сонголтоор өөрчлөгдөнө.</p>
+    <div class="two">
+      <div class="f"><label for="fFrom">Таны нэр</label><input id="fFrom" maxlength="20" placeholder="Болд"></div>
+      <div class="f"><label for="fTo">Түүний нэр</label><input id="fTo" maxlength="20" placeholder="Анар"></div>
+    </div>
+    <div class="f"><label>Болзооны санаа</label><div class="chips" id="ideas"></div></div>
+    <div class="two">
+      <div class="f"><label for="fDate">Өдөр</label><input id="fDate" type="date"></div>
+      <div class="f"><label for="fTime">Цаг</label><input id="fTime" type="time" value="18:00"></div>
+    </div>
+    <div class="f"><label for="fPlace">Газар</label><input id="fPlace" maxlength="60" placeholder="Жишээ нь: Зайсан, Богд хааны парк"></div>
+    <div class="f"><label for="fMsg">Захидал (заавал биш)</label><textarea id="fMsg" maxlength="220" placeholder="Чамтай хамт байхад өдөр бүр баяр шиг санагддаг…"></textarea></div>
+    <div class="f"><label>Загвар</label><div class="chips" id="themes"></div><p class="hint" id="premNote"></p></div>
+    <div class="row"><button class="btn" id="create">Холбоос үүсгэх ✨</button><button class="ghost" id="preview">Урьдчилж харах</button></div>
+    <div class="out" id="out">
+      <div class="link"><input id="linkOut" readonly aria-label="Урилгын холбоос"><button class="btn" id="copy" style="padding:0 18px">Хуулах</button></div>
+      <p class="hint">Энэ холбоосыг Instagram, Messenger-ээр илгээгээрэй. Таны мэдээлэл холбоос дотроо л хадгалагдана.</p>
+    </div>
+  </section>
+</div>
+
+<style>
+.paybox{position:fixed;inset:0;z-index:100;background:rgba(26,16,37,.6);display:grid;place-items:center;padding:16px}
+.paybox[hidden],.paybox [hidden]{display:none!important}
+.paycard{position:relative;width:min(100%,400px);background:var(--paper);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.paycard h3{font:800 32px Onest;margin:2px 0}
+.paycard p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.payx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:18px;color:var(--ink)}
+#payQR{width:min(210px,64vw);aspect-ratio:1;display:block;margin:6px auto 10px;background:#fff;border-radius:12px;padding:8px}
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:10px}
+.banks a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1.5px solid #f0d6cf;border-radius:12px;color:var(--ink);text-decoration:none;font-size:11px}
+.banks img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+</style>
+<div class="paybox" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="paycard">
+    <button class="payx" id="payX" aria-label="Хаах">✕</button>
+    <div class="from">Премиум загвар · QPay</div>
+    <h3 id="payT"></h3><p id="payP"></p>
+    <img id="payQR" alt="QPay төлбөрийн QR код" hidden>
+    <div class="banks" id="banks"></div>
+    <p id="payS" style="font-weight:600;color:var(--ink)"></p>
+    <button class="btn" id="payDemo" hidden>Демо: төлсөн болгох</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const BRAND="Photobooth";
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ── content ──
+const IDEAS={
+  picnic:{n:"🧺 Пикник",q:"надтай пикникт гарах уу?"},
+  coffee:{n:"☕ Кофе",q:"надтай кофе уух уу?"},
+  movie:{n:"🍿 Кино",q:"надтай кино үзэх үү?"},
+  dinner:{n:"🕯️ Оройн хоол",q:"надтай оройн хоол идэх үү?"},
+  walk:{n:"🌙 Алхалт",q:"надтай салхинд гарч алхах уу?"}};
+const THEMES={
+  day:{n:"☀️ Өдөр",sky:["#ffc6d6","#fff1e6"],ground:"#b8dc9c",leaf:"#7fbf7a",blanket:["#ff6b8f","#fff6ef"],fog:"#ffe4ea",night:false},
+  sakura:{n:"🌸 Цэцэг",sky:["#ffd3e2","#fff7fa"],ground:"#cfe8b8",leaf:"#f7a8c6",blanket:["#ffffff","#ffd0de"],fog:"#ffeef3",night:false,petals:true},
+  night:{n:"🌙 Шөнө",sky:["#0f1236","#3b2a63"],ground:"#2f4a3d",leaf:"#3f6b52",blanket:["#ffb238","#3a1f5d"],fog:"#1f1b45",night:true}};
+const PREMIUM=["sakura","night"];
+const DAYS=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
+
+// ── invite data lives in the link (#d=…), so no server is needed to share it ──
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>{try{const j=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));return j&&typeof j=="object"?j:null}catch(e){return null}};
+const clean=(v,n)=>String(v??"").replace(/[\u0000-\u001f]/g," ").slice(0,n).trim();
+function readInvite(){const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);if(!m)return null;const j=dec(m[1]);if(!j)return null;
+  return{from:clean(j.f,20),to:clean(j.t,20),idea:IDEAS[j.i]?j.i:"picnic",date:/^\d{4}-\d{2}-\d{2}$/.test(j.d)?j.d:"",time:/^\d{2}:\d{2}$/.test(j.h)?j.h:"",place:clean(j.p,60),msg:clean(j.m,220),theme:THEMES[j.s]?j.s:"day",pro:!!j.x}}
+const fmtDate=d=>{if(!d)return"";const [y,m,dd]=d.split("-").map(Number),w=new Date(y,m-1,dd).getDay();return `${y} оны ${m} сарын ${dd}, ${DAYS[w]} гараг`};
+
+// ── 3D world ──
+const canvas=$("gl"),renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,200);
+const hemi=new THREE.HemisphereLight(0xffffff,0xb59ab0,.9),sun=new THREE.DirectionalLight(0xfff0e0,.9);
+sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});
+scene.add(hemi,sun);
+let world=new THREE.Group();scene.add(world);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:0},o));
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o};
+function grad(a,b){const c=document.createElement("canvas");c.width=4;c.height=256;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+function checker(a,b){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?a:b;x.fillRect(i*32,j*32,32,32)}
+  x.globalAlpha=.18;x.fillStyle="#fff";for(let i=0;i<8;i++){x.fillRect(i*32+14,0,4,256);x.fillRect(0,i*32+14,256,4)}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function heartGeo(depth=.25){const s=new THREE.Shape(),x=0,y=0;s.moveTo(x+5,y+5);s.bezierCurveTo(x+5,y+5,x+4,y,x,y);s.bezierCurveTo(x-6,y,x-6,y+7,x-6,y+7);s.bezierCurveTo(x-6,y+11,x-3,y+15.4,x+5,y+19);
+  s.bezierCurveTo(x+12,y+15.4,x+16,y+11,x+16,y+7);s.bezierCurveTo(x+16,y+7,x+16,y,x+10,y);s.bezierCurveTo(x+7,y,x+5,y+5,x+5,y+5);
+  const g=new THREE.ExtrudeGeometry(s,{depth:depth*20,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:1.2,bevelThickness:1.2,curveSegments:16});g.center();g.rotateZ(Math.PI);g.scale(.05,.05,.05);return g}
+const HEART=heartGeo();
+
+function tree(leaf,x,z,s){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.08*s,.12*s,.8*s,8),mat("#8a5a3c"),0,.4*s,0));
+  [[0,1.1,.75],[0,1.6,.58],[0,2,.4]].forEach(([a,b,r])=>g.add(mesh(new THREE.IcosahedronGeometry(r*s,1),mat(leaf,{flatShading:true}),a,b*s,0)));g.position.set(x,0,z);return g}
+function prop(idea,T){const g=new THREE.Group();
+  if(idea=="picnic"){const b=mesh(new THREE.BoxGeometry(.7,.42,.48),mat("#c48a52"),-.35,.24,-.2);g.add(b);
+    const h=mesh(new THREE.TorusGeometry(.26,.035,8,24,Math.PI),mat("#9c6a3c"),-.35,.45,-.2);g.add(h);
+    const lid=mesh(new THREE.BoxGeometry(.74,.06,.52),mat("#b07a46"),-.35,.47,-.2);g.add(lid);
+    g.add(mesh(new THREE.CylinderGeometry(.28,.28,.03,32),mat("#ffffff"),.45,.03,.25));
+    for(let i=0;i<7;i++){const a=i/7*6.28;g.add(mesh(new THREE.SphereGeometry(.06,12,10),mat("#e8334f",{roughness:.4}),.45+Math.cos(a)*.13,.08,.25+Math.sin(a)*.13))}
+    const bot=mesh(new THREE.CylinderGeometry(.07,.08,.5,16),mat("#5a1f3a",{roughness:.3}),.2,.25,-.45);g.add(bot)}
+  if(idea=="coffee"){[[-.3,0],[.35,.1]].forEach(([x,z])=>{g.add(mesh(new THREE.CylinderGeometry(.16,.13,.3,24),mat("#ffffff",{roughness:.4}),x,.15,z));
+      g.add(mesh(new THREE.TorusGeometry(.08,.025,8,16),mat("#ffffff"),x+.18,.16,z));g.add(mesh(new THREE.CylinderGeometry(.14,.14,.01,24),mat("#6b3e26"),x,.29,z))});
+    const cake=mesh(new THREE.CylinderGeometry(.22,.22,.18,3,1,false,0,Math.PI*2/3),mat("#ffd6e0"),0,.1,-.45);g.add(cake);g.add(mesh(new THREE.SphereGeometry(.05,10,8),mat("#e8334f"),.05,.22,-.42))}
+  if(idea=="movie"){const box=mesh(new THREE.CylinderGeometry(.3,.22,.6,6),mat("#ffffff"),0,.3,-.15);g.add(box);
+    for(let i=0;i<3;i++)g.add(mesh(new THREE.CylinderGeometry(.302,.222,.6,6,1,true,i*2.1,.5),mat("#e8334f",{side:THREE.DoubleSide}),0,.3,-.15));
+    for(let i=0;i<16;i++)g.add(mesh(new THREE.IcosahedronGeometry(.07,0),mat("#fff3c4",{flatShading:true}),(Math.random()-.5)*.4,.62+Math.random()*.12,-.15+(Math.random()-.5)*.4));
+    [[.45,.2,.3],[.6,.25,-.1]].forEach(([x,z,r])=>{const t=mesh(new THREE.BoxGeometry(.4,.01,.2),mat(T.night?"#ffb238":"#ffd166"),x,.02,z);t.rotation.y=r;g.add(t)})}
+  if(idea=="dinner"){[[-.35,0],[.35,0]].forEach(([x,z])=>{g.add(mesh(new THREE.CylinderGeometry(.24,.24,.03,32),mat("#ffffff"),x,.02,z+.2));
+      const pts=[];for(let i=0;i<=10;i++){const t=i/10;pts.push(new THREE.Vector2(t<.4?.02:.02+Math.sin((t-.4)/.6*Math.PI*.55)*.09,t*.42))}
+      g.add(mesh(new THREE.LatheGeometry(pts,20),mat("#ffffff",{transparent:true,opacity:.55,roughness:.1}),x,0,z-.25))});
+    [-.1,.1].forEach((x,i)=>{g.add(mesh(new THREE.CylinderGeometry(.05,.05,.32+i*.08,16),mat("#fff4e0"),x,.16+i*.04,-.05));
+      const f=mesh(new THREE.ConeGeometry(.035,.1,12),new THREE.MeshBasicMaterial({color:0xffc45a}),x,.37+i*.08,-.05);f.userData.flame=true;g.add(f);
+      const l=new THREE.PointLight(0xffb060,.6,3);l.position.set(x,.45,-.05);g.add(l)})}
+  if(idea=="walk"){g.add(mesh(new THREE.CylinderGeometry(.04,.06,2.2,10),mat("#2d2a35",{metalness:.4}),.9,1.1,-.6));
+    const lamp=mesh(new THREE.SphereGeometry(.16,20,16),new THREE.MeshBasicMaterial({color:0xfff0c4}),.9,2.25,-.6);g.add(lamp);
+    const pl=new THREE.PointLight(0xffd9a0,1,6);pl.position.set(.9,2.2,-.6);g.add(pl);
+    const bench=new THREE.Group();bench.add(mesh(new THREE.BoxGeometry(1.2,.06,.35),mat("#a06a42"),0,.42,0));bench.add(mesh(new THREE.BoxGeometry(1.2,.3,.05),mat("#a06a42"),0,.68,-.16));
+    [-.5,.5].forEach(x=>bench.add(mesh(new THREE.BoxGeometry(.06,.42,.3),mat("#2d2a35"),x,.21,0)));bench.position.set(-.2,0,-.35);g.add(bench)}
+  return g}
+
+let hearts=[],petals=null,flies=null,balloon=null,flames=[],burst=[];
+function build(themeKey,idea){
+  scene.remove(world);world=new THREE.Group();scene.add(world);hearts=[];flames=[];burst=[];
+  const T=THEMES[themeKey];scene.background=grad(...T.sky);scene.fog=new THREE.Fog(T.fog,14,34);
+  hemi.intensity=T.night?.45:.95;sun.intensity=T.night?.25:.9;sun.color.set(T.night?0x9aa6ff:0xfff0e0);
+  const ground=mesh(new THREE.CircleGeometry(18,64),mat(T.ground));ground.rotation.x=-Math.PI/2;ground.castShadow=false;world.add(ground);
+  for(let i=0;i<5;i++){const h=mesh(new THREE.SphereGeometry(3+Math.random()*2,24,16),mat(T.ground));h.scale.y=.35;const a=i/5*6.28+.4;h.position.set(Math.cos(a)*11,-.4,Math.sin(a)*11);world.add(h)}
+  const bl=mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshStandardMaterial({map:checker(...T.blanket),roughness:.95}));bl.rotation.x=-Math.PI/2;bl.position.y=.005;bl.castShadow=false;world.add(bl);
+  const p=prop(idea,T);world.add(p);p.traverse(o=>{if(o.userData.flame)flames.push(o)});
+  for(let i=0;i<14;i++){const a=i/14*6.28+Math.random()*.3,r=12.8+Math.random()*2.4;world.add(tree(T.leaf,Math.cos(a)*r,Math.sin(a)*r,1.6+Math.random()*.9))}
+  for(let i=0;i<3;i++){const a=2.2+i*.9,r=3.6;world.add(tree(T.leaf,Math.cos(a)*r,Math.sin(a)*r,.55))}
+  const fl=["#ff8fab","#ffd166","#ffffff","#c9a7ff"];for(let i=0;i<40;i++){const a=Math.random()*6.28,r=1.8+Math.random()*3;world.add(mesh(new THREE.SphereGeometry(.05,8,6),mat(fl[i%4]),Math.cos(a)*r,.05,Math.sin(a)*r))}
+  for(let i=0;i<7;i++){const h=mesh(HEART,mat(i%2?"#ff3468":"#ff8fab",{roughness:.35,emissive:T.night?0x551122:0x000000}));const a=i/7*6.28;h.scale.setScalar(.55);h.position.set(Math.cos(a)*2.6,1.3+Math.random()*1.2,Math.sin(a)*2.6);
+    h.userData={y:h.position.y,ph:Math.random()*6,sp:.6+Math.random()*.6};h.castShadow=false;world.add(h);hearts.push(h)}
+  balloon=mesh(HEART,mat("#ff3468",{roughness:.25}));balloon.scale.setScalar(1.5);balloon.position.set(1.05,2.6,-.7);world.add(balloon);
+  const str=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(1.05,2.1,-.7),new THREE.Vector3(.95,1,-.68),new THREE.Vector3(.8,.02,-.6)]),new THREE.LineBasicMaterial({color:0xffffff}));world.add(str);
+  petals=null;flies=null;
+  if(T.petals||T.night){const n=T.night?120:180,g=new THREE.BufferGeometry(),pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=Math.random()*7;pos[i*3+2]=(Math.random()-.5)*16}
+    g.setAttribute("position",new THREE.BufferAttribute(pos,3));const m=new THREE.PointsMaterial({color:T.night?0xfff1a8:0xffb3cb,size:T.night?.09:.12,transparent:true,opacity:.95,depthWrite:false,blending:T.night?THREE.AdditiveBlending:THREE.NormalBlending});
+    const pts=new THREE.Points(g,m);world.add(pts);if(T.night)flies=pts;else petals=pts}
+  if(T.night){const g=new THREE.BufferGeometry(),n=300,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*6.28,e=.15+Math.random()*1.2,r=40;pos[i*3]=Math.cos(a)*Math.cos(e)*r;pos[i*3+1]=Math.sin(e)*r;pos[i*3+2]=Math.sin(a)*Math.cos(e)*r}
+    g.setAttribute("position",new THREE.BufferAttribute(pos,3));world.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.25,fog:false})))}}
+
+// ── camera: intro fly-in, slow orbit, drag to look around ──
+let ang=.6,tilt=0,drag=null,t0=performance.now(),yesAt=0;
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,a:ang}});
+addEventListener("pointermove",e=>{if(drag)ang=drag.a-(e.clientX-drag.x)*.006});
+addEventListener("pointerup",()=>drag=null);
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+const ease=t=>1-Math.pow(1-Math.min(1,t),3);
+function frame(now){const t=(now-t0)/1000,k=RM?1:ease(t/2.6);
+  if(!drag&&!RM)ang+=.0015;
+  const portrait=camera.aspect<1,dist=(portrait?11.5:8)+(1-k)*14,h=(portrait?6.2:4)+(1-k)*8;
+  camera.position.set(Math.sin(ang)*dist,h,Math.cos(ang)*dist);camera.lookAt(0,portrait?-1.6:.6,0);
+  for(const h2 of hearts){h2.position.y=h2.userData.y+Math.sin(t*h2.userData.sp+h2.userData.ph)*.18;h2.rotation.y=t*.6+h2.userData.ph}
+  if(balloon){balloon.rotation.y=Math.sin(t*.8)*.4;balloon.position.y=2.6+Math.sin(t*1.1)*.06}
+  for(const f of flames){f.scale.y=1+Math.sin(t*18+f.position.x*9)*.15}
+  const P=petals||flies;if(P&&!RM){const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i);
+      if(petals){y-=.012;a.setX(i,a.getX(i)+Math.sin(t+i)*.004);if(y<0)y=7}else{y+=Math.sin(t*1.3+i)*.004;a.setX(i,a.getX(i)+Math.cos(t*.7+i)*.003)}a.setY(i,y)}a.needsUpdate=true;
+    if(flies)flies.material.opacity=.6+Math.sin(t*3)*.35}
+  for(let i=burst.length-1;i>=0;i--){const b=burst[i];b.userData.v.y-=.0025;b.position.add(b.userData.v);b.rotation.y+=.08;b.userData.life--;if(b.userData.life<=0){world.remove(b);burst.splice(i,1)}}
+  renderer.render(scene,camera);requestAnimationFrame(frame)}
+function celebrate(){if(RM)return;for(let i=0;i<70;i++){const h=mesh(HEART,mat(["#ff3468","#ff8fab","#ffb238","#ffffff"][i%4],{roughness:.4}));h.scale.setScalar(.4+Math.random()*.7);
+  h.position.set((Math.random()-.5)*.6,.4,(Math.random()-.5)*.6);h.userData={v:new THREE.Vector3((Math.random()-.5)*.09,.09+Math.random()*.08,(Math.random()-.5)*.09),life:140+Math.random()*60};h.castShadow=false;world.add(h);burst.push(h)}}
+
+// ── recipient flow ──
+function showInvite(I,isPreview){build(I.theme,I.idea);$("make").hidden=true;$("done").hidden=true;$("ask").hidden=false;
+  $("tag").hidden=false;$("tag").textContent=isPreview?"👀 Урьдчилсан харагдац · дахин дарж засна":`💌 ${I.from||"Нэгэн хүн"}-аас урилга`;
+  $("askFrom").textContent=I.to?`Хайрт ${I.to},`:"Сайн уу,";$("askQ").textContent=(I.to?"":"")+IDEAS[I.idea].q.charAt(0).toUpperCase()+IDEAS[I.idea].q.slice(1);
+  $("mark").hidden=I.pro;$("mark").textContent=`💌 ${BRAND}-аар хийсэн`;
+  let tries=0;const no=$("no"),yes=$("yes"),row=$("btnRow");no.className="no";no.style.left=no.style.top="";no.textContent="Үгүй";yes.style.transform="";
+  const dodge=e=>{if(e)e.preventDefault();tries++;const r=row.getBoundingClientRect(),bw=no.offsetWidth,bh=no.offsetHeight;no.classList.add("run");
+    const y=yes.getBoundingClientRect(),yl=y.left-r.left,yr=y.right-r.left;let L=0,Tp=0;for(let k=0;k<20;k++){L=Math.random()*Math.max(0,r.width-bw);Tp=Math.random()*46-6;if(L>yr+12||L+bw<yl-12||Tp>y.height+8)break}no.style.left=L+"px";no.style.top=Tp+"px";yes.style.transform=`scale(${Math.min(1.6,1+tries*.12)})`;
+    no.textContent=["Үгүй","Итгэлтэй юу? 🥺","Дахиад бод 😢","Боломжгүй ээ 🙈","Тийм гэж дар 💗"][Math.min(4,tries)]};
+  no.onpointerenter=e=>{if(e.pointerType=="mouse")dodge()};no.onclick=dodge;
+  yes.onclick=()=>{celebrate();setTimeout(()=>showDone(I,isPreview),RM?0:900)};
+  $("tag").onclick=null;if(isPreview){$("tag").style.pointerEvents="auto";$("tag").onclick=()=>{$("tag").style.pointerEvents="";openMaker()}}}
+function showDone(I,isPreview){$("ask").hidden=true;$("done").hidden=false;$("doneQ").textContent=`Яй! ${I.from?I.from+" баяртай байх болно":"Уулзъя"} 🥰`;
+  const items=[["📅","Өдөр",fmtDate(I.date)],["🕖","Цаг",I.time],["📍","Газар",I.place],["💌","Захидал",I.msg]].filter(x=>x[2]);
+  const ul=$("det");ul.innerHTML="";for(const [ic,l,v] of items){const li=document.createElement("li");const s=document.createElement("span");s.textContent=ic;const d=document.createElement("div");const b=document.createElement("b");b.textContent=l;const tx=document.createElement("span");tx.textContent=v;if(l=="Захидал")tx.className="msg";d.append(b,tx);li.append(s,d);ul.append(li)}
+  $("ics").hidden=!I.date;
+  $("reply").onclick=async()=>{const txt=`Тийм ээ! 💗 ${I.date?fmtDate(I.date)+" ":""}${I.time?I.time+"-д ":""}уулзъя${I.place?", "+I.place:""} 🥰`;
+    try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);$("reply").textContent="Хуулсан ✓ Түүнд илгээгээрэй"}}catch(e){}};
+  $("ics").onclick=()=>{if(!I.date)return;const d=I.date.replace(/-/g,""),tm=(I.time||"18:00").replace(":","")+"00",[hh,mm]=(I.time||"18:00").split(":").map(Number),end=String((hh+2)%24).padStart(2,"0")+String(mm).padStart(2,"0")+"00";
+    const esc=s=>s.replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g," ");
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+BRAND+"//Invite//MN","BEGIN:VEVENT","UID:"+Date.now()+"@invite","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+tm,"DTEND:"+d+"T"+end,
+      "SUMMARY:"+esc((IDEAS[I.idea].n.split(" ").slice(1).join(" ")||"Болзоо")+" 💗 "+(I.from||"")),"LOCATION:"+esc(I.place||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="bolzoo.ics";document.body.append(a);a.click();a.remove()}}
+
+// ── creator ──
+let sel={idea:"picnic",theme:"day"};
+let pay={mode:"off",price:0,hours:24};
+const unlocked=()=>{try{return +localStorage.getItem("pb-unlock")>Date.now()}catch(e){return false}};
+const locked=t=>pay.mode!=="off"&&PREMIUM.includes(t)&&!unlocked();
+function chips(){
+  $("ideas").innerHTML=Object.entries(IDEAS).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==sel.idea}">${v.n}</button>`).join("");
+  $("themes").innerHTML=Object.entries(THEMES).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==sel.theme}">${v.n}${locked(k)?" 🔒":""}</button>`).join("");
+  $("premNote").textContent=pay.mode!=="off"&&!unlocked()?`🔒 Премиум загвар: ${pay.price.toLocaleString("en-US")}₮ · ${pay.hours} цаг. Усан тэмдэггүй болно.`:(unlocked()?"✓ Премиум нээлттэй, усан тэмдэггүй":"")}
+$("ideas").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel.idea=b.dataset.k;chips();build(sel.theme,sel.idea)};
+$("themes").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel.theme=b.dataset.k;chips();build(sel.theme,sel.idea)};
+function gather(){return{f:clean($("fFrom").value,20),t:clean($("fTo").value,20),i:sel.idea,d:$("fDate").value,h:$("fTime").value,p:clean($("fPlace").value,60),m:clean($("fMsg").value,220),s:sel.theme,x:unlocked()?1:0}}
+function openMaker(){$("ask").hidden=true;$("done").hidden=true;$("tag").hidden=true;$("mark").hidden=true;$("make").hidden=false;build(sel.theme,sel.idea);chips()}
+$("preview").onclick=()=>{const g=gather();showInvite(readInviteFrom(g),true)};
+const readInviteFrom=g=>({from:g.f,to:g.t,idea:g.i,date:g.d,time:g.h,place:g.p,msg:g.m,theme:g.s,pro:!!g.x});
+$("create").onclick=()=>{const go=()=>{const g=gather();if(!g.t){$("fTo").focus();$("fTo").placeholder="Түүний нэрийг бичнэ үү";return}
+    const url=location.origin+location.pathname+"#d="+enc(g);$("linkOut").value=url;$("out").classList.add("show");$("out").scrollIntoView({behavior:"smooth",block:"nearest"})};
+  locked(sel.theme)?openPay(go):go()};
+$("copy").onclick=async()=>{const v=$("linkOut").value;try{if(navigator.share&&/Mobi|iPhone|Android/i.test(navigator.userAgent))await navigator.share({url:v,text:"Чамд урилга ирлээ 💌"});else{await navigator.clipboard.writeText(v);$("copy").textContent="Хуулсан ✓"}}catch(e){$("linkOut").select()}};
+{const d=new Date(Date.now()+3*864e5);$("fDate").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+
+// ── QPay (shared with the photobooth: one unlock opens premium everywhere on this site) ──
+fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.mode=="string"){pay={mode:j.mode,price:+j.price||0,hours:+j.hours||24};chips()}}).catch(()=>{});
+let payTimer=null,payDone=null,payInv=null;
+async function checkPay(id,sim){try{const r=await fetch(`/api/qpay/check?id=${encodeURIComponent(id)}${sim?"&simulate=1":""}`,{cache:"no-store"});const j=await r.json();
+  if(j.paid){clearInterval(payTimer);payInv=null;try{localStorage.setItem("pb-unlock",String(Date.now()+pay.hours*3600e3))}catch(e){}$("payS").textContent="Төлбөр амжилттай ✓";chips();
+    setTimeout(()=>{$("pay").hidden=true;const d=payDone;payDone=null;if(d)d()},900)}}catch(e){}}
+async function openPay(done){payDone=done;$("pay").hidden=false;$("payT").textContent=`${pay.price.toLocaleString("en-US")}₮`;$("payP").textContent=`${pay.hours} цагийн турш премиум загварууд, усан тэмдэггүй урилга.`;
+  $("payQR").hidden=true;$("banks").innerHTML="";$("payDemo").hidden=true;$("payS").textContent="Нэхэмжлэх үүсгэж байна…";
+  try{const r=await fetch("/api/qpay/invoice",{method:"POST"});const j=await r.json();if(!r.ok||!j.invoice_id)throw 0;payInv=j.invoice_id;
+    if(j.demo){$("payS").textContent="Демо горим: жинхэнэ мөнгө татагдахгүй.";$("payDemo").hidden=false;$("payDemo").onclick=()=>checkPay(j.invoice_id,true);return}
+    if(j.qr_image&&/^[A-Za-z0-9+/=]+$/.test(j.qr_image)){$("payQR").src="data:image/png;base64,"+j.qr_image;$("payQR").hidden=false}
+    for(const u of (j.urls||[])){if(!u.link||/^\s*(javascript|data):/i.test(u.link))continue;const a=document.createElement("a");a.href=u.link;if(/^https:\/\//.test(u.logo)){const im=document.createElement("img");im.src=u.logo;im.alt="";a.append(im)}const sp=document.createElement("span");sp.textContent=u.name;a.append(sp);$("banks").append(a)}
+    $("payS").textContent="QR уншуулах эсвэл банкаа сонгоно уу.";const s0=Date.now();clearInterval(payTimer);
+    payTimer=setInterval(()=>{if(Date.now()-s0>15*60e3){clearInterval(payTimer);$("payS").textContent="Хугацаа дууслаа. Дахин оролдоно уу.";return}checkPay(j.invoice_id,false)},3000)}
+  catch(e){$("payS").textContent="Төлбөрийн систем түр ажиллахгүй байна."}}
+$("payX").onclick=()=>{clearInterval(payTimer);payInv=null;$("pay").hidden=true};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&payInv&&!$("pay").hidden)checkPay(payInv,false)});
+
+// ── start ──
+const I=readInvite();
+if(I)showInvite(I,false);else openMaker();
+addEventListener("hashchange",()=>{const J=readInvite();if(J)showInvite(J,false)});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
