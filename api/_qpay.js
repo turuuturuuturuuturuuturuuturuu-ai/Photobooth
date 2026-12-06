@@ -3,7 +3,14 @@ const BASE = (process.env.QPAY_BASE_URL || "https://merchant-sandbox.qpay.mn").r
 const USER = process.env.QPAY_USERNAME || "";
 const PASS = process.env.QPAY_PASSWORD || "";
 const INVOICE_CODE = process.env.QPAY_INVOICE_CODE || "";
-const PRICE = Math.max(100, parseInt(process.env.PRICE_MNT || "3000", 10) || 3000);   // ₮ per unlock
+const num = (v, d) => Math.max(100, parseInt(v || String(d), 10) || d);
+// ₮ prices per product — change them in Vercel → Settings → Environment Variables
+const PRICES = {
+  premium: num(process.env.PRICE_MNT, 3000),        // premium frames / themes (24h unlock)
+  lace: num(process.env.PRICE_LACE_MNT, 29000),     // one wedding invitation website
+};
+const PRICE = PRICES.premium;
+const NAMES = { premium: "Премиум загвар", lace: "Хуримын урилга (Lace)" };
 const HOURS = Math.max(1, parseInt(process.env.UNLOCK_HOURS || "24", 10) || 24);       // how long premium stays open
 
 const hasCreds = () => !!(USER && PASS && INVOICE_CODE);
@@ -40,7 +47,13 @@ async function qpay(path, body, method = "POST") {
   return j;
 }
 
+// Signs a paid invitation so its link shows without the demo banner. Verify through /api/verify.
+const crypto = require("crypto");
+const SECRET = process.env.SIGN_SECRET || PASS || "demo-only-secret";
+const sign = data => crypto.createHmac("sha256", SECRET).update(String(data)).digest("base64url").slice(0, 24);
+const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+
 const send = (res, code, obj) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(obj)); };
 const validId = id => typeof id === "string" && /^[A-Za-z0-9_-]{6,80}$/.test(id);
 
-module.exports = { BASE, INVOICE_CODE, PRICE, HOURS, mode, qpay, send, validId };
+module.exports = { BASE, INVOICE_CODE, PRICE, PRICES, NAMES, HOURS, mode, qpay, send, validId, sign, same };
