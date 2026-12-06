@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Хуримын урилга · Lace</title>
+<meta name="description" content="Танд хуримын урилга ирлээ. Нээж үзээрэй.">
+<meta property="og:title" content="Хуримын урилга 💌">
+<meta property="og:description" content="Нээж үзээд хариугаа өгөөрэй.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, elegant, warm
+   IDEA: a printed lace invitation in a wax-sealed envelope that opens into a living page
+   PICTURE: burgundy envelope + cream lace card; then a scroll of lace-edged sections
+   COLOUR and TYPE: burgundy, cream, antique gold; Cormorant Garamond + Onest
+   LAYOUT: one centred column, 440px card width, sections reveal as you scroll */
+:root{--wine:#5c1622;--wine2:#7a1f2e;--cream:#f7efe1;--paper:#fbf6ec;--ink:#2a1a17;--gold:#b8955a;--mut:#7d6a5f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wine);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#7a2433,transparent 60%),radial-gradient(ellipse at 50% 100%,#3f0d16,transparent 60%),var(--wine)}
+.bg::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.banner{position:sticky;top:0;z-index:40;background:#1d0a0e;color:#f3dfae;text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.02em}
+.banner a{color:#fff}
+.banner[hidden]{display:none}
+</style>
+<div class="bg" aria-hidden="true"></div>
+<div class="banner" id="banner" hidden></div>
+
+<!-- ── envelope intro ── -->
+<style>
+.env{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:inherit;padding:20px;transition:opacity .9s ease .9s,visibility 0s 1.8s}
+.env.open{opacity:0;visibility:hidden}
+.env[hidden]{display:none}
+.envbox{position:relative;width:min(86vw,360px);aspect-ratio:1.4;perspective:900px;cursor:pointer;border:0;background:none;padding:0}
+.envback,.envfront,.flap,.peek{position:absolute;left:0;right:0}
+.envback{inset:0;background:linear-gradient(#6d1b28,#4c111b);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.peek{left:6%;right:6%;top:8%;height:84%;background:var(--paper);border-radius:4px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .45s;display:grid;place-items:center;text-align:center;padding:10px}
+.peek .serif{font-size:clamp(24px,7vw,30px);font-style:italic;color:var(--wine)}
+.envfront{inset:0;z-index:2;background:linear-gradient(160deg,#7f2231,#651826);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border-radius:6px;pointer-events:none;box-shadow:inset 0 -20px 30px rgba(0,0,0,.15)}
+.flap{top:0;height:56%;transform-origin:top;transition:transform .8s cubic-bezier(.6,0,.3,1);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#85283a,#6a1a27);z-index:3;border-radius:6px 6px 0 0}
+.seal{position:absolute;left:50%;top:56%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:4;border-radius:50%;display:grid;place-items:center;color:#f3dfae;font:italic 600 22px 'Cormorant Garamond',serif;
+  background:radial-gradient(circle at 35% 30%,#b8323f,#7c141f 60%,#5a0d16);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.12),inset 0 0 0 7px rgba(243,223,174,.25);transition:opacity .4s,transform .4s}
+.envbox.open .flap{transform:rotateX(180deg);z-index:1}
+.envbox.open .seal{opacity:0;transform:scale(.6)}
+.envbox.open .peek{transform:translateY(-62%)}
+.tapnote{margin-top:22px;color:#f3dfae;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-align:center;animation:pulse 2s ease-in-out infinite}
+.envto{color:#f3dfae;text-align:center;margin-bottom:22px}
+.envto .serif{font-size:28px;font-style:italic}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+<div class="env" id="env" hidden>
+  <div>
+    <div class="envto"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8">Танд урилга ирлээ</div><div class="serif" id="envNames"></div></div>
+    <button class="envbox" id="envbox" aria-label="Урилгыг нээх">
+      <div class="envback"></div>
+      <div class="peek"><div class="serif" id="peekNames"></div></div>
+      <div class="envfront"></div>
+      <div class="flap"></div>
+      <div class="seal" id="seal"></div>
+    </button>
+    <div class="tapnote">Нээхийн тулд дарна уу</div>
+  </div>
+</div>
+
+<!-- ── invitation page ── -->
+<style>
+.page{width:min(100% - 24px,460px);margin:24px auto 60px;display:grid;gap:18px}
+.page[hidden]{display:none}
+.lace{position:relative;background:var(--paper);color:var(--ink);padding:34px 26px;text-align:center;border-radius:4px;
+  -webkit-mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/22px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 98%,#000) 0 100%/22px 51% repeat-x;
+  mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/22px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 98%,#000) 0 100%/22px 51% repeat-x;
+  box-shadow:inset 0 0 0 10px var(--paper),inset 0 0 0 11px rgba(184,149,90,.6),inset 0 0 0 15px var(--paper),inset 0 0 0 16px rgba(184,149,90,.35)}
+.kick{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:6px 0 10px}
+.names{font:italic 600 clamp(44px,13vw,64px)/1.02 'Cormorant Garamond',serif;color:var(--wine);margin:6px 0}
+.names i{display:block;font-size:.55em;color:var(--gold);font-style:italic;margin:4px 0}
+.when{font:500 21px 'Cormorant Garamond',serif;letter-spacing:.06em;margin-top:10px}
+.orn{width:150px;height:18px;margin:14px auto;display:block;color:var(--gold)}
+.lace h2{font:italic 600 32px/1.1 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 12px}
+.lace p{margin:0 auto 10px;max-width:34ch}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.cd div{border:1px solid rgba(184,149,90,.5);border-radius:10px;padding:10px 2px}
+.cd b{display:block;font:600 30px/1 'Cormorant Garamond',serif;color:var(--wine);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.tl{list-style:none;padding:0;margin:4px auto 0;max-width:300px;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:66px;top:6px;bottom:6px;width:1px;background:rgba(184,149,90,.6)}
+.tl li{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:8px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:62px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 3px var(--paper)}
+.tl time{font:600 19px 'Cormorant Garamond',serif;color:var(--wine);white-space:nowrap;text-align:right}
+.sw{display:flex;justify-content:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.sw i{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(184,149,90,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--wine);color:#f7efe1;font-weight:600;text-decoration:none;letter-spacing:.02em}
+.btn.ghost{background:none;border:1.5px solid var(--wine);color:var(--wine)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.music{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;border:0;background:#f7efe1;color:var(--wine);font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.music[hidden]{display:none}
+.music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.f{text-align:left;margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.f input,.f textarea,.f select{width:100%;min-height:46px;border:1px solid rgba(184,149,90,.6);border-radius:10px;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink)}
+.f textarea{min-height:80px;resize:vertical}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border:1px solid rgba(184,149,90,.6);border-radius:10px;background:#fff;font-weight:600;color:var(--wine);cursor:pointer}
+.seg input{accent-color:var(--wine);width:18px;height:18px;min-height:0;margin:0}
+.mark{font-size:12px;color:#f3dfae;text-align:center;opacity:.8}
+.mark a{color:#fff}
+</style>
+<button class="music" id="music" hidden aria-label="Хөгжим асаах, унтраах">♪</button>
+<main class="page" id="page" hidden>
+  <section class="lace rv">
+    <div class="kick">Хуримын ёслолд урьж байна</div>
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M2 9h52M96 9h52" stroke="currentColor"/><path d="M75 2c-6 0-9 7-15 7 6 0 9 7 15 7 6 0 9-7 15-7-6 0-9-7-15-7z" fill="none" stroke="currentColor"/></svg>
+    <h1 class="names" id="vNames"></h1>
+    <div class="when" id="vWhen"></div>
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M2 9h52M96 9h52" stroke="currentColor"/><circle cx="75" cy="9" r="4" fill="none" stroke="currentColor"/></svg>
+    <p id="vGreet"></p>
+  </section>
+  <section class="lace rv" id="sCd">
+    <h2>Хуримд үлдсэн хугацаа</h2>
+    <div class="cd"><div><b id="cdD">0</b><span>өдөр</span></div><div><b id="cdH">0</b><span>цаг</span></div><div><b id="cdM">0</b><span>минут</span></div><div><b id="cdS">0</b><span>секунд</span></div></div>
+  </section>
+  <section class="lace rv" id="sProg"><h2>Хөтөлбөр</h2><ul class="tl" id="vProg"></ul></section>
+  <section class="lace rv" id="sVenue">
+    <h2>Хаана болох вэ</h2>
+    <p class="serif" style="font-size:24px;font-weight:600;color:var(--wine);margin-bottom:4px" id="vVenue"></p>
+    <p id="vAddr" style="color:var(--mut)"></p>
+    <div class="btns"><a class="btn" id="vMap" target="_blank" rel="noopener">📍 Газрын зураг</a><button class="btn ghost" id="vCal">📅 Календарьт</button></div>
+  </section>
+  <section class="lace rv" id="sDress"><h2>Хувцаслалт</h2><div class="sw" id="vSw"></div><p id="vDress"></p></section>
+  <section class="lace rv" id="sGift"><h2>Бэлэг</h2><p id="vGift"></p><div class="btns"><button class="btn ghost" id="vGiftCopy">Хуулах</button></div></section>
+  <section class="lace rv" id="sRsvp">
+    <h2>Ирэх эсэхээ мэдэгдээрэй</h2>
+    <p id="vRsvpBy" style="color:var(--mut)"></p>
+    <form id="rsvp">
+      <div class="f"><label for="rName">Таны нэр</label><input id="rName" required maxlength="40" autocomplete="name"></div>
+      <div class="f"><div class="seg"><label><input type="radio" name="go" value="yes" checked> Ирнэ</label><label><input type="radio" name="go" value="no"> Ирэх боломжгүй</label></div></div>
+      <div class="f"><label for="rCount">Хэдүүлээ ирэх вэ</label><select id="rCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="f"><label for="rMsg">Хүсэл ерөөл (заавал биш)</label><textarea id="rMsg" maxlength="300"></textarea></div>
+      <button class="btn" style="width:100%">Хариу илгээх 💌</button>
+      <p id="rOut" style="margin-top:10px;font-weight:600;color:var(--wine)"></p>
+    </form>
+  </section>
+  <section class="lace rv"><div class="kick">Хүлээж байна</div><div class="names" style="font-size:40px" id="vSign"></div></section>
+  <p class="mark" id="mark" hidden></p>
+</main>
+
+<!-- ── builder ── -->
+<style>
+.make{width:min(100% - 24px,520px);margin:20px auto 80px;background:var(--paper);border-radius:18px;padding:22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.make[hidden]{display:none}
+.make h1{font:italic 600 34px/1.1 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 4px}
+.make .sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.make fieldset{border:0;border-top:1px solid rgba(184,149,90,.5);padding:14px 0 4px;margin:0}
+.make legend{font:italic 600 22px 'Cormorant Garamond',serif;color:var(--wine);padding:0 8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prow{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;margin-bottom:8px}
+.prow input{min-height:44px;border:1px solid rgba(184,149,90,.6);border-radius:10px;padding:0 10px;font-size:16px;background:#fff}
+.prow button,.add{border:1px dashed rgba(184,149,90,.8);background:none;border-radius:10px;color:var(--wine);min-height:44px}
+.add{width:100%;font-weight:600}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols input{width:48px;height:48px;border:0;border-radius:50%;padding:0;background:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}
+.sticky{position:sticky;bottom:0;background:var(--paper);padding:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(184,149,90,.4);margin-top:12px}
+.sticky .btn{flex:1;padding:0 12px;font-size:15px;white-space:nowrap}
+.out{display:none;margin-top:12px;background:#fff;border-radius:12px;padding:12px;border:1px solid rgba(184,149,90,.6)}
+.out.show{display:block}
+.out input{width:100%;min-height:44px;border:1px solid rgba(184,149,90,.6);border-radius:10px;padding:0 10px;font-size:14px;margin:8px 0}
+.edit{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35}
+.edit[hidden]{display:none}
+</style>
+<button class="btn edit" id="backEdit" hidden>← Засах</button>
+<section class="make" id="make" hidden>
+  <h1>Хуримын урилга · Lace</h1>
+  <p class="sub">Мэдээллээ бөглөөд урьдчилж хараарай. Таалагдвал төлбөрөө төлж өөрийн урилгын холбоосоо шууд аваарай.</p>
+  <fieldset><legend>Хосууд</legend>
+    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Болд"></div></div>
+    <div class="f"><label for="iG">Мэндчилгээ</label><textarea id="iG" maxlength="300">Эрхэм хүндэт зочид оо, бидний амьдралын хамгийн аз жаргалтай өдрийг бидэнтэй хамт тэмдэглэхийг урьж байна.</textarea></div>
+  </fieldset>
+  <fieldset><legend>Хэзээ</legend>
+    <div class="two"><div class="f"><label for="iD">Өдөр</label><input id="iD" type="date"></div><div class="f"><label for="iT">Цаг</label><input id="iT" type="time" value="17:00"></div></div>
+  </fieldset>
+  <fieldset><legend>Хөтөлбөр</legend><div id="prog"></div><button type="button" class="add" id="addRow">+ Мөр нэмэх</button></fieldset>
+  <fieldset><legend>Газар</legend>
+    <div class="f"><label for="iV">Танхимын нэр</label><input id="iV" maxlength="60" value="«Цэцэглэг» хүлээн авалтын танхим"></div>
+    <div class="f"><label for="iAd">Хаяг (газрын зурагт ашиглана)</label><input id="iAd" maxlength="120" value="Улаанбаатар, Сүхбаатар дүүрэг"></div>
+  </fieldset>
+  <fieldset><legend>Хувцаслалт</legend>
+    <div class="cols" id="cols"></div>
+    <div class="f" style="margin-top:10px"><label for="iDt">Тайлбар (заавал биш)</label><input id="iDt" maxlength="120" value="Цайвар, зөөлөн өнгийн хувцас өмсөөрэй"></div>
+  </fieldset>
+  <fieldset><legend>Бэлэг (заавал биш)</legend><div class="f"><label for="iGf">Дансны мэдээлэл эсвэл тайлбар</label><input id="iGf" maxlength="120" placeholder="Жишээ нь: Хаан банк 5000xxxxxx · А.Анар"></div></fieldset>
+  <fieldset><legend>Хариу (RSVP)</legend>
+    <div class="two"><div class="f"><label for="iR">Хариу өгөх хугацаа</label><input id="iR" type="date"></div><div class="f"><label for="iPh">Хариу хүлээн авах утас</label><input id="iPh" type="tel" maxlength="20" placeholder="9911xxxx"></div></div>
+    <label class="chk"><input type="checkbox" id="iMu" checked> Нээхэд зөөлөн хөгжим эгшиглэнэ</label>
+  </fieldset>
+  <div class="out" id="out"><b>Таны урилга бэлэн боллоо 🎉</b><input id="linkOut" readonly aria-label="Урилгын холбоос"><div class="btns" style="justify-content:flex-start;margin:0"><button class="btn" id="copy">Хуулах</button><a class="btn ghost" id="open" target="_blank" rel="noopener">Нээх</a></div>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Холбоосоо хадгалаад зочиддоо илгээгээрэй. Энэ төхөөрөмж дээр ч хадгалагдсан.</p></div>
+  <div class="sticky"><button class="btn ghost" id="preview">Урьдчилж харах</button><button class="btn" id="buy">Холбоос авах</button></div>
+</section>
+
+<style>
+.paybox{position:fixed;inset:0;z-index:100;background:rgba(20,6,9,.7);display:grid;place-items:center;padding:16px}
+.paybox[hidden],.paybox [hidden]{display:none!important}
+.paycard{position:relative;width:min(100%,400px);background:var(--paper);border-radius:18px;padding:22px 18px;text-align:center}
+.paycard h3{font:600 34px 'Cormorant Garamond',serif;margin:0;color:var(--wine)}
+.paycard p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.payx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:18px}
+#payQR{width:min(210px,64vw);aspect-ratio:1;display:block;margin:6px auto 10px;background:#fff;border-radius:12px;padding:8px}
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:10px}
+.banks a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid rgba(184,149,90,.6);border-radius:12px;color:var(--ink);text-decoration:none;font-size:11px}
+.banks img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+</style>
+<div class="paybox" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="paycard">
+    <button class="payx" id="payX" aria-label="Хаах">✕</button>
+    <div class="kick" style="margin:0">Хуримын урилга · QPay</div>
+    <h3 id="payT"></h3><p>Нэг урилга · хязгааргүй зочин · баннергүй цэвэр холбоос</p>
+    <img id="payQR" alt="QPay төлбөрийн QR код" hidden>
+    <div class="banks" id="banks"></div>
+    <p id="payS" style="font-weight:600;color:var(--ink)"></p>
+    <button class="btn" id="payDemo" hidden>Демо: төлсөн болгох</button>
+  </div>
+</div>
+
+<script>
+{
+const BRAND="Photobooth";
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DAYS=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
+const clean=(v,n)=>String(v??"").replace(/[\u0000-\u001f]/g," ").slice(0,n).trim();
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return null}};
+const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d),isTime=t=>/^\d{2}:\d{2}$/.test(t),isHex=c=>/^#[0-9a-f]{6}$/i.test(c);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmt=d=>{if(!isDate(d))return"";const [y,m,dd]=d.split("-").map(Number);return `${y} оны ${m} сарын ${dd}, ${DAYS[new Date(y,m-1,dd).getDay()]} гараг`};
+function norm(j){j=j||{};return{a:clean(j.a,20),b:clean(j.b,20),g:clean(j.g,300),d:isDate(j.d)?j.d:"",t:isTime(j.t)?j.t:"",
+  p:(Array.isArray(j.p)?j.p:[]).slice(0,8).map(r=>[isTime(r&&r[0])?r[0]:"",clean(r&&r[1],50)]).filter(r=>r[1]),
+  v:clean(j.v,60),ad:clean(j.ad,120),c:(Array.isArray(j.c)?j.c:[]).filter(isHex).slice(0,5),dt:clean(j.dt,120),gf:clean(j.gf,120),r:isDate(j.r)?j.r:"",ph:clean(j.ph,20).replace(/[^0-9+ ]/g,""),mu:j.mu?1:0}}
+const DEMO=(()=>{const d=new Date(Date.now()+120*864e5);return norm({a:"Анар",b:"Болд",g:"Эрхэм хүндэт зочид оо, бидний амьдралын хамгийн аз жаргалтай өдрийг бидэнтэй хамт тэмдэглэхийг урьж байна.",d:ymd(d),t:"17:00",
+  p:[["17:00","Зочдыг угтах"],["18:00","Гэрлэлтийн ёслол"],["19:00","Хүлээн авалт"],["21:00","Бүжиг, баяр"]],v:"«Цэцэглэг» хүлээн авалтын танхим",ad:"Улаанбаатар, Сүхбаатар дүүрэг",
+  c:["#f3e6d3","#d8b4a0","#9c6b5e","#5c1622"],dt:"Цайвар, зөөлөн өнгийн хувцас өмсөөрэй",gf:"",r:ymd(new Date(d-21*864e5)),ph:"",mu:1})})();
+
+// ── music box: an original gentle arpeggio, synthesised in the browser (no audio file) ──
+let actx=null,mOn=false,mTimer=null;
+const CH=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
+function note(m,t,dur){const o=actx.createOscillator(),g=actx.createGain(),f=440*Math.pow(2,(m-69)/12);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05)}
+function loop(){if(!mOn)return;const t=actx.currentTime+.05;let k=0;for(const c of CH)for(const i of [0,1,2,3,2,1]){note(c[i]+12,t+k*.32,1.6);k++}mTimer=setTimeout(loop,k*320)}
+function music(on){if(!on&&!actx)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){return}
+  mOn=on;$("music").classList.toggle("on",on);$("music").style.opacity=on?1:.55;clearTimeout(mTimer);if(on)loop()}
+$("music").onclick=()=>music(!mOn);
+
+// ── render an invitation ──
+let cdTimer=null;
+function render(I,{paid,demo}){
+  document.title=`${I.a} & ${I.b} · Хуримын урилга`;
+  $("vNames").innerHTML="";$("vNames").append(I.a||"",Object.assign(document.createElement("i"),{textContent:"&"}),I.b||"");
+  $("vWhen").textContent=[fmt(I.d),I.t].filter(Boolean).join(" · ");$("vGreet").textContent=I.g;$("vGreet").hidden=!I.g;
+  $("vSign").textContent=`${I.a} & ${I.b}`;
+  const target=isDate(I.d)?new Date(`${I.d}T${I.t||"12:00"}:00`):null;$("sCd").hidden=!target;clearInterval(cdTimer);
+  const tick=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;$("cdD").textContent=d;$("cdH").textContent=h;$("cdM").textContent=m;$("cdS").textContent=s};
+  if(target){tick();cdTimer=setInterval(tick,1000)}
+  const ul=$("vProg");ul.innerHTML="";for(const [t,x] of I.p){const li=document.createElement("li");const tm=document.createElement("time");tm.textContent=t;const sp=document.createElement("span");sp.textContent=x;li.append(tm,sp);ul.append(li)}$("sProg").hidden=!I.p.length;
+  $("vVenue").textContent=I.v;$("vAddr").textContent=I.ad;$("sVenue").hidden=!(I.v||I.ad);$("vMap").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(I.ad||I.v);$("vMap").hidden=!(I.ad||I.v);
+  $("vCal").hidden=!isDate(I.d);$("vCal").onclick=()=>{const d=I.d.replace(/-/g,""),tt=(I.t||"17:00").replace(":","")+"00",esc=s=>s.replace(/[\\;,]/g,m=>"\\"+m);
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+BRAND+"//Lace//MN","BEGIN:VEVENT","UID:"+Date.now()+"@lace","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+tt,"SUMMARY:"+esc(`${I.a} & ${I.b} хурим`),"LOCATION:"+esc([I.v,I.ad].filter(Boolean).join(", ")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="hurim.ics";document.body.append(a);a.click();a.remove()};
+  const sw=$("vSw");sw.innerHTML="";for(const c of I.c){const i=document.createElement("i");i.style.background=c;sw.append(i)}$("vDress").textContent=I.dt;$("sDress").hidden=!(I.c.length||I.dt);
+  $("vGift").textContent=I.gf;$("sGift").hidden=!I.gf;$("vGiftCopy").onclick=async()=>{try{await navigator.clipboard.writeText(I.gf);$("vGiftCopy").textContent="Хуулсан ✓"}catch(e){}};
+  $("vRsvpBy").textContent=I.r?`${fmt(I.r)}-ний дотор хариу өгнө үү.`:"";
+  $("rsvp").onsubmit=async e=>{e.preventDefault();const go=document.querySelector('input[name=go]:checked').value=="yes";
+    const txt=`💌 ${I.a} & ${I.b} хуримын хариу\n${clean($("rName").value,40)}: ${go?`Ирнэ (${$("rCount").value} хүн)`:"Ирэх боломжгүй"}${$("rMsg").value.trim()?"\n"+clean($("rMsg").value,300):""}`;
+    if(I.ph){location.href=`sms:${I.ph.replace(/\s/g,"")}${/iPhone|iPad/.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(txt)}`;$("rOut").textContent="Мессеж бэлэн боллоо, илгээгээрэй 💌";return}
+    try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);$("rOut").textContent="Хуулсан ✓ Хосуудад илгээгээрэй"}}catch(err){}};
+  $("mark").hidden=paid;$("mark").innerHTML="";$("mark").append(`💌 ${BRAND}-аар хийсэн · `,Object.assign(document.createElement("a"),{href:"/",textContent:"Өөрийн урилгаа хийх"}));
+  $("banner").hidden=paid;$("banner").textContent=demo?"✨ ЖИШЭЭ УРИЛГА · Өөрийн урилгаа хийхийн тулд «Засах» дарна уу":"ЗАГВАР · Энэ урилгын төлбөр төлөгдөөгүй байна";
+  $("music").hidden=!I.mu;$("page").hidden=false;$("make").hidden=true;
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in");RM?el.classList.add("in"):io.observe(el)})}
+function envelope(I,after){const ini=(I.a[0]||"")+(I.b[0]||"");$("seal").textContent=ini;$("envNames").textContent=`${I.a} & ${I.b}`;$("peekNames").textContent=`${I.a} & ${I.b}`;
+  const env=$("env");env.hidden=false;env.classList.remove("open");$("envbox").classList.remove("open");window.scrollTo(0,0);
+  $("envbox").onclick=()=>{$("envbox").classList.add("open");if(I.mu)music(true);setTimeout(()=>{env.classList.add("open");after&&after()},RM?0:1500)}}
+
+// ── builder ──
+const ROWS=[["17:00","Зочдыг угтах"],["18:00","Гэрлэлтийн ёслол"],["19:00","Хүлээн авалт"],["21:00","Бүжиг, баяр"]];
+function addRow(t="",x=""){if($("prog").children.length>=8)return;const r=document.createElement("div");r.className="prow";const a=Object.assign(document.createElement("input"),{type:"time",value:t,ariaLabel:"Цаг"});const b=Object.assign(document.createElement("input"),{value:x,maxLength:50,placeholder:"Юу болох вэ",ariaLabel:"Үйл явдал"});
+  const del=Object.assign(document.createElement("button"),{type:"button",textContent:"✕",ariaLabel:"Мөр устгах"});del.onclick=()=>r.remove();r.append(a,b,del);$("prog").append(r)}
+ROWS.forEach(r=>addRow(...r));$("addRow").onclick=()=>addRow();
+["#f3e6d3","#d8b4a0","#9c6b5e","#5c1622"].forEach(c=>$("cols").append(Object.assign(document.createElement("input"),{type:"color",value:c,ariaLabel:"Хувцасны өнгө"})));
+$("iD").value=DEMO.d;$("iR").value=DEMO.r;
+function gather(){return norm({a:$("iA").value,b:$("iB").value,g:$("iG").value,d:$("iD").value,t:$("iT").value,p:[...$("prog").children].map(r=>[r.children[0].value,r.children[1].value]),
+  v:$("iV").value,ad:$("iAd").value,c:[...$("cols").querySelectorAll("input")].map(i=>i.value),dt:$("iDt").value,gf:$("iGf").value,r:$("iR").value,ph:$("iPh").value,mu:$("iMu").checked})}
+function showMaker(){$("page").hidden=true;$("env").hidden=true;$("banner").hidden=true;$("backEdit").hidden=true;$("make").hidden=false;music(false);window.scrollTo(0,0)}
+$("preview").onclick=()=>{const I=gather();render(I,{paid:false,demo:false});$("banner").textContent="👀 Урьдчилсан харагдац · баннер төлбөр төлсний дараа арилна";$("backEdit").hidden=false;envelope(I)};
+$("backEdit").onclick=showMaker;
+$("buy").onclick=()=>{const I=gather();if(!I.a||!I.b){$("iA").focus();return}openPay(enc(I))};
+$("copy").onclick=async()=>{const v=$("linkOut").value;try{if(navigator.share&&/Mobi|iPhone|Android/i.test(navigator.userAgent))await navigator.share({url:v,text:"Хуримын урилга 💌"});else{await navigator.clipboard.writeText(v);$("copy").textContent="Хуулсан ✓"}}catch(e){$("linkOut").select()}};
+function showLink(url){$("linkOut").value=url;$("open").href=url;$("out").classList.add("show");$("out").scrollIntoView({behavior:"smooth",block:"center"});try{localStorage.setItem("lace-last",url)}catch(e){}}
+
+// ── QPay: pay once → server signs this invitation → clean link ──
+let pay={mode:"off",prices:{lace:0}};
+fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.mode=="string"){pay=j;$("buy").textContent=j.mode=="off"?"Холбоос авах":`Холбоос авах · ${(+j.prices?.lace||0).toLocaleString("en-US")}₮`}}).catch(()=>{});
+let payTimer=null,payInv=null,payData="";
+async function checkPay(id,sim){try{const r=await fetch(`/api/qpay/check?id=${encodeURIComponent(id)}&product=lace&sign=${payData}${sim?"&simulate=1":""}`,{cache:"no-store"});const j=await r.json();
+  if(j.paid&&j.sig){clearInterval(payTimer);payInv=null;$("payS").textContent="Төлбөр амжилттай ✓ Баярлалаа!";setTimeout(()=>{$("pay").hidden=true;showLink(`${location.origin}${location.pathname}#d=${payData}&s=${j.sig}`)},900)}}catch(e){}}
+async function openPay(data){payData=data;
+  if(pay.mode=="off"){showLink(`${location.origin}${location.pathname}#d=${data}`);return}
+  $("pay").hidden=false;$("payT").textContent=`${(+pay.prices?.lace||0).toLocaleString("en-US")}₮`;$("payQR").hidden=true;$("banks").innerHTML="";$("payDemo").hidden=true;$("payS").textContent="Нэхэмжлэх үүсгэж байна…";
+  try{const r=await fetch("/api/qpay/invoice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product:"lace"})});const j=await r.json();if(!r.ok||!j.invoice_id)throw 0;payInv=j.invoice_id;
+    if(j.demo){$("payS").textContent="Демо горим: жинхэнэ мөнгө татагдахгүй.";$("payDemo").hidden=false;$("payDemo").onclick=()=>checkPay(j.invoice_id,true);return}
+    if(j.qr_image&&/^[A-Za-z0-9+/=]+$/.test(j.qr_image)){$("payQR").src="data:image/png;base64,"+j.qr_image;$("payQR").hidden=false}
+    for(const u of (j.urls||[])){if(!u.link||/^\s*(javascript|data):/i.test(u.link))continue;const a=document.createElement("a");a.href=u.link;if(/^https:\/\//.test(u.logo)){const im=document.createElement("img");im.src=u.logo;im.alt="";a.append(im)}const sp=document.createElement("span");sp.textContent=u.name;a.append(sp);$("banks").append(a)}
+    $("payS").textContent="QR уншуулах эсвэл банкаа сонгоно уу.";const s0=Date.now();clearInterval(payTimer);
+    payTimer=setInterval(()=>{if(Date.now()-s0>15*60e3){clearInterval(payTimer);$("payS").textContent="Хугацаа дууслаа. Дахин оролдоно уу.";return}checkPay(j.invoice_id,false)},3000)}
+  catch(e){$("payS").textContent="Төлбөрийн систем түр ажиллахгүй байна."}}
+$("payX").onclick=()=>{clearInterval(payTimer);payInv=null;$("pay").hidden=true};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&payInv&&!$("pay").hidden)checkPay(payInv,false)});
+
+// ── start: #d=…&s=… → guest view · #demo → sample · otherwise → builder ──
+function start(){const h=location.hash,m=h.match(/[#&]d=([A-Za-z0-9_-]{1,6000})/),s=(h.match(/[&]s=([A-Za-z0-9_-]{10,40})/)||[])[1];
+  if(m){const I=norm(dec(m[1]));if(!I.a&&!I.b){showMaker();return}render(I,{paid:false,demo:false});envelope(I);
+    fetch(`/api/verify?d=${m[1]}&s=${s||""}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){$("banner").hidden=true;$("mark").hidden=true}}).catch(()=>{});return}
+  if(h=="#demo"){render(DEMO,{paid:false,demo:true});$("backEdit").hidden=false;envelope(DEMO);return}
+  showMaker();try{const last=localStorage.getItem("lace-last");if(last){$("linkOut").value=last;$("open").href=last;$("out").classList.add("show")}}catch(e){}}
+start();addEventListener("hashchange",start);
+}
+</script>
+</body>
+</html>
