@@ -1,0 +1,46 @@
+// Shared QPay helper. Secrets come only from Vercel Environment Variables — never from the page.
+const BASE = (process.env.QPAY_BASE_URL || "https://merchant-sandbox.qpay.mn").replace(/\/+$/, "");
+const USER = process.env.QPAY_USERNAME || "";
+const PASS = process.env.QPAY_PASSWORD || "";
+const INVOICE_CODE = process.env.QPAY_INVOICE_CODE || "";
+const PRICE = Math.max(100, parseInt(process.env.PRICE_MNT || "3000", 10) || 3000);   // ₮ per unlock
+const HOURS = Math.max(1, parseInt(process.env.UNLOCK_HOURS || "24", 10) || 24);       // how long premium stays open
+
+const hasCreds = () => !!(USER && PASS && INVOICE_CODE);
+// live/sandbox = real QPay · demo = fake payments for testing (PAYWALL=demo) · off = everything free
+function mode() {
+  if ((process.env.PAYWALL || "").toLowerCase() === "off") return "off";
+  if (hasCreds()) return BASE.includes("sandbox") ? "sandbox" : "live";
+  if ((process.env.PAYWALL || "").toLowerCase() === "demo") return "demo";
+  return "off";
+}
+
+let cache = { token: null, exp: 0 };
+async function token() {
+  if (cache.token && Date.now() < cache.exp) return cache.token;
+  const r = await fetch(BASE + "/v2/auth/token", {
+    method: "POST",
+    headers: { Authorization: "Basic " + Buffer.from(USER + ":" + PASS).toString("base64"), "Content-Type": "application/json" },
+  });
+  if (!r.ok) throw new Error("QPay auth failed: " + r.status);
+  const j = await r.json();
+  if (!j.access_token) throw new Error("QPay auth: no access_token");
+  cache = { token: j.access_token, exp: Date.now() + 20 * 60 * 1000 };
+  return cache.token;
+}
+
+async function qpay(path, body, method = "POST") {
+  const r = await fetch(BASE + path, {
+    method,
+    headers: { Authorization: "Bearer " + (await token()), "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j && (j.message || j.error_code)) || "QPay error " + r.status);
+  return j;
+}
+
+const send = (res, code, obj) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(obj)); };
+const validId = id => typeof id === "string" && /^[A-Za-z0-9_-]{6,80}$/.test(id);
+
+module.exports = { BASE, INVOICE_CODE, PRICE, HOURS, mode, qpay, send, validId };
