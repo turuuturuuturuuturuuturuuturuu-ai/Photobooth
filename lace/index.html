@@ -253,7 +253,7 @@ body *{font-variant-numeric:lining-nums}
   <h1>Хуримын урилга · Lace</h1>
   <p class="sub">Мэдээллээ бөглөөд урьдчилж хараарай. Таалагдвал төлбөрөө төлж өөрийн урилгын холбоосоо шууд аваарай.</p>
   <fieldset><legend>Хосууд</legend>
-    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Болд"></div></div>
+    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Заяа"></div></div>
     <div class="f"><label for="iG">Мэндчилгээ</label><textarea id="iG" maxlength="300">Эрхэм хүндэт зочид оо, бидний амьдралын хамгийн аз жаргалтай өдрийг бидэнтэй хамт тэмдэглэхийг урьж байна.</textarea></div>
   </fieldset>
   <fieldset><legend>Хэзээ</legend>
@@ -318,7 +318,7 @@ const fmt=d=>{if(!isDate(d))return"";const [y,m,dd]=d.split("-").map(Number);ret
 function norm(j){j=j||{};return{a:clean(j.a,20),b:clean(j.b,20),g:clean(j.g,300),d:isDate(j.d)?j.d:"",t:isTime(j.t)?j.t:"",
   p:(Array.isArray(j.p)?j.p:[]).slice(0,8).map(r=>[isTime(r&&r[0])?r[0]:"",clean(r&&r[1],50)]).filter(r=>r[1]),
   v:clean(j.v,60),ad:clean(j.ad,120),c:(Array.isArray(j.c)?j.c:[]).filter(isHex).slice(0,5),dt:clean(j.dt,120),gf:clean(j.gf,120),r:isDate(j.r)?j.r:"",ph:clean(j.ph,20).replace(/[^0-9+ ]/g,""),mu:j.mu?1:0,dr:(Array.isArray(j.dr)?j.dr:[]).map(x=>clean(x,30)).filter(Boolean).slice(0,8)}}
-const DEMO=(()=>{const d=new Date(Date.now()+120*864e5);return norm({a:"Анар",b:"Болд",g:"Эрхэм хүндэт зочид оо, бидний амьдралын хамгийн аз жаргалтай өдрийг бидэнтэй хамт тэмдэглэхийг урьж байна.",d:ymd(d),t:"17:00",
+const DEMO=(()=>{const d=new Date(Date.now()+120*864e5);return norm({a:"Анар",b:"Заяа",g:"Эрхэм хүндэт зочид оо, бидний амьдралын хамгийн аз жаргалтай өдрийг бидэнтэй хамт тэмдэглэхийг урьж байна.",d:ymd(d),t:"17:00",
   p:[["17:00","Зочдыг угтах"],["18:00","Гэрлэлтийн ёслол"],["19:00","Хүлээн авалт"],["21:00","Бүжиг, баяр"]],v:"«Цэцэглэг» хүлээн авалтын танхим",ad:"Улаанбаатар, Сүхбаатар дүүрэг",
   c:["#f3e6d3","#d8b4a0","#9c6b5e","#5c1622"],dt:"Цайвар, зөөлөн өнгийн хувцас өмсөөрэй",gf:"",r:ymd(new Date(d-21*864e5)),ph:"",mu:1,dr:["Улаан дарс","Цагаан дарс","Шампан","Коньяк","Виски","Согтууруулахгүй ундаа"]})})();
 
