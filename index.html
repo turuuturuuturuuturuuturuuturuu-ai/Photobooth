@@ -183,10 +183,11 @@ const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const P=[
   {id:"noir",cat:"wed",name:"Нуар",badge:"Шинэ",feat:"Зурагтай урилга · photobooth тууз",price:"noir",fallback:39000,was:0,order:1,
    phones:["/noir/#demo&mock=1&at=cover","/noir/#demo&mock=1&at=top","/noir/#demo&mock=1&at=sProg"],demo:"/noir/#demo",make:"/noir/",pal:["#2b2622"]},
-  {id:"silk",t:1,cat:"wed",name:"Силк",badge:"Шинэ",feat:"Анимацитай урилга · минимал",price:"tmpl",fallback:35000,was:0,order:1.1,pal:["#2a2a2a","#34466b","#7d8b74"]},
+  {id:"love",t:1,cat:"wed",name:"Лав",badge:"Шинэ",feat:"Лацтай дугтуй · гар бичмэл урилга",price:"tmpl",fallback:35000,was:0,order:1.1,pal:["#8e1c22","#2f4a7a","#56663f"],at:["cover","top","sProg"]},
+  {id:"trepet",t:1,cat:"wed",name:"Трепет",badge:"Шинэ",feat:"Анимацитай урилга · долгионт хүрээ",price:"tmpl",fallback:35000,was:0,order:1.15,pal:["#6b7a4f","#9a6a72","#5d7590"],at:["cover","top","sProg"]},
+  {id:"kids",t:1,cat:"wed",name:"Бэйби",badge:"Шинэ",feat:"Хүүхэд насны зурагтай урилга",price:"tmpl",fallback:35000,was:0,order:1.18,pal:["#e3a3ad","#93b8d8","#e9b65f"],at:["cover","sHello","sProg"]},
   {id:"forest",t:1,cat:"wed",name:"Форест",badge:"Шинэ",feat:"Бүтэн зурагтай урилга",price:"tmpl",fallback:35000,was:0,order:1.2,pal:["#56634b","#a0674b","#3e5468"]},
   {id:"rose",t:1,cat:"wed",name:"Роуз",badge:"Шинэ",feat:"Поларойд зурагтай урилга",price:"tmpl",fallback:35000,was:0,order:1.3,pal:["#c98d97","#9c8fb8","#8fb3cf"]},
-  {id:"ivory",t:1,cat:"wed",name:"Айвори",badge:"Шинэ",feat:"Нэхсэн тортой дугтуйтай урилга",price:"tmpl",fallback:35000,was:0,order:1.4,pal:["#9a7b52","#8a2432","#55634a"]},
   {id:"lace",cat:"wed",name:"Лэйс",badge:"Хит",hit:1,feat:"Анимацитай урилга · пянз хөгжим",price:"lace",fallback:29000,was:0,order:2,
    phones:["/lace/#demo&mock=1&at=cover","/lace/#demo&mock=1&at=top","/lace/#demo&mock=1&at=sVenue"],demo:"/lace/#demo",make:"/lace/",pal:["#5c1622"]},
   {id:"invite",cat:"love",name:"Пикник",feat:"Болзооны 3D урилга",price:"free",order:3,
@@ -195,7 +196,7 @@ const P=[
    phones:[],demo:"/photobooth/",make:"/photobooth/",pal:["#1d1b19"],still:1}
 ];
 // a template card's phones, demo and make links for colour variant pc
-const tLinks=(p,pc)=>{const q=pc?"&pc="+pc:"";return{phones:["cover","top","sDet"].map(a=>`/t/#demo=${p.id}${q}&mock=1&at=${a}`),demo:`/t/#demo=${p.id}${q}`,make:`/t/#new=${p.id}${q}`}};
+const tLinks=(p,pc)=>{const q=pc?"&pc="+pc:"";return{phones:(p.at||["cover","top","sDet"]).map(a=>`/t/#demo=${p.id}${q}&mock=1&at=${a}`),demo:`/t/#demo=${p.id}${q}`,make:`/t/#new=${p.id}${q}`}};
 P.forEach(p=>{if(p.t)Object.assign(p,tLinks(p,0))});
 let prices={lace:29000,noir:39000,tmpl:35000};
 const fmt=n=>Number(n).toLocaleString("en-US")+" ₮";
