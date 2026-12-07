@@ -462,7 +462,9 @@ img.ph{display:block;width:100%;height:100%;object-fit:cover;background:#cfc9c0}
     <div class="two"><div class="f"><label for="iR">Хариу өгөх хугацаа</label><input id="iR" type="date"></div><div class="f"><label for="iPh">Хариу хүлээн авах утас</label><input id="iPh" type="tel" maxlength="20" placeholder="9911xxxx"></div></div>
     <div class="f"><label for="iDr">Ундааны сонголт (таслалаар, хоосон бол асуухгүй)</label><input id="iDr" maxlength="240" value="Улаан дарс, Цагаан дарс, Шампан, Коньяк, Виски, Согтууруулахгүй ундаа"></div>
     <div class="f"><label for="iQ">Төгсгөлийн үг</label><textarea id="iQ" maxlength="200">Таны халуун дулаан сэтгэл бидний баярыг улам гэрэлтүүлнэ. Ирээрэй — бид таныг зочдын дундаас хайж байх болно.</textarea></div>
-    <label class="chk"><input type="checkbox" id="iMu" checked> Хөгжимтэй</label></fieldset>
+    <label class="chk"><input type="checkbox" id="iMu" checked> Хөгжимтэй</label>
+    <div class="f" style="margin-top:12px"><label for="iAu">Өөрийн дуу (MP3 / M4A, 12MB хүртэл)</label><input id="iAu" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a">
+    <small id="auSt" style="display:block;margin-top:6px;opacity:.7;font-size:12px;line-height:1.45">Зөвхөн ашиглах эрхтэй дуугаа оруулна уу. Оруулаагүй бол энгийн аялгуу эгшиглэнэ. Лац дарахад дуу эхэлнэ.</small></div></fieldset>
   <div class="out" id="out"><b>Таны урилга бэлэн боллоо</b><input id="linkOut" readonly aria-label="Урилгын холбоос"><div class="r"><button id="copy">Хуулах</button><a id="open" target="_blank" rel="noopener">Нээх</a></div></div>
 </section>
 <div class="bar" id="bar" hidden><div><button class="pill" id="preview">Урьдчилж харах</button><button class="pill dark" id="buy">Холбоос авах</button></div></div>
@@ -516,6 +518,7 @@ const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d),isTime=t=>/^\d{2}:\d{2}$/.test(t),
 const LOCAL=location.hostname==="localhost";
 const isImg=u=>typeof u=="string"&&(/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/invites\/[A-Za-z0-9._-]{1,120}$/.test(u)||(LOCAL&&/^http:\/\/localhost:9100\/blobs\/[A-Za-z0-9._-]{1,120}$/.test(u)));
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const isAu=u=>typeof u=="string"&&(/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/music\/[A-Za-z0-9._-]{1,120}\.(mp3|m4a)$/.test(u)||(LOCAL&&/^http:\/\/localhost:9100\/blobs\/[A-Za-z0-9._-]{1,120}$/.test(u)));
 const img=u=>u?Object.assign(document.createElement("img"),{className:"ph",src:u,alt:"",decoding:"async"}):Object.assign(document.createElement("div"),{className:"ph",style:"width:100%;height:100%;background:#cfc9c0"});
 const put=(id,u)=>{const e=$(id);e.innerHTML="";e.append(img(u))};
 
@@ -526,7 +529,7 @@ function norm(j){j=j||{};const im=j.im||{};const one=u=>isImg(u)?u:"";const arr=
   p:(Array.isArray(j.p)?j.p:[]).slice(0,8).map(r=>[isTime(r&&r[0])?r[0]:"",clean(r&&r[1],40)]).filter(r=>r[1]),
   c:(Array.isArray(j.c)?j.c:[]).filter(isHex).slice(0,6),dt:clean(j.dt,240),
   dc:(Array.isArray(j.dc)?j.dc:[]).slice(0,3).map(x=>[clean(x&&x[0],24),clean(x&&x[1],280)]).filter(x=>x[0]&&x[1]),
-  r:isDate(j.r)?j.r:"",ph:clean(j.ph,20).replace(/[^0-9+ ]/g,""),mu:j.mu?1:0,bw:j.bw?1:0,q:clean(j.q,200),
+  r:isDate(j.r)?j.r:"",ph:clean(j.ph,20).replace(/[^0-9+ ]/g,""),mu:j.mu?1:0,au:isAu(j.au)?j.au:"",bw:j.bw?1:0,q:clean(j.q,200),
   dr:(Array.isArray(j.dr)?j.dr:[]).map(x=>clean(x,30)).filter(Boolean).slice(0,8),
   im:{m:one(im.m),e:one(im.e),s:one(im.s),k:arr(im.k,2),g:arr(im.g,3)}}}
 
@@ -544,12 +547,15 @@ function demo(th,pc=0){const d=new Date(Date.now()+150*864e5);const tint={love:6
 let actx=null,mOn=false,mTimer=null;const CH=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
 function note(m,t,dur){const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05)}
 function loop(){if(!mOn)return;const t=actx.currentTime+.05;let k=0;for(const c of CH)for(const i of [0,2,1,3,2,1]){note(c[i]+12,t+k*.38,1.8);k++}mTimer=setTimeout(loop,k*380)}
-function music(on){if(!on&&!actx)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){return}
+const aud=new Audio();aud.loop=true;aud.preload="none";let curAu="";
+const mIco=()=>{$("musicIco").innerHTML=mOn?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'};
+function music(on){if(curAu||(!on&&aud.src)){mOn=on;mIco();if(on){if(aud.src!==curAu)aud.src=curAu;aud.play().catch(()=>{mOn=false;mIco()})}else aud.pause();if(curAu)return}
+  if(!on&&!actx)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){return}
   mOn=on;$("musicIco").innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';clearTimeout(mTimer);if(on)loop()}
 $("music").onclick=()=>music(!mOn);
 
 let cdTimer=null;
-function render(I,{paid,demo}){const T=THEMES[I.th];
+function render(I,{paid,demo}){const T=THEMES[I.th];music(false);curAu=I.au||"";
   document.body.className=`th-${I.th}${T.title=="caps"?" caps":""}${I.bw?" bw":""}`;applyPal(I.th,I.pc);document.title=`${I.a} & ${I.b} · Хуримын урилга`;
   const [y,m,dd]=isDate(I.d)?I.d.split("-").map(Number):[0,0,0];const two=n=>String(n).padStart(2,"0");const dateDots=isDate(I.d)?`${two(dd)} · ${two(m)} · ${y}`:"";
   $("hNames").innerHTML="";$("hNames").append(I.a,Object.assign(document.createElement("i"),{textContent:"&"}),I.b);$("hDate").textContent=dateDots;put("hPic",I.im.m);$("hPic").hidden=!I.im.m;
@@ -623,10 +629,24 @@ SLOTS.forEach(([k,label])=>{const t=document.createElement("label");t.className=
     try{const b=await resize(f);const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":"image/jpeg"},body:b});const j=await r.json();if(!r.ok||!isImg(j.url))throw new Error(j.error||"fail");photos[k]=j.url;st.textContent="✓";setTimeout(()=>st.remove(),1200)}
     catch(e){delete photos[k];st.textContent=String(e.message).includes("storage")?"Зураг хадгалах тохиргоо хийгдээгүй":"Алдаа гарлаа, дахин оролдоно уу"}
     const x=Object.assign(document.createElement("button"),{type:"button",className:"x",textContent:"✕",ariaLabel:"Зураг устгах"});x.onclick=e=>{e.preventDefault();delete photos[k];pv.remove();x.remove();t.querySelector(".st")?.remove();inp.value=""};t.append(x)}});
+let auUrl="";const auSt=t=>$("auSt").textContent=t;
+// client upload straight to Vercel Blob: /api/music hands out a short-lived token (songs are too big for a function body)
+async function blobPut(path,file,ct,prog){const r=await fetch("/api/music",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"blob.generate-client-token",payload:{pathname:path,clientPayload:null,multipart:false}})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.clientToken)throw new Error(j.error||"token");const tk=j.clientToken;
+  return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open("PUT","https://vercel.com/api/blob/?"+new URLSearchParams({pathname:path}));
+    const H={authorization:"Bearer "+tk,"x-api-version":"13","x-vercel-blob-store-id":tk.split("_")[3]||"","x-vercel-blob-access":"public","x-content-type":ct,"x-content-length":String(file.size),"x-api-blob-request-id":Date.now()+":"+Math.random().toString(16).slice(2),"x-api-blob-request-attempt":"0"};
+    for(const k in H)x.setRequestHeader(k,H[k]);x.upload.onprogress=e=>{if(e.lengthComputable)prog(e.loaded/e.total*100)};
+    x.onload=()=>{let o={};try{o=JSON.parse(x.responseText)}catch(e){}x.status<300&&o.url?ok(o):no(new Error((o.error&&o.error.code)||"put_"+x.status))};x.onerror=()=>no(new Error("net"));x.send(file)})}
+$("iAu").onchange=async()=>{const f=$("iAu").files[0];auUrl="";if(!f)return;const ext=/\.m4a$/i.test(f.name)||/mp4|m4a/.test(f.type)?"m4a":"mp3";
+  if(f.size>12*1024*1024)return auSt("Файл 12MB-аас том байна. Жижиг хувилбар оруулна уу.");
+  auSt("Байршуулж байна… 0%");
+  try{const b=await blobPut("music/song."+ext,f,ext=="m4a"?"audio/mp4":"audio/mpeg",p=>auSt("Байршуулж байна… "+Math.min(99,Math.round(p))+"%"));
+    if(!isAu(b.url))throw 0;auUrl=b.url;$("iMu").checked=true;auSt("✓ Дуу орлоо: "+f.name.slice(0,60))}
+  catch(e){auUrl="";auSt(String(e.message).includes("storage")?"Хадгалах тохиргоо хийгдээгүй байна":"Дуу оруулахад алдаа гарлаа. Дахин оролдоно уу.")}};
 function gather(){return norm({th:cur,pc:curPc,st:$("iSt").value,a:$("iA").value,b:$("iB").value,g:$("iG").value,d:$("iD").value,t:$("iT").value,ca:$("iCa").value,cb:$("iCb").value,
   v:[[$("iV1").value,$("iA1").value],[$("iV2").value,$("iA2").value]],p:[...$("prog").children].map(r=>[r.children[0].value,r.children[1].value]),
   c:[...$("cols").querySelectorAll("input")].map(i=>i.value),dt:$("iDt").value,dc:[...$("dcs").children].map(d=>[d.querySelector("input").value,d.querySelector("textarea").value]),
-  r:$("iR").value,ph:$("iPh").value,mu:$("iMu").checked,bw:$("iBw").checked,q:$("iQ").value,dr:$("iDr").value.split(/[,\n]/).map(x=>x.trim()),
+  r:$("iR").value,ph:$("iPh").value,mu:$("iMu").checked,au:auUrl,bw:$("iBw").checked,q:$("iQ").value,dr:$("iDr").value.split(/[,\n]/).map(x=>x.trim()),
   im:{m:photos.m,e:photos.e,s:photos.s,k:[photos.k0,photos.k1],g:[photos.g0,photos.g1,photos.g2]}})}
 function showMaker(){$("page").hidden=true;Object.values(COVERS).forEach(id=>$(id).hidden=true);document.body.className="";document.body.removeAttribute("style");$("banner").hidden=true;$("backEdit").hidden=true;$("music").hidden=true;$("make").hidden=false;$("bar").hidden=false;music(false);window.scrollTo(0,0)}
 $("preview").onclick=()=>{const I=gather();render(I,{paid:false,demo:false});$("banner").textContent="УРЬДЧИЛСАН ХАРАГДАЦ · Баннер төлбөр төлсний дараа арилна";$("backEdit").hidden=false;cover(I)};
