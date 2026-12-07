@@ -9,9 +9,10 @@ const PRICES = {
   premium: num(process.env.PRICE_MNT, 3000),        // premium frames / themes (24h unlock)
   lace: num(process.env.PRICE_LACE_MNT, 29000),     // one wedding invitation website
   noir: num(process.env.PRICE_NOIR_MNT, 39000),     // photo wedding invitation (Noir)
+  tmpl: num(process.env.PRICE_TMPL_MNT, 35000),     // multi-theme invitation (/t/)
 };
 const PRICE = PRICES.premium;
-const NAMES = { premium: "Премиум загвар", lace: "Хуримын урилга (Lace)", noir: "Зурагтай хуримын урилга (Noir)" };
+const NAMES = { premium: "Премиум загвар", lace: "Хуримын урилга (Lace)", noir: "Зурагтай хуримын урилга (Noir)", tmpl: "Хуримын урилга (загварууд)" };
 const HOURS = Math.max(1, parseInt(process.env.UNLOCK_HOURS || "24", 10) || 24);       // how long premium stays open
 
 const hasCreds = () => !!(USER && PASS && INVOICE_CODE);
