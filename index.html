@@ -3,255 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Photobooth — дижитал бүтээгдэхүүн</title>
-<meta name="description" content="Цахим хуримын урилга, болзооны 3D урилга, онлайн photobooth. Өөрөө бөглөөд QPay-ээр төлж, холбоосоо шууд аваарай.">
-<meta name="theme-color" content="#f6efe4">
+<title>Photobooth — цахим урилгын каталог</title>
+<meta name="description" content="Хурим, болзоо, баярт зориулсан тансаг цахим урилга. Загвараа сонгоод өөрөө бөглөж, QPay-ээр төлөөд холбоосоо шууд аваарай.">
+<meta name="theme-color" content="#f7f4ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#ffffff;--card:#ffffff;--ink:#111111;--soft:#6b6b6b;--wine:#7a1f2b;--gold:#a8834a;--line:#ececec;--green:#2f6b45;--tint:#f6f6f6;--blush:#f3d9e0}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--ivory:#f7f4ee;--card:#efebe4;--ink:#1d1b19;--soft:#77706a;--line:#e2dcd2;--white:#fbfaf7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;letter-spacing:-.005em;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body:before{display:none;content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font:400 15px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
 
-/* nav */
-.ann{background:var(--blush);color:var(--ink);text-align:center;font-size:13px;padding:9px 16px}
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-family:"Great Vibes",cursive;font-size:32px;color:var(--ink);text-decoration:none;line-height:1}
-nav .links{display:flex;gap:22px;font-size:14px;font-weight:500}
-nav .links a{text-decoration:none;color:var(--ink)}
-nav .links a:hover{color:var(--ink)}
-@media(max-width:560px){nav .links a.hide-s{display:none}nav .links{gap:16px}}
+/* top strip + header */
+.strip{background:var(--ink);color:var(--ivory);text-align:center;font-size:12.5px;letter-spacing:.03em;padding:9px 14px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:400 32px/1 'Great Vibes',cursive;text-decoration:none}
+nav{display:flex;gap:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.menu{display:none;width:44px;height:44px;place-items:center}
+.menu span,.menu span::before,.menu span::after{display:block;width:20px;height:1.5px;background:var(--ink);position:relative}
+.menu span::before,.menu span::after{content:"";position:absolute}
+.menu span::before{top:-6px}.menu span::after{top:6px}
+@media(max-width:760px){nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);border-bottom:1px solid var(--line)}
+  nav a{padding:16px 20px;border-top:1px solid var(--line)}nav.open{display:flex}.menu{display:grid}}
 
-/* hero */
-.hero{padding:64px 0 40px;text-align:center}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);font-weight:600;margin-bottom:20px}
-.hero h1{font-family:"Balsamiq Sans",sans-serif;font-weight:700;font-size:clamp(44px,9vw,80px);line-height:1.08;letter-spacing:-.01em}
-.hero h1 em{color:var(--wine);font-style:normal;font-weight:400}
-.hero p{max-width:560px;margin:20px auto 0;color:var(--soft);font-size:17px}
-.cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn.dark{background:var(--ink);color:var(--paper)}
-.btn.light{background:transparent;color:var(--ink)}
-.btn.sm{height:42px;padding:0 18px;font-size:14px}
-.trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--soft)}
-.trust span:before{content:"✓ ";color:var(--ink);font-weight:700}
+/* intro */
+.intro{padding:64px 0 34px;text-align:center}
+.intro .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.intro h1{font:300 clamp(40px,8vw,76px)/1.02 'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 14px}
+.intro h1 em{font:400 1.15em 'Great Vibes',cursive;text-transform:none;letter-spacing:0;display:block;margin-top:-.1em}
+.intro p{max-width:520px;margin:0 auto;color:var(--soft);font-size:16px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px 0 22px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:var(--white)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.sort{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);font:inherit;font-size:13px}
 
-/* section */
-section{padding:56px 0}
-.sh{text-align:center;margin-bottom:34px}
-.sh h2{font-family:"Balsamiq Sans",sans-serif;font-weight:700;font-size:clamp(34px,6vw,50px);line-height:1.1;letter-spacing:-.01em}
-.sh h2 em{font-style:normal;color:var(--wine)}
-.sh p{color:var(--soft);margin-top:8px}
+/* catalog cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;position:relative}
+.badge{position:absolute;top:16px;right:16px;z-index:5;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:500 12px 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:#3b352f;
+  background:radial-gradient(circle at 30% 25%,#fff,#e4d6b7 45%,#c3a974 80%,#a88d57);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.badge.hit{background:radial-gradient(circle at 30% 25%,#fff,#dcdcdc 45%,#b9b9b9 80%,#9a9a9a)}
+.mock{position:relative;height:340px;margin-bottom:18px;display:block;text-decoration:none}
+.phone{position:absolute;bottom:0;width:38%;aspect-ratio:9/19.3;border-radius:20px;background:#111;padding:4px;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.phone .scr{width:100%;height:100%;border-radius:16px;overflow:hidden;background:var(--white);position:relative}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}
+.phone:nth-child(1){left:3%;z-index:3;bottom:24px}
+.phone:nth-child(2){left:31%;z-index:2;bottom:12px}
+.phone:nth-child(3){left:59%;z-index:1;bottom:0}
+.static{width:100%;height:100%;display:grid;place-items:center}
+.card h3{font:400 30px/1.1 'Cormorant Garamond',serif}
+.row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.feat{color:var(--soft);font-size:13.5px;margin:4px 0 10px;min-height:42px}
+.price{font:500 20px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;letter-spacing:.02em}
+.price small{font:400 13px Inter,sans-serif;color:var(--soft);margin-left:6px}
+.cta{margin-top:16px;display:grid;gap:12px;justify-items:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:999px;background:var(--ink);color:var(--ivory);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.btn svg,.lnk svg{width:16px;height:16px}
+.lnk{display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:5px;font-size:15px}
+.soon{opacity:.6}
+.soon .btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 
-/* products */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:0 18px 40px -24px rgba(0,0,0,.25);transform:translateY(-2px)}
-.thumb{height:230px;position:relative;overflow:hidden;display:grid;place-items:center}
-.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tag{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:var(--blush);color:var(--wine)}
-.tag.free{background:#e4f1e7;color:var(--green)}
-.card h3{font-family:"Balsamiq Sans",sans-serif;font-size:27px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
-.card p{color:var(--soft);font-size:14.5px}
-.feat{list-style:none;font-size:13.5px;color:var(--soft);display:grid;gap:4px}
-.feat li:before{content:"✓ ";color:var(--ink);font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
-.price{font-weight:700;font-size:22px;letter-spacing:-.02em}
-.price small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
-.acts{display:flex;gap:8px}
-
-/* thumbs */
-.t-lace{background:#6b1a25}
-.t-lace .env{width:200px;height:132px;background:#f3e8d6;border-radius:6px;position:relative;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
-.t-lace .env:before{content:"";position:absolute;inset:0;background:#eadbc3;clip-path:polygon(0 0,50% 56%,100% 0);border-radius:6px}
-.t-lace .seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8323f,#6e1420);color:#f6dcc0;font:600 italic 17px "Cormorant Garamond",serif;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.35)}
-.t-lace .names{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#f3e8d6;font:500 italic 20px "Cormorant Garamond",serif;opacity:.9}
-.t-lace .names b{color:#d8b16a;font-weight:500}
-.t-date{background:linear-gradient(#bfe2f2,#e9f4e5 62%,#9fc98a 62%)}
-.t-date .blanket{position:absolute;bottom:26px;width:170px;height:60px;transform:perspective(220px) rotateX(55deg);background:repeating-linear-gradient(90deg,#d9454f 0 17px,#fff 17px 34px),#d9454f;background-blend-mode:multiply;border-radius:4px;opacity:.92}
-.t-date .q{position:absolute;top:34px;background:#fff;border-radius:14px;padding:10px 16px;font:700 15px Inter,sans-serif;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
-.t-date .yn{position:absolute;top:86px;display:flex;gap:8px}
-.t-date .yn span{font:700 12px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:#d9454f;color:#fff}
-.t-date .yn span+span{background:#fff;color:#999;transform:translate(26px,12px) rotate(8deg)}
-.t-booth{background:#5a1820;background:radial-gradient(ellipse at 50% 0%,#8a2632,#4a1118 70%)}
-.t-booth .strip{width:76px;background:#fbf6ec;padding:7px 7px 18px;display:grid;gap:6px;box-shadow:0 14px 24px -10px rgba(0,0,0,.6);transform:rotate(-6deg)}
-.t-booth .strip+.strip{transform:rotate(7deg) translateY(10px);margin-left:-8px}
-.t-booth .strip i{display:block;height:46px;background:linear-gradient(135deg,#c9b8a6,#8d7b6c)}
-.t-booth .strip i:nth-child(2){background:linear-gradient(135deg,#b7a291,#6f5d50)}
-.t-booth .pair{display:flex;align-items:center}
-.t-soon{background:var(--tint)}
-.t-soon .ico{font-size:54px;filter:grayscale(.2)}
-@keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
-.soon{opacity:.85}
-.soon .btn{border-color:var(--line);color:var(--soft)}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
-.step{background:var(--tint);border:0;border-radius:18px;padding:24px}
-.step:before{counter-increment:s;content:"0" counter(s);display:block;color:var(--wine);font:italic 400 40px/1 "Cormorant Garamond",serif;margin-bottom:14px}
-.step h4{font:700 20px/1.2 "Balsamiq Sans",sans-serif;margin-bottom:6px}
-.step p{font-size:14px;color:var(--soft)}
-
-/* faq */
-.faq{max-width:720px;margin:0 auto;display:grid;gap:10px}
-details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px}
-summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:500;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+/* sections */
+.sec{padding:90px 0 20px}
+.sh{text-align:center;margin-bottom:40px}
+.sh .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.sh h2{font:300 clamp(34px,6vw,54px)/1.05 'Cormorant Garamond',serif;text-transform:uppercase;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.step{background:var(--ivory);padding:28px 24px}
+.step b{display:block;font:400 44px/1 'Great Vibes',cursive;margin-bottom:12px}
+.step h4{font:500 22px 'Cormorant Garamond',serif;margin-bottom:6px}
+.step p{color:var(--soft);font-size:14px}
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 2px;font:400 21px/1.3 'Cormorant Garamond',serif}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--ink);font-size:20px;line-height:1;transition:transform .2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{padding:0 0 16px;color:var(--soft);font-size:14.5px}
-
-/* footer */
-footer{background:var(--tint);border-top:0;padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}
-footer .logo{font-size:36px}
-footer .tl{color:var(--soft);font-size:14px;margin:6px 0 16px}
-.social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.social a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px}
-footer small{display:block;margin-top:20px;color:#a39286;font-size:12px}
+summary::after{content:"+";font:300 26px/1 Inter,sans-serif;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2px 22px;color:var(--soft);max-width:640px}
+.msg{max-width:780px;margin:0 auto;background:var(--card);border-radius:24px;padding:28px;display:grid;gap:14px}
+.msg p{font:400 19px/1.5 'Cormorant Garamond',serif;white-space:pre-line}
+.msg .row{display:flex;gap:10px;flex-wrap:wrap}
+.msg .row button,.msg .row a{height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:46px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:grid;gap:22px;grid-template-columns:1.2fr 1fr 1fr}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;font-weight:500}
+footer a{display:block;text-decoration:none;margin:6px 0}
+footer small{display:block;color:var(--soft);font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
-
-<div class="ann">QPay-ээр төлөөд холбоосоо шууд аваарай · Апп суулгах шаардлагагүй</div>
-<nav><div class="wrap">
+<div class="strip">QPay-ээр төлөөд холбоосоо шууд аваарай · Апп суулгах шаардлагагүй</div>
+<header><div class="wrap">
   <a class="logo" href="/" id="logo">Photobooth</a>
-  <div class="links">
-    <a href="#products">Бүтээгдэхүүн</a>
-    <a href="#how" class="hide-s">Хэрхэн</a>
-    <a href="#faq">Асуулт</a>
-  </div>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">Дижитал бүтээгдэхүүн</span>
-  <h1>Гоёмсог<br><em>цахим урилга</em></h1>
-  <p>Хурим, болзоо, баяр ёслолд зориулсан гоёмсог урилга. Өөрөө бөглөөд QPay-ээр төлж, холбоосоо шууд аваарай.</p>
-  <div class="cta">
-    <a class="btn dark" href="#products">Бүтээгдэхүүн үзэх</a>
-    <a class="btn light" href="/lace/#demo">Хуримын урилга үзэх</a>
-  </div>
-  <div class="trust"><span>Шууд холбоос</span><span>QPay төлбөр</span><span>Апп суулгах шаардлагагүй</span></div>
+  <nav id="nav"><a href="#catalog">Урилга</a><a href="/photobooth/">Photobooth</a><a href="#how">Хэрхэн</a><a href="#faq">Асуулт</a><a href="#contact">Холбоо барих</a></nav>
+  <button class="menu" id="menu" aria-label="Цэс" aria-expanded="false"><span></span></button>
 </div></header>
 
-<section id="products"><div class="wrap">
-  <div class="sh"><span class="eyebrow" style="margin-bottom:10px">Цуглуулга</span><h2>Манай <em>бүтээгдэхүүн</em></h2><p>Жишээг нь үнэгүй үзээд, таалагдвал өөрийнхөөрөө бөглөөрэй</p></div>
-  <div class="grid">
+<main class="wrap">
+  <section class="intro">
+    <div class="k">Дижитал урилга</div>
+    <h1>Цахим урилгын <em>каталог</em></h1>
+    <p>Загвараа сонгоод өөрөө бөглөнө. Төлбөрөө төлмөгц урилгын холбоос шууд гарна — зочиддоо Messenger, Instagram-аар илгээхэд бэлэн.</p>
+  </section>
 
-    <article class="card">
-      <div class="thumb t-lace"><div class="env"><div class="seal">АБ</div></div><div class="names">Анар <b>&amp;</b> Болд</div></div>
-      <div class="body">
-        <span class="tag">Шинэ</span>
-        <h3>Lace хуримын урилга</h3>
-        <p>Дугтуй нээгдэх анимац, хөгжим, тоолуур, хөтөлбөр, байршил, ирц бүртгэл бүхий цахим урилга.</p>
-        <ul class="feat"><li>Өнгө, хөтөлбөр, хувцаслалтаа өөрөө тохируулна</li><li>Зочид нэг товчоор ирцээ илгээнэ</li><li>Нэг холбоосыг хүссэн хүндээ илгээнэ</li></ul>
-        <div class="row">
-          <div class="price"><span data-price="lace">29,000₮</span><small>нэг удаагийн төлбөр</small></div>
-          <div class="acts"><a class="btn light sm" href="/lace/#demo">Жишээ</a><a class="btn dark sm" href="/lace/">Хийх</a></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb t-date"><div class="q">Надтай болзох уу?</div><div class="yn"><span>Тийм</span><span>Үгүй</span></div><div class="blanket"></div></div>
-      <div class="body">
-        <span class="tag">3D</span>
-        <h3>Болзооны 3D урилга</h3>
-        <p>Пикник, кофе, кино, оройн хоол — 3D дүр зурагтай урилга. "Үгүй" товч нь баригдахгүй зугтана.</p>
-        <ul class="feat"><li>Өдрийн загвар үнэгүй</li><li>Сакура, шөнийн загвар — премиум</li><li>Хариуг нь буцааж илгээнэ</li></ul>
-        <div class="row">
-          <div class="price">Үнэгүй<small>премиум загвар <span data-price="premium">3,000₮</span></small></div>
-          <div class="acts"><a class="btn dark sm" href="/invite/">Хийх</a></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb t-booth"><div class="pair"><div class="strip"><i></i><i></i><i></i></div><div class="strip"><i></i><i></i><i></i></div></div></div>
-      <div class="body">
-        <span class="tag free">Үнэгүй</span>
-        <h3>Онлайн photobooth</h3>
-        <p>Утасныхаа камераар 4 зураг дараалан авч, хуучны photobooth туузан зураг гаргана. Найзтайгаа хос горимоор.</p>
-        <ul class="feat"><li>Олон загвар, видео бичлэг</li><li>Lace, Polaroid, Сонин, Хайр — премиум</li></ul>
-        <div class="row">
-          <div class="price">Үнэгүй<small>премиум <span data-price="premium">3,000₮</span></small></div>
-          <div class="acts"><a class="btn dark sm" href="/photobooth/">Эхлэх</a></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="card soon">
-      <div class="thumb t-soon"><div class="ico">💌</div></div>
-      <div class="body"><span class="tag">Тун удахгүй</span><h3>Хосын хуудас</h3><p>Танилцсан өдөр, хамтдаа өнгөрүүлсэн хоног, дурсамжит зургууд — хоёулханы хуудас.</p></div>
-    </article>
-
-    <article class="card soon">
-      <div class="thumb t-soon"><div class="ico">🎄</div></div>
-      <div class="body"><span class="tag">Тун удахгүй</span><h3>Шинэ жилийн карт</h3><p>Нэр, мэндчилгээгээ оруулаад гэр бүл, хамт олондоо илгээх хөдөлгөөнт карт.</p></div>
-    </article>
-
-    <article class="card soon">
-      <div class="thumb t-soon"><div class="ico">🖼️</div></div>
-      <div class="body"><span class="tag">Тун удахгүй</span><h3>Стикер ба хүрээ</h3><p>Зурагтаа нэмэх стикер, хүрээний багц. Сторид шууд тавихад бэлэн.</p></div>
-    </article>
-
+  <div class="tools" id="catalog">
+    <div class="chips" role="group" aria-label="Ангилал">
+      <button class="chip" data-f="all" aria-pressed="true">Бүгд</button>
+      <button class="chip" data-f="wed" aria-pressed="false">Хурим</button>
+      <button class="chip" data-f="love" aria-pressed="false">Хайр, болзоо</button>
+      <button class="chip" data-f="fun" aria-pressed="false">Photobooth</button>
+    </div>
+    <select class="sort" id="sort" aria-label="Эрэмбэлэх">
+      <option value="def">Анхдагчаар</option><option value="asc">Үнэ өсөхөөр</option><option value="desc">Үнэ буурахаар</option><option value="new">Шинэ нь эхэндээ</option>
+    </select>
   </div>
-</div></section>
 
-<section id="how"><div class="wrap">
-  <div class="sh"><span class="eyebrow" style="margin-bottom:10px">4 алхам</span><h2>Хэрхэн <em>ажилладаг</em> вэ</h2></div>
-  <div class="steps">
-    <div class="step"><h4>Загвар сонгоно</h4><p>Жишээг нь үзээд таалагдсан бүтээгдэхүүнээ сонгоно.</p></div>
-    <div class="step"><h4>Өөрөө бөглөнө</h4><p>Нэр, огноо, байршил, өнгөө оруулаад урьдчилж харна.</p></div>
-    <div class="step"><h4>QPay-ээр төлнө</h4><p>Банкны аппаараа QR уншуулж эсвэл банкаа сонгоод төлнө.</p></div>
-    <div class="step"><h4>Холбоосоо авна</h4><p>Төлбөр орсон даруйд холбоос гарна. Messenger, Instagram-аар илгээнэ.</p></div>
-  </div>
-</div></section>
+  <div class="grid" id="grid"></div>
 
-<section id="faq"><div class="wrap">
-  <div class="sh"><span class="eyebrow" style="margin-bottom:10px">Тусламж</span><h2>Түгээмэл <em>асуулт</em></h2></div>
-  <div class="faq">
-    <details><summary>Төлбөр төлсний дараа хэр удаж холбоос гарах вэ?</summary><p>Төлбөр баталгаажмагц хэдхэн секундэд холбоос автоматаар гарна. Хуудсаа хаалгүй хүлээгээрэй.</p></details>
-    <details><summary>Холбоосоо алдчихвал яах вэ?</summary><p>Сүүлд авсан холбоос тань энэ төхөөрөмж дээр хадгалагдана. Мөн холбоосоо хуулж, өөртөө мессежээр илгээж хадгалахыг зөвлөе.</p></details>
-    <details><summary>Хэдэн хүнд илгээж болох вэ?</summary><p>Хязгааргүй. Нэг холбоосыг хүссэн хэмжээгээрээ хуваалцаж болно.</p></details>
-    <details><summary>Урилгаа төлсний дараа засаж болох уу?</summary><p>Холбоос нь мэдээллээ дотроо агуулдаг тул өөрчлөхөд шинэ холбоос үүснэ. Төлөхөөс өмнө урьдчилж харах хэсгээр сайн шалгаарай.</p></details>
-    <details><summary>Апп татах шаардлагатай юу?</summary><p>Үгүй. Бүх зүйл утасны хөтөч дээр шууд ажиллана.</p></details>
-  </div>
-</div></section>
+  <section class="sec" id="how">
+    <div class="sh"><div class="k">Энгийн 4 алхам</div><h2>Хэрхэн захиалах вэ</h2></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h4>Загвараа сонгоно</h4><p>Демог нь үзээд таалагдсан загвараа сонгоно.</p></div>
+      <div class="step"><b>02</b><h4>Өөрөө бөглөнө</h4><p>Нэр, огноо, байршил, хөтөлбөр, зургаа оруулаад урьдчилж харна.</p></div>
+      <div class="step"><b>03</b><h4>QPay-ээр төлнө</h4><p>Банкны аппаараа QR уншуулах эсвэл банкаа сонгоод төлнө.</p></div>
+      <div class="step"><b>04</b><h4>Холбоосоо илгээнэ</h4><p>Холбоос шууд гарна. Зочдын хариу таны утсанд мессежээр ирнэ.</p></div>
+    </div>
+  </section>
 
-<footer><div class="wrap">
-  <a class="logo" href="/" id="flogo">Photobooth</a>
-  <div class="tl">Онцгой мөчүүдэд зориулсан дижитал бүтээгдэхүүн</div>
-  <div class="social" id="social"></div>
-  <small>© <span id="yr"></span> <span id="fbrand">Photobooth</span></small>
+  <section class="sec">
+    <div class="sh"><div class="k">Бэлэн текст</div><h2>Урилгаа хэрхэн илгээх</h2></div>
+    <div class="msg"><p id="msgTxt">Эрхэм хүндэт [нэр] аа,
+Бидний хуримын баярт таныг урьж байна. Дэлгэрэнгүйг урилгаас үзээд, хариугаа ирүүлээрэй 🤍
+[урилгын холбоос]</p>
+      <div class="row"><button id="msgCopy">Текст хуулах</button><a href="https://m.me/" target="_blank" rel="noopener">Messenger</a></div></div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sh"><div class="k">Тусламж</div><h2>Түгээмэл асуулт</h2></div>
+    <div class="faq">
+      <details><summary>Төлбөр төлсний дараа холбоос хэзээ гарах вэ?</summary><p>Төлбөр баталгаажмагц хэдхэн секундэд автоматаар гарна. Хуудсаа хаалгүй хүлээгээрэй. Сүүлд авсан холбоос тань энэ төхөөрөмж дээр хадгалагдана.</p></details>
+      <details><summary>Зочдын хариуг хэрхэн хүлээж авах вэ?</summary><p>Урилгадаа утасны дугаараа оруулбал зочин бүрийн хариу (ирэх эсэх, хэдүүлээ, ундааны сонголт, ерөөл) таны утсанд мессежээр ирнэ.</p></details>
+      <details><summary>Өөрийн зургаа оруулж болох уу?</summary><p>Тийм. Noir загварт хосын зураг, photobooth тууз, хүүхэд насны зураг оруулна. Зургийг автоматаар багасгаж, хар цагаан болгох боломжтой.</p></details>
+      <details><summary>Урилга хэр удаан ажиллах вэ?</summary><p>Холбоос хуримын өдрийг хүртэл, түүнээс хойш ч ажилласаар байна.</p></details>
+      <details><summary>Төлсний дараа засаж болох уу?</summary><p>Холбоос нь мэдээллээ дотроо агуулдаг тул өөрчлөхөд шинэ холбоос үүснэ. Төлөхөөс өмнө «Урьдчилж харах» хэсгээр сайн шалгаарай.</p></details>
+      <details><summary>Өөрт зориулсан загвар хийлгэж болох уу?</summary><p>Болно. Доорх холбоо барих хэсгээр бидэнтэй холбогдоорой.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div><a class="logo" href="/" id="flogo">Photobooth</a><small>Онцгой мөчүүдэд зориулсан дижитал бүтээгдэхүүн.<br>© <span id="yr"></span> <span id="fbrand">Photobooth</span></small></div>
+  <div><h5>Каталог</h5><a href="/lace/#demo">Lace урилга</a><a href="/noir/#demo">Noir урилга</a><a href="/invite/">Болзооны 3D урилга</a><a href="/photobooth/">Photobooth</a></div>
+  <div><h5>Холбоо барих</h5><div id="social"><span style="color:var(--soft)">Тун удахгүй</span></div></div>
 </div></footer>
 
 <script>
 const BRAND="Photobooth";
 const CONTACT={instagram:"",tiktok:"",phone:""};
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-document.title=BRAND+" — дижитал бүтээгдэхүүн";
-["logo","flogo","fbrand"].forEach(id=>document.getElementById(id).textContent=BRAND);
-document.getElementById("yr").textContent=new Date().getFullYear();
-
-const soc=document.getElementById("social"),enc=encodeURIComponent;
-if(CONTACT.instagram)soc.insertAdjacentHTML("beforeend",`<a href="https://instagram.com/${enc(CONTACT.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
-if(CONTACT.tiktok)soc.insertAdjacentHTML("beforeend",`<a href="https://www.tiktok.com/@${enc(CONTACT.tiktok)}" target="_blank" rel="noopener">TikTok</a>`);
-if(CONTACT.phone)soc.insertAdjacentHTML("beforeend",`<a href="tel:${CONTACT.phone.replace(/[^0-9+]/g,"")}">${CONTACT.phone.replace(/[<>&]/g,"")}</a>`);
-if(!soc.children.length)soc.hidden=true;
-
+// catalog: one entry per product; phones show the live demo in preview mode
+const P=[
+  {id:"noir",cat:"wed",name:"Noir",badge:"Шинэ",feat:"Хосын зураг + photobooth тууз + хөгжим + асуулга",price:"noir",fallback:39000,order:1,
+   phones:["/noir/#demo&mock=1&at=cover","/noir/#demo&mock=1&at=top","/noir/#demo&mock=1&at=sProg"],demo:"/noir/#demo",make:"/noir/",dots:["#2b2622","#efe9df"]},
+  {id:"lace",cat:"wed",name:"Lace",badge:"Хит",hit:1,feat:"Дугтуй нээгдэх анимаци + пянз хөгжим + календарь",price:"lace",fallback:29000,order:2,
+   phones:["/lace/#demo&mock=1&at=cover","/lace/#demo&mock=1&at=top","/lace/#demo&mock=1&at=sVenue"],demo:"/lace/#demo",make:"/lace/",dots:["#5c1622","#f7efe1"]},
+  {id:"invite",cat:"love",name:"Болзооны урилга",feat:"3D пикник дүр зураг + зугтдаг «Үгүй» товч",price:"free",order:3,
+   phones:["/invite/"],demo:"/invite/",make:"/invite/",dots:["#d9454f","#bfe2f2"]},
+  {id:"booth",cat:"fun",name:"Photobooth",feat:"Камераар 4 зураг · хуучны тууз · найзтайгаа хамт",price:"free",order:4,
+   phones:[],demo:"/photobooth/",make:"/photobooth/",dots:["#1d1b19","#fbfaf7"]}
+];
+let prices={lace:29000,noir:39000};
 const fmt=n=>Number(n).toLocaleString("en-US")+"₮";
-fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{
-  if(!c||!c.prices)return;
-  document.querySelectorAll("[data-price]").forEach(el=>{const v=c.prices[el.dataset.price];if(v)el.textContent=fmt(v)});
-}).catch(()=>{});
+const priceOf=p=>p.price=="free"?0:(prices[p.price]||p.fallback);
+
+function phone(src,i){const ph=document.createElement("div");ph.className="phone";const sc=document.createElement("div");sc.className="scr";
+  if(src){const f=document.createElement("iframe");f.title="Урилгын жишээ";f.loading="lazy";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src=src;sc.append(f);
+    requestAnimationFrame(()=>{const s=sc.clientWidth/390;f.style.transform=`scale(${s})`;f.style.height=(sc.clientHeight/s)+"px"})}
+  ph.append(sc);return ph}
+function boothArt(){const d=document.createElement("div");d.className="static";d.style.background="radial-gradient(ellipse at 50% 0,#8a2632,#3d0e15 75%)";
+  d.innerHTML='<div style="display:flex;gap:6px;transform:rotate(-4deg)">'+[0,1].map(()=>'<div style="width:46px;background:#fbfaf6;padding:4px 4px 12px;display:grid;gap:4px;box-shadow:0 8px 16px rgba(0,0,0,.5)">'+[0,1,2].map(()=>'<i style="display:block;height:34px;background:linear-gradient(135deg,#c9b8a6,#6f5d50)"></i>').join("")+'</div>').join("")+'</div>';return d}
+
+function card(p){const a=document.createElement("article");a.className="card";a.dataset.cat=p.cat;
+  if(p.badge)a.insertAdjacentHTML("beforeend",`<div class="badge${p.hit?" hit":""}">${p.badge}</div>`);
+  const m=document.createElement("a");m.className="mock";m.href=p.demo;m.setAttribute("aria-label",p.name+" демо үзэх");
+  if(p.phones.length===3)p.phones.forEach((s,i)=>m.append(phone(s,i)));
+  else{const ph=phone(p.phones[0]);ph.style.cssText="left:31%;bottom:0;z-index:2";if(!p.phones.length){ph.querySelector(".scr").append(boothArt())}m.append(ph)}
+  a.append(m);
+  const r=document.createElement("div");r.className="row1";r.innerHTML=`<h3></h3><div class="dots">${p.dots.map(c=>`<i style="background:${c}"></i>`).join("")}</div>`;r.querySelector("h3").textContent=p.name;a.append(r);
+  a.insertAdjacentHTML("beforeend",`<div class="feat"></div><div class="price"></div>`);a.querySelector(".feat").textContent=p.feat;
+  const pr=a.querySelector(".price");const v=priceOf(p);pr.textContent=v?fmt(v):"Үнэгүй";if(!v&&p.id=="invite")pr.insertAdjacentHTML("beforeend","<small>премиум загвар 3,000₮</small>");
+  const c=document.createElement("div");c.className="cta";c.innerHTML=`<a class="btn" href="${p.demo}">Демо үзэх ${ARROW}</a><a class="lnk" href="${p.make}">${p.price=="free"?"Эхлэх":"Өөрөө хийх"} ${ARROW}</a>`;a.append(c);return a}
+
+let filter="all",sort="def";
+function draw(){const g=document.getElementById("grid");g.innerHTML="";let list=P.filter(p=>filter=="all"||p.cat==filter);
+  if(sort=="asc")list.sort((a,b)=>priceOf(a)-priceOf(b));else if(sort=="desc")list.sort((a,b)=>priceOf(b)-priceOf(a));else if(sort=="new")list.sort((a,b)=>(b.badge=="Шинэ")-(a.badge=="Шинэ"));else list.sort((a,b)=>a.order-b.order);
+  list.forEach(p=>g.append(card(p)))}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.getElementById("sort").onchange=e=>{sort=e.target.value;draw()};
+draw();
+addEventListener("resize",()=>document.querySelectorAll(".phone iframe").forEach(f=>{const sc=f.parentNode,s=sc.clientWidth/390;f.style.transform=`scale(${s})`;f.style.height=(sc.clientHeight/s)+"px"}));
+fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{if(c&&c.prices){prices={...prices,...c.prices};draw()}}).catch(()=>{});
+
+document.getElementById("menu").onclick=e=>{const n=document.getElementById("nav");n.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",n.classList.contains("open"))};
+document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
+document.getElementById("msgCopy").onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById("msgTxt").textContent);e.target.textContent="Хуулсан ✓"}catch(err){}};
+document.title=BRAND+" — цахим урилгын каталог";["logo","flogo","fbrand"].forEach(id=>document.getElementById(id).textContent=BRAND);document.getElementById("yr").textContent=new Date().getFullYear();
+const soc=document.getElementById("social"),enc=encodeURIComponent;const links=[];
+if(CONTACT.instagram)links.push(`<a href="https://instagram.com/${enc(CONTACT.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+if(CONTACT.tiktok)links.push(`<a href="https://www.tiktok.com/@${enc(CONTACT.tiktok)}" target="_blank" rel="noopener">TikTok</a>`);
+if(CONTACT.phone)links.push(`<a href="tel:${CONTACT.phone.replace(/[^0-9+]/g,"")}">${CONTACT.phone.replace(/[<>&]/g,"")}</a>`);
+if(links.length)soc.innerHTML=links.join("");
 </script>
 </body>
 </html>
