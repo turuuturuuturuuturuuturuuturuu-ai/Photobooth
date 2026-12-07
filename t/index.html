@@ -261,14 +261,14 @@ img.ph{display:block;width:100%;height:100%;object-fit:cover;background:#cfc9c0}
   <div class="top"><a href="/">← Каталог руу буцах</a><h1>Хуримын урилга</h1><p class="sub">Загвараа сонгоод мэдээллээ бөглөж, урьдчилж хараарай.</p></div>
   <fieldset><legend>Загвар</legend><div class="thpick" id="thpick"></div></fieldset>
   <fieldset><legend>Хос</legend>
-    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Болд"></div></div>
+    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Заяа"></div></div>
     <div class="two"><div class="f"><label for="iD">Хуримын өдөр</label><input id="iD" type="date"></div><div class="f"><label for="iT">Цаг</label><input id="iT" type="time" value="16:00"></div></div>
     <div class="f"><label for="iG">Мэндчилгээ</label><textarea id="iG" maxlength="320">Хүүхэд насны хоёр зургаас нэгэн том хайр эхэлсэн юм.
 Бид өсөж томроод, одоо гэр бүл болох цаг ирлээ — хуримдаа таныг урьж байна.</textarea></div>
   </fieldset>
   <fieldset><legend>Зураг</legend><div class="tiles" id="tiles"></div>
     <label class="chk"><input type="checkbox" id="iBw"> Зургийг хар цагаан болгох</label>
-    <div class="two" style="margin-top:10px"><div class="f"><label for="iCa">Хүүхэд насны нэр 1</label><input id="iCa" maxlength="16" placeholder="Анараа"></div><div class="f"><label for="iCb">Хүүхэд насны нэр 2</label><input id="iCb" maxlength="16" placeholder="Болдоо"></div></div>
+    <div class="two" style="margin-top:10px"><div class="f"><label for="iCa">Хүүхэд насны нэр 1</label><input id="iCa" maxlength="16" placeholder="Анараа"></div><div class="f"><label for="iCb">Хүүхэд насны нэр 2</label><input id="iCb" maxlength="16" placeholder="Заяахан"></div></div>
     <p class="hint">Зургууд автоматаар багасгагдана. Аль нэгийг нь оруулахгүй бол тэр хэсэг харагдахгүй.</p></fieldset>
   <fieldset><legend>Байршил</legend>
     <div class="f"><label for="iV1">Ёслолын газар</label><input id="iV1" maxlength="60" value="Гэрлэх ёслолын ордон"></div>
@@ -341,7 +341,7 @@ function art(seed,w=600,h=720,tint=30){const c=document.createElement("canvas");
   for(let i=0;i<16;i++){const cx=r()*w,cy=r()*h,rad=30+r()*200,rg=x.createRadialGradient(cx,cy,0,cx,cy,rad);rg.addColorStop(0,`rgba(255,252,245,${.12+r()*.35})`);rg.addColorStop(1,"rgba(255,252,245,0)");x.fillStyle=rg;x.fillRect(0,0,w,h)}
   const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*18;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);return c.toDataURL("image/jpeg",.8)}
 function demo(th){const d=new Date(Date.now()+150*864e5);const tint={silk:30,forest:95,rose:350,ivory:38}[th]||30;
-  const I=norm({th,a:"Анар",b:"Болд",g:$("iG").value,d:ymd(d),t:"16:00",ca:"Анараа",cb:"Болдоо",v:[["Гэрлэх ёслолын ордон","Улаанбаатар, Чингэлтэй дүүрэг"],["«Хаан» ресторан","Улаанбаатар, Сүхбаатар дүүрэг"]],
+  const I=norm({th,a:"Анар",b:"Заяа",g:$("iG").value,d:ymd(d),t:"16:00",ca:"Анараа",cb:"Заяахан",v:[["Гэрлэх ёслолын ордон","Улаанбаатар, Чингэлтэй дүүрэг"],["«Хаан» ресторан","Улаанбаатар, Сүхбаатар дүүрэг"]],
   p:[["15:00","Зочдыг угтах"],["16:00","Ёслол"],["17:00","Хүлээн авалт"],["21:00","Бялуу"],["22:00","Бүжиг"]],c:{silk:["#f2f0ec","#cfc9c0","#8c8c8c","#2a2a2a"],forest:["#e8e4d6","#b5bf9f","#56634b","#3e3a33"],rose:["#fbe9ea","#eec5ca","#c98d97","#7d5a5f"],ivory:["#f3ead9","#d9c3a0","#9a7b52","#5b4632"]}[th],
   dt:$("iDt").value,dc:[["Бэлэг","Таны ирэх нь бидэнд хамгийн том бэлэг. Хэрэв бэлэг барих бол залуу гэр бүлд маань хувь нэмэр оруулбал баярлах болно."],["Уур амьсгал","Баярыг хамтдаа дулаахан, инээдтэй өнгөрүүлцгээе. Таны гэрэл зураг бидэнд хамгийн сайхан дурсамж болно."],["Хүүхдүүд","Орой нь насанд хүрэгчдэд зориулсан хөтөлбөртэй тул хүүхдүүдээ найдвартай гарт үлдээгээрэй."]],
   r:ymd(new Date(d-30*864e5)),mu:1,bw:THEMES[th].bw,q:$("iQ").value,dr:["Улаан дарс","Цагаан дарс","Шампан","Согтууруулахгүй ундаа"]});
