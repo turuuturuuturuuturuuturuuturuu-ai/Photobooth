@@ -410,7 +410,7 @@ function start(){const h=location.hash,m=h.match(/[#&]d=([A-Za-z0-9_-]{1,6000})/
     fetch(`/api/verify?d=${m[1]}&s=${s||""}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){$("banner").hidden=true;$("mark").hidden=true}}).catch(()=>{});return}
   const q=new URLSearchParams(h.slice(1));
   if(q.has("demo")){const mock=q.get("mock")=="1",at=q.get("at")||"cover";document.documentElement.classList.toggle("mock",mock);render(DEMO,{paid:false,demo:true});$("backEdit").hidden=mock;
-    if(mock&&at!="cover"){$("env").hidden=true;const el=at=="top"?null:document.getElementById(at);requestAnimationFrame(()=>{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));if(el)el.scrollIntoView({block:"start"});else window.scrollTo(0,0)});return}
+    if(mock&&at!="cover"){$("env").hidden=true;const el=at=="top"?null:document.getElementById(at);requestAnimationFrame(()=>{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY);else window.scrollTo(0,0)});return}
     envelope(DEMO);return}
   showMaker();try{const last=localStorage.getItem("lace-last");if(last){$("linkOut").value=last;$("open").href=last;$("out").classList.add("show")}}catch(e){}}
 start();addEventListener("hashchange",start);
