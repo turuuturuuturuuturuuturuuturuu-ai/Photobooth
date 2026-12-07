@@ -389,11 +389,12 @@ function norm(j){j=j||{};const im=j.im||{};const arr=(a,n)=>(Array.isArray(a)?a:
   im:{m:isImg(im.m)?im.m:"",e:isImg(im.e)?im.e:"",s:arr(im.s,4),k:arr(im.k,2)}}}
 
 // demo pictures are drawn in the browser (soft monochrome light), so the demo ships no photos
-function art(seed,w=600,h=520){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+function art(seed,w=600,h=520){if(document.documentElement.classList.contains("mock")){w=Math.round(w/2);h=Math.round(h/2)}const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
   const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,`hsl(30,8%,${30+r()*30}%)`);g.addColorStop(1,`hsl(30,6%,${10+r()*20}%)`);x.fillStyle=g;x.fillRect(0,0,w,h);
   for(let i=0;i<14;i++){const cx=r()*w,cy=r()*h,rad=30+r()*180,rg=x.createRadialGradient(cx,cy,0,cx,cy,rad);rg.addColorStop(0,`rgba(255,250,240,${.12+r()*.3})`);rg.addColorStop(1,"rgba(255,250,240,0)");x.fillStyle=rg;x.fillRect(0,0,w,h)}
   x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;for(let i=0;i<3;i++){x.beginPath();x.ellipse(w*(.3+r()*.4),h*(.4+r()*.3),40+r()*60,60+r()*80,r(),0,7);x.stroke()}
-  const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*26;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);return c.toDataURL("image/jpeg",.8)}
+  if(!document.documentElement.classList.contains("mock")){const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*26;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);}return c.toDataURL("image/jpeg",.8)}
+if(/[#&]mock=1/.test(location.hash))document.documentElement.classList.add("mock");
 const DEMO=(()=>{const d=new Date(Date.now()+160*864e5);const I=norm({a:"Анар",b:"Заяа",g:$("iG").value,d:ymd(d),t:"16:00",ca:"Анараа",cb:"Заяахан",
   p:[["15:00","Зочдыг угтах"],["16:00","Гэрлэлтийн ёслол"],["17:00","Хүлээн авалт"],["21:00","Бялуу"],["22:00","Бүжиг"],["23:00","Баярын төгсгөл"]],
   v:"Шангри-Ла зочид буудал",ad:"Улаанбаатар, Олимпийн гудамж 19А",c:["#e8dccb","#d9b4b4","#a9b98f","#9c8470","#3b2a26"],dt:$("iDt").value,gf:$("iGf").value,
@@ -509,7 +510,7 @@ function start(){const h=location.hash,m=h.match(/[#&]d=([A-Za-z0-9_-]{1,6000})/
     fetch(`/api/verify?d=${m[1]}&s=${s||""}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){$("banner").hidden=true;$("mark").hidden=true}}).catch(()=>{});return}
   const q=new URLSearchParams(h.slice(1));
   if(q.has("demo")){const mock=q.get("mock")=="1",at=q.get("at")||"cover";document.documentElement.classList.toggle("mock",mock);render(DEMO,{paid:false,demo:true});$("backEdit").hidden=mock;
-    if(mock&&at!="cover"){$("cover").hidden=true;$("page").hidden=false;const el=at=="top"?null:document.getElementById(at);requestAnimationFrame(()=>{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));if(el)el.scrollIntoView({block:"start"});else window.scrollTo(0,0)});return}
+    if(mock&&at!="cover"){$("cover").hidden=true;$("page").hidden=false;const el=at=="top"?null:document.getElementById(at);requestAnimationFrame(()=>{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY);else window.scrollTo(0,0)});return}
     cover(DEMO);return}
   showMaker();try{const last=localStorage.getItem("noir-last");if(last){$("linkOut").value=last;$("open").href=last;$("out").classList.add("show")}}catch(e){}}
 start();addEventListener("hashchange",start);
