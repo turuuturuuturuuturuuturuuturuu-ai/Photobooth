@@ -119,6 +119,43 @@ button{cursor:pointer}
 .mark{font-size:12px;color:#f3dfae;text-align:center;opacity:.8}
 .mark a{color:#fff}
 </style>
+<style>
+/* ── added: record player, marquee strips, oval venue frame, envelope RSVP ── */
+.strip{margin-inline:calc(50% - 50vw);overflow:hidden;background:#1d0a0e;color:#f3dfae;border-block:1px solid rgba(184,149,90,.45);padding:9px 0;white-space:nowrap}
+.strip div{display:inline-flex;gap:28px;padding-right:28px;animation:mq 26s linear infinite;font:500 13px Onest,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.strip div span::after{content:"✦";margin-left:28px;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rec{display:flex;align-items:center;justify-content:center;padding:26px 0 8px;position:relative}
+.sleeve{width:min(46vw,190px);aspect-ratio:1;background:var(--paper);border-radius:3px;position:relative;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;place-items:center;
+  background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.7),transparent 60%)}
+.sleeve svg{width:70%;color:rgba(122,31,46,.35);filter:drop-shadow(0 1px 0 #fff)}
+.sleeve small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:italic 600 18px 'Cormorant Garamond',serif;color:var(--wine)}
+.disc{width:min(44vw,182px);aspect-ratio:1;border-radius:50%;margin-left:calc(min(44vw,182px) * -.52);position:relative;z-index:1;
+  background:radial-gradient(circle,var(--wine2) 0 17%,#2a0b10 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#141012 0 2px,#221b1e 2.5px 3.5px),#111;
+  box-shadow:0 14px 30px rgba(0,0,0,.5);transition:margin-left .8s cubic-bezier(.2,.8,.2,1)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.12) 14%,transparent 20% 60%,rgba(255,255,255,.1) 64%,transparent 70%)}
+.disc i{position:absolute;inset:0;margin:auto;width:8px;height:8px;border-radius:50%;background:var(--paper);z-index:1}
+.rec.on .disc{margin-left:calc(min(44vw,182px) * -.3);animation:spin 3.2s linear infinite}
+.play{position:absolute;z-index:3;left:50%;top:calc(50% + 9px);transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(251,246,236,.94);color:var(--wine);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.play svg{width:24px;height:24px}
+.rech{color:#f3dfae;text-align:center;font:italic 500 20px 'Cormorant Garamond',serif;margin:6px 0 0}
+.oval{width:min(78%,290px);aspect-ratio:.78;margin:8px auto 14px;border-radius:50%;padding:12px;background:linear-gradient(145deg,#d9bf86,#8a6a32 45%,#e6cf98 70%,#9b7a3e);box-shadow:0 16px 30px rgba(60,20,20,.3)}
+.oval>div{height:100%;border-radius:50%;background:var(--wine);color:#f7efe1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-shadow:inset 0 0 0 2px rgba(243,223,174,.5),inset 0 0 0 8px var(--wine),inset 0 0 0 9px rgba(243,223,174,.35)}
+.oval .ini{font:600 15px Onest;letter-spacing:.2em;color:#f3dfae}
+.oval h2{color:#f7efe1!important;margin:10px 0 6px!important}
+.oval .vn{font:600 19px/1.25 "Cormorant Garamond",serif;letter-spacing:.02em}
+.oval .ad{font-size:13px;opacity:.75;margin-top:6px}
+.renv{position:relative;width:100%;max-width:330px;aspect-ratio:1.42;margin:6px auto 4px;border:0;padding:0;background:#e9dcc6;border-radius:4px;box-shadow:0 14px 28px rgba(60,20,20,.25);display:block;overflow:hidden}
+.renv::before{content:"";position:absolute;inset:0;background:#e2d3ba;clip-path:polygon(0 0,50% 58%,100% 0)}
+.renv::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%)}
+.renv b{position:absolute;top:13%;left:0;right:0;z-index:2;font:600 24px 'Cormorant Garamond',serif;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.renv .seal{width:58px;height:58px;margin:-29px 0 0 -29px;top:58%;font-size:19px}
+.renv span{position:absolute;bottom:9%;left:0;right:0;z-index:2;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+#rsvp{display:none}
+#sRsvp.open #rsvp{display:block;animation:up .6s ease}
+#sRsvp.open .renv{display:none}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+</style>
 <button class="music" id="music" hidden aria-label="Хөгжим асаах, унтраах">♪</button>
 <main class="page" id="page" hidden>
   <section class="lace rv">
@@ -129,22 +166,32 @@ button{cursor:pointer}
     <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M2 9h52M96 9h52" stroke="currentColor"/><circle cx="75" cy="9" r="4" fill="none" stroke="currentColor"/></svg>
     <p id="vGreet"></p>
   </section>
+  <section class="rv" id="sRec">
+    <div class="rec" id="rec">
+      <div class="sleeve"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="40" cy="54" r="20"/><circle cx="60" cy="54" r="20"/><path d="M50 20c-4-8-15-8-15 0 0 7 15 12 15 12s15-5 15-12c0-8-11-8-15 0z"/></svg><small id="recIni"></small></div>
+      <div class="disc"><i></i></div>
+      <button class="play" id="play" aria-label="Хөгжим тоглуулах"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+    <p class="rech">Хөгжмөө асаагаад мэдрээрэй</p>
+  </section>
+<div class="strip" aria-hidden="true"><div><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span><span>Хөгжмөө асаагаад мэдрээрэй</span></div></div>
   <section class="lace rv" id="sCd">
     <h2>Хуримд үлдсэн хугацаа</h2>
     <div class="cd"><div><b id="cdD">0</b><span>өдөр</span></div><div><b id="cdH">0</b><span>цаг</span></div><div><b id="cdM">0</b><span>минут</span></div><div><b id="cdS">0</b><span>секунд</span></div></div>
   </section>
   <section class="lace rv" id="sProg"><h2>Хөтөлбөр</h2><ul class="tl" id="vProg"></ul></section>
   <section class="lace rv" id="sVenue">
-    <h2>Хаана болох вэ</h2>
-    <p class="serif" style="font-size:24px;font-weight:600;color:var(--wine);margin-bottom:4px" id="vVenue"></p>
-    <p id="vAddr" style="color:var(--mut)"></p>
+    <div class="oval"><div><div class="ini" id="vIni"></div><h2>Байршил</h2><div class="vn" id="vVenue"></div><div class="ad" id="vAddr"></div></div></div>
     <div class="btns"><a class="btn" id="vMap" target="_blank" rel="noopener">📍 Газрын зураг</a><button class="btn ghost" id="vCal">📅 Календарьт</button></div>
   </section>
+<div class="strip" aria-hidden="true"><div><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span><span>Хуримын дэлгэрэнгүй</span></div></div>
   <section class="lace rv" id="sDress"><h2>Хувцаслалт</h2><div class="sw" id="vSw"></div><p id="vDress"></p></section>
   <section class="lace rv" id="sGift"><h2>Бэлэг</h2><p id="vGift"></p><div class="btns"><button class="btn ghost" id="vGiftCopy">Хуулах</button></div></section>
+<div class="strip" aria-hidden="true"><div><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span><span>Тантай уулзахыг тэсэн ядан хүлээж байна</span></div></div>
   <section class="lace rv" id="sRsvp">
     <h2>Ирэх эсэхээ мэдэгдээрэй</h2>
     <p id="vRsvpBy" style="color:var(--mut)"></p>
+    <button type="button" class="renv" id="renv" aria-label="Зочны асуулгыг нээх"><b>Зочны асуулга</b><div class="seal" id="rSeal"></div><span>Бөглөхийн тулд дарна уу</span></button>
     <form id="rsvp">
       <div class="f"><label for="rName">Таны нэр</label><input id="rName" required maxlength="40" autocomplete="name"></div>
       <div class="f"><div class="seg"><label><input type="radio" name="go" value="yes" checked> Ирнэ</label><label><input type="radio" name="go" value="no"> Ирэх боломжгүй</label></div></div>
@@ -154,7 +201,7 @@ button{cursor:pointer}
       <p id="rOut" style="margin-top:10px;font-weight:600;color:var(--wine)"></p>
     </form>
   </section>
-  <section class="lace rv"><div class="kick">Хүлээж байна</div><div class="names" style="font-size:40px" id="vSign"></div></section>
+  <section class="lace rv"><div class="kick">Уулзах хүртэл · Хайрын мэндтэй</div><div class="names" style="font-size:40px" id="vSign"></div></section>
   <p class="mark" id="mark" hidden></p>
 </main>
 
@@ -261,8 +308,9 @@ const CH=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
 function note(m,t,dur){const o=actx.createOscillator(),g=actx.createGain(),f=440*Math.pow(2,(m-69)/12);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05)}
 function loop(){if(!mOn)return;const t=actx.currentTime+.05;let k=0;for(const c of CH)for(const i of [0,1,2,3,2,1]){note(c[i]+12,t+k*.32,1.6);k++}mTimer=setTimeout(loop,k*320)}
 function music(on){if(!on&&!actx)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){return}
-  mOn=on;$("music").classList.toggle("on",on);$("music").style.opacity=on?1:.55;clearTimeout(mTimer);if(on)loop()}
-$("music").onclick=()=>music(!mOn);
+  mOn=on;$("music").classList.toggle("on",on);$("music").style.opacity=on?1:.55;$("rec").classList.toggle("on",on);
+  $("playIco").innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';$("play").ariaLabel=on?"Хөгжим зогсоох":"Хөгжим тоглуулах";clearTimeout(mTimer);if(on)loop()}
+$("music").onclick=$("play").onclick=()=>music(!mOn);
 
 // ── render an invitation ──
 let cdTimer=null;
@@ -270,7 +318,8 @@ function render(I,{paid,demo}){
   document.title=`${I.a} & ${I.b} · Хуримын урилга`;
   $("vNames").innerHTML="";$("vNames").append(I.a||"",Object.assign(document.createElement("i"),{textContent:"&"}),I.b||"");
   $("vWhen").textContent=[fmt(I.d),I.t].filter(Boolean).join(" · ");$("vGreet").textContent=I.g;$("vGreet").hidden=!I.g;
-  $("vSign").textContent=`${I.a} & ${I.b}`;
+  $("vSign").textContent=`${I.a} & ${I.b}`;const ini=`${I.a[0]||""}&${I.b[0]||""}`;$("recIni").textContent=ini;$("vIni").textContent=ini;$("rSeal").textContent=(I.a[0]||"")+(I.b[0]||"");
+  $("sRec").hidden=!I.mu;$("sRec").nextElementSibling.hidden=!I.mu;$("sRsvp").classList.remove("open");$("renv").onclick=()=>{$("sRsvp").classList.add("open");setTimeout(()=>$("rName").focus({preventScroll:true}),300)};
   const target=isDate(I.d)?new Date(`${I.d}T${I.t||"12:00"}:00`):null;$("sCd").hidden=!target;clearInterval(cdTimer);
   const tick=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;$("cdD").textContent=d;$("cdH").textContent=h;$("cdM").textContent=m;$("cdS").textContent=s};
   if(target){tick();cdTimer=setInterval(tick,1000)}
