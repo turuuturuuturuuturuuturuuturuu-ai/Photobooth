@@ -305,7 +305,7 @@ img.ph{display:block;width:100%;height:100%;object-fit:cover;background:#bdb6ab}
 <section class="make" id="make" hidden>
   <div class="top"><a href="/">← Каталог руу буцах</a><h1>Noir</h1><p class="sub">Хосын зурагтай, хар цагаан тансаг урилга. Бөглөөд урьдчилж хараарай.</p></div>
   <fieldset><legend>Хос</legend>
-    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Болд"></div></div>
+    <div class="two"><div class="f"><label for="iA">Нэр 1</label><input id="iA" maxlength="20" value="Анар"></div><div class="f"><label for="iB">Нэр 2</label><input id="iB" maxlength="20" value="Заяа"></div></div>
     <div class="two"><div class="f"><label for="iD">Хуримын өдөр</label><input id="iD" type="date"></div><div class="f"><label for="iT">Цаг</label><input id="iT" type="time" value="16:00"></div></div>
     <div class="f"><label for="iG">Мэндчилгээ</label><textarea id="iG" maxlength="320">Бид анхны гэр бүлийн баяраа — хуримаа тэмдэглэх гэж байна.
 Энэ өдөр хамгийн дотны хүмүүс маань бидний дэргэд байгаасай гэж хүсэж байна.</textarea></div>
@@ -314,7 +314,7 @@ img.ph{display:block;width:100%;height:100%;object-fit:cover;background:#bdb6ab}
     <div class="tiles" id="tiles"></div>
     <label class="chk"><input type="checkbox" id="iBw" checked> Зургийг хар цагаан болгох</label>
     <p class="hint">Зураг бүрийг 1.5MB хүртэл хэмжээтэй болгож автоматаар багасгана. Хүүхэд насны зураг заавал биш.</p>
-    <div class="two" style="margin-top:12px"><div class="f"><label for="iCa">Хүүхэд насны нэр 1</label><input id="iCa" maxlength="16" placeholder="Анараа"></div><div class="f"><label for="iCb">Хүүхэд насны нэр 2</label><input id="iCb" maxlength="16" placeholder="Болдоо"></div></div>
+    <div class="two" style="margin-top:12px"><div class="f"><label for="iCa">Хүүхэд насны нэр 1</label><input id="iCa" maxlength="16" placeholder="Анараа"></div><div class="f"><label for="iCb">Хүүхэд насны нэр 2</label><input id="iCb" maxlength="16" placeholder="Заяахан"></div></div>
   </fieldset>
   <fieldset><legend>Байршил</legend>
     <div class="f"><label for="iV">Танхимын нэр</label><input id="iV" maxlength="60" value="Шангри-Ла зочид буудал"></div>
@@ -394,7 +394,7 @@ function art(seed,w=600,h=520){const c=document.createElement("canvas");c.width=
   for(let i=0;i<14;i++){const cx=r()*w,cy=r()*h,rad=30+r()*180,rg=x.createRadialGradient(cx,cy,0,cx,cy,rad);rg.addColorStop(0,`rgba(255,250,240,${.12+r()*.3})`);rg.addColorStop(1,"rgba(255,250,240,0)");x.fillStyle=rg;x.fillRect(0,0,w,h)}
   x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;for(let i=0;i<3;i++){x.beginPath();x.ellipse(w*(.3+r()*.4),h*(.4+r()*.3),40+r()*60,60+r()*80,r(),0,7);x.stroke()}
   const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*26;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0);return c.toDataURL("image/jpeg",.8)}
-const DEMO=(()=>{const d=new Date(Date.now()+160*864e5);const I=norm({a:"Анар",b:"Болд",g:$("iG").value,d:ymd(d),t:"16:00",ca:"Анараа",cb:"Болдоо",
+const DEMO=(()=>{const d=new Date(Date.now()+160*864e5);const I=norm({a:"Анар",b:"Заяа",g:$("iG").value,d:ymd(d),t:"16:00",ca:"Анараа",cb:"Заяахан",
   p:[["15:00","Зочдыг угтах"],["16:00","Гэрлэлтийн ёслол"],["17:00","Хүлээн авалт"],["21:00","Бялуу"],["22:00","Бүжиг"],["23:00","Баярын төгсгөл"]],
   v:"Шангри-Ла зочид буудал",ad:"Улаанбаатар, Олимпийн гудамж 19А",c:["#e8dccb","#d9b4b4","#a9b98f","#9c8470","#3b2a26"],dt:$("iDt").value,gf:$("iGf").value,
   nh:"Цэцэг",nb:"Бид цэцэгт их дуртай ч удаан хадгалж чаддаггүй. Цэцгийн оронд сайн дарс эсвэл дуртай номоо бэлэглээрэй.",r:ymd(new Date(d-30*864e5)),ph:"",mu:1,bw:1,
