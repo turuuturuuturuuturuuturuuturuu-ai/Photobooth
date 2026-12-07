@@ -180,6 +180,14 @@ const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const P=[
   {id:"noir",cat:"wed",name:"Noir",badge:"Шинэ",feat:"Хосын зураг + photobooth тууз + хөгжим + асуулга",price:"noir",fallback:39000,order:1,
    phones:["/noir/#demo&mock=1&at=cover","/noir/#demo&mock=1&at=top","/noir/#demo&mock=1&at=sProg"],demo:"/noir/#demo",make:"/noir/",dots:["#2b2622","#efe9df"]},
+  {id:"silk",cat:"wed",name:"Торго",badge:"Шинэ",feat:"Цагаан минимал · зураг дээр дарж нээнэ · 2 байршил",price:"tmpl",fallback:35000,order:1.1,
+   phones:["/t/#demo=silk&mock=1&at=cover","/t/#demo=silk&mock=1&at=top","/t/#demo=silk&mock=1&at=sDet"],demo:"/t/#demo=silk",make:"/t/#new=silk",dots:["#ffffff","#2a2a2a"]},
+  {id:"forest",cat:"wed",name:"Ой",badge:"Шинэ",feat:"Бүтэн дэлгэцийн зураг · урагдсан цаас · ногоон",price:"tmpl",fallback:35000,order:1.2,
+   phones:["/t/#demo=forest&mock=1&at=cover","/t/#demo=forest&mock=1&at=top","/t/#demo=forest&mock=1&at=sDet"],demo:"/t/#demo=forest",make:"/t/#new=forest",dots:["#56634b","#f1efe8"]},
+  {id:"rose",cat:"wed",name:"Сарнай",badge:"Шинэ",feat:"Polaroid зурагтай дугтуй · ягаан тансаг",price:"tmpl",fallback:35000,order:1.3,
+   phones:["/t/#demo=rose&mock=1&at=cover","/t/#demo=rose&mock=1&at=top","/t/#demo=rose&mock=1&at=sDet"],demo:"/t/#demo=rose",make:"/t/#new=rose",dots:["#c98d97","#fff9f8"]},
+  {id:"ivory",cat:"wed",name:"Зааны яс",badge:"Шинэ",feat:"Нэхсэн тортой дугтуй нээгдэнэ · сонгодог",price:"tmpl",fallback:35000,order:1.4,
+   phones:["/t/#demo=ivory&mock=1&at=cover","/t/#demo=ivory&mock=1&at=top","/t/#demo=ivory&mock=1&at=sDet"],demo:"/t/#demo=ivory",make:"/t/#new=ivory",dots:["#9a7b52","#f7f2e8"]},
   {id:"lace",cat:"wed",name:"Lace",badge:"Хит",hit:1,feat:"Дугтуй нээгдэх анимаци + пянз хөгжим + календарь",price:"lace",fallback:29000,order:2,
    phones:["/lace/#demo&mock=1&at=cover","/lace/#demo&mock=1&at=top","/lace/#demo&mock=1&at=sVenue"],demo:"/lace/#demo",make:"/lace/",dots:["#5c1622","#f7efe1"]},
   {id:"invite",cat:"love",name:"Болзооны урилга",feat:"3D пикник дүр зураг + зугтдаг «Үгүй» товч",price:"free",order:3,
@@ -187,7 +195,7 @@ const P=[
   {id:"booth",cat:"fun",name:"Photobooth",feat:"Камераар 4 зураг · хуучны тууз · найзтайгаа хамт",price:"free",order:4,
    phones:[],demo:"/photobooth/",make:"/photobooth/",dots:["#1d1b19","#fbfaf7"]}
 ];
-let prices={lace:29000,noir:39000};
+let prices={lace:29000,noir:39000,tmpl:35000};
 const fmt=n=>Number(n).toLocaleString("en-US")+"₮";
 const priceOf=p=>p.price=="free"?0:(prices[p.price]||p.fallback);
 
