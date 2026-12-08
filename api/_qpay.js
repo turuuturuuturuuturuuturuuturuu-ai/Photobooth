@@ -11,9 +11,10 @@ const PRICES = {
   noir: num(process.env.PRICE_NOIR_MNT, 39000),     // photo wedding invitation (Noir)
   tmpl: num(process.env.PRICE_TMPL_MNT, 35000),     // multi-theme invitation (/t/)
   ny: num(process.env.PRICE_NY_MNT, 35000),         // New Year party invitation (/ny/)
+  card: num(process.env.PRICE_CARD_MNT, 9900),      // 3D New Year greeting card (/card/)
 };
 const PRICE = PRICES.premium;
-const NAMES = { premium: "Премиум загвар", lace: "Хуримын урилга (Lace)", noir: "Зурагтай хуримын урилга (Noir)", tmpl: "Хуримын урилга (загварууд)", ny: "Шинэ жилийн урилга" };
+const NAMES = { premium: "Премиум загвар", lace: "Хуримын урилга (Lace)", noir: "Зурагтай хуримын урилга (Noir)", tmpl: "Хуримын урилга (загварууд)", ny: "Шинэ жилийн урилга", card: "Шинэ оны 3D мэндчилгээ" };
 const HOURS = Math.max(1, parseInt(process.env.UNLOCK_HOURS || "24", 10) || 24);       // how long premium stays open
 
 const hasCreds = () => !!(USER && PASS && INVOICE_CODE);
