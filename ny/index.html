@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шинэ жилийн урилга</title>
+<meta name="theme-color" content="#121013">
+<meta property="og:title" content="Шинэ жилийн урилга ✨">
+<meta property="og:description" content="Нээж үзээд хариугаа өгөөрэй.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@400;500&family=Tenor+Sans&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive, warm, a little glamorous
+   IDEA: a midnight-black evening card — clinking glasses, a gilded frame that hides the venue, a mirror ball over the programme
+   COLOUR and TYPE: near-black, deep wine, brushed gold; Playfair Display caps + Vibes script + Tenor Sans small caps
+   LAYOUT: one centred column; arched wine and charcoal panels step down the page */
+@font-face{font-family:'Vibes MN';src:url(/fonts/GreatVibesMN.woff2) format('woff2');font-display:swap}
+:root{--bg:#121013;--panel:#1f1b20;--wine:#7a1730;--wine2:#5e1023;--gold:#d6ad62;--gold2:#f5e0a8;--ink:#f3ece1;--soft:#b8ab99;--line:rgba(214,173,98,.35)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0b0a0c;color:var(--ink);font:400 18px/1.55 'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.script{font-family:'Vibes MN','Great Vibes',cursive;font-weight:400}
+.cap{font-family:'Tenor Sans',Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.disp{font-family:'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+.gold{background:linear-gradient(100deg,#b8873d 0%,#f7e2a8 30%,#c99a4c 52%,#fbe9b8 72%,#b07f37 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.star{display:inline-block;width:1em;height:1em;fill:url(#gGold);vertical-align:middle}
+.col{max-width:480px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden}
+
+/* banner, floating controls */
+.banner{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--wine);color:#fff;font:500 11px/1.4 Inter,sans-serif;letter-spacing:.06em;text-align:center;padding:7px 12px}
+.music,.back{position:fixed;z-index:55;bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(18,16,19,.85);color:var(--gold2);display:grid;place-items:center}
+.music{right:16px}.back{left:16px;width:auto;padding:0 16px;border-radius:999px;font:500 13px Inter,sans-serif}
+.music svg{width:16px;height:16px}
+
+/* sparkles */
+.spk{position:absolute;width:var(--s,18px);height:var(--s,18px);fill:url(#gGold);animation:tw 3.2s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(20deg)}}
+
+/* cover */
+.cover{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse 80% 60% at 50% 40%,#2a1d24 0%,#121013 70%);display:grid;place-items:center;text-align:center;padding:24px}
+.cover .fr{position:relative;width:min(78vw,330px);aspect-ratio:260/340;display:grid;place-items:center;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .7s}
+.cover .fr svg.f{position:absolute;inset:0;width:100%;height:100%}
+.cover .in{position:relative;padding:0 30px}
+.cover .k{font-size:40px;line-height:1;margin-bottom:4px}
+.cover h1{font-size:clamp(30px,9vw,42px);line-height:1.05}
+.cover .yr{font:400 22px 'Playfair Display',serif;letter-spacing:.3em;margin-top:8px;color:var(--gold2)}
+.cover .who{font-size:13px;color:var(--soft);margin-top:14px}
+.openb{margin-top:28px;min-height:52px;padding:0 30px;border-radius:999px;background:linear-gradient(100deg,#b8873d,#f3d998 45%,#c3924a);color:#231a12;font:600 14px Inter,sans-serif;letter-spacing:.06em;box-shadow:0 10px 30px rgba(214,173,98,.25);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 10px 40px rgba(214,173,98,.5)}}
+.cover.go .fr{transform:scale(1.25);opacity:0}.cover.go .openb{opacity:0;transition:opacity .3s}
+.cover.go{opacity:0;transition:opacity .6s .5s}
+#fx{position:fixed;inset:0;z-index:45;pointer-events:none}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:72px 22px 30px}
+.hero .k{font-size:44px;line-height:1}
+.hero h1{font-size:clamp(40px,12vw,58px);line-height:1;margin-top:4px}
+.hero .yr{font:400 26px 'Playfair Display',serif;letter-spacing:.32em;margin-top:10px;color:var(--gold2)}
+.cheers{width:min(78vw,320px);margin:26px auto -40px;display:block;position:relative;z-index:2}
+.cheers .gl{transform-box:fill-box;transform-origin:50% 100%}
+.cheers .l{animation:clinkL 3.6s ease-in-out infinite}.cheers .r{animation:clinkR 3.6s ease-in-out infinite}
+@keyframes clinkL{0%,100%{transform:rotate(-2deg)}45%,55%{transform:rotate(7deg)}}
+@keyframes clinkR{0%,100%{transform:rotate(2deg)}45%,55%{transform:rotate(-7deg)}}
+.cheers .bang{transform-box:fill-box;transform-origin:center;opacity:0;animation:bang 3.6s ease-out infinite}
+@keyframes bang{0%,44%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.4)}}
+.cheers .bb{animation:bub 2.6s linear infinite;animation-delay:var(--d)}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}
+
+/* arched panels */
+.arch{position:relative;margin:0 -1px;padding:96px 28px 60px;border-radius:50% 50% 0 0/150px 150px 0 0;text-align:center}
+.wine{background:linear-gradient(180deg,var(--wine) 0%,var(--wine2) 100%)}
+.char{background:var(--panel)}
+.sal{font-size:38px;line-height:1.1;margin-bottom:16px}
+.txt{font-family:'Tenor Sans',Inter,sans-serif;font-size:13px;line-height:1.7;letter-spacing:.06em;text-transform:uppercase;max-width:330px;margin:0 auto;white-space:pre-line}
+.date{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px}
+.date .star{font-size:48px}
+.date .dd{font:400 92px/1 'Playfair Display',serif}
+.date .mo{text-align:left;line-height:1.15}
+.date .mo b{display:block;font:400 13px 'Tenor Sans',sans-serif;letter-spacing:.14em}
+.date .mo span{font:400 38px 'Playfair Display',serif}
+.date .tm{font:400 13px 'Tenor Sans',sans-serif;letter-spacing:.14em;color:var(--gold2);margin-top:4px}
+
+/* gilded venue frame */
+.venue{position:relative;padding:0 22px 40px;margin-top:-70px;text-align:center;z-index:2}
+.gframe{position:relative;width:min(74vw,290px);aspect-ratio:260/320;margin:0 auto;display:block;perspective:900px}
+.gframe svg.f{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.gframe .face{position:absolute;inset:16%;display:grid;place-items:center;padding:6px;background:#141114;transition:opacity .5s,transform .6s}
+.gframe .face.a{font:400 20px/1.2 'Playfair Display',serif;text-transform:uppercase}
+.gframe .face.a small{display:block;font:400 11px 'Tenor Sans',sans-serif;letter-spacing:.14em;color:var(--soft);margin-top:10px}
+.gframe .face.b{opacity:0;transform:rotateY(90deg);align-content:center;gap:6px}
+.gframe .face.b b{font:400 19px/1.2 'Playfair Display',serif;text-transform:uppercase}
+.gframe .face.b span{font-size:15px;color:var(--soft);line-height:1.35}
+.gframe.open .face.a{opacity:0;transform:rotateY(-90deg)}.gframe.open .face.b{opacity:1;transform:none}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.acts a,.acts button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font:500 13px Inter,sans-serif;text-decoration:none;display:inline-flex;align-items:center}
+
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:8px auto 0;padding:0 22px 56px;text-align:center}
+.cd b{display:block;font:400 34px 'Playfair Display',serif}
+.cd small{font:400 10px 'Tenor Sans',sans-serif;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+.h2{font-size:30px;line-height:1.15;text-align:center}
+.h2s{font-size:36px;text-align:center;margin-top:-6px}
+
+/* programme + mirror ball */
+.prog{position:relative;padding:20px 22px 80px;text-align:center}
+.ball{position:absolute;right:-58px;bottom:-10px;width:150px;opacity:.95}
+.ball .sh{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:translateX(-24px)}}
+.line{position:absolute;left:-30px;top:40px;width:120px;opacity:.8}
+.tl{list-style:none;max-width:300px;margin:26px auto 0}
+.tl li{padding:12px 0}
+.tl time{display:block;font:400 30px 'Playfair Display',serif}
+.tl span{font:400 13px 'Tenor Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tl li+li::before{content:"✦";display:block;color:var(--gold);font-size:12px;margin:-4px 0 14px}
+
+/* dress code */
+.sw{display:flex;justify-content:center;margin:26px 0 8px}
+.sw i{width:70px;height:70px;border-radius:50%;margin-left:-16px;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.sw i:first-child{margin-left:0}
+.ins{font-size:28px;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px -10px 0}
+.grid .ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px}
+
+/* contacts */
+.who b{display:block;font:400 22px 'Playfair Display',serif;margin-top:20px}
+.who a{color:var(--gold2);font:500 15px Inter,sans-serif;text-decoration:none;display:inline-block;margin-top:6px;padding:10px 0}
+
+/* rsvp */
+.rsvp{padding:70px 26px 40px;text-align:center}
+.rsvp .when{font-size:24px;margin-top:4px}
+form{text-align:left;max-width:360px;margin:26px auto 0;font-family:Inter,sans-serif;font-size:14px}
+.fld{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font-size:16px;color:var(--ink);margin-bottom:18px}
+.fld::placeholder{color:var(--soft);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.q{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:6px 0 10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:40px}
+.opt input{appearance:none;width:20px;height:20px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.opt input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.opt input[type=checkbox]{border-radius:4px}.opt input[type=checkbox]:checked::after{border-radius:2px}
+.send{display:block;margin:24px auto 0;min-height:48px;padding:0 34px;border-radius:999px;background:var(--wine);color:#fff;font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#rOut{text-align:center;color:var(--gold2);margin-top:12px;min-height:20px}
+.end{text-align:center;padding:30px 22px 110px}
+.end .script{font-size:38px;line-height:1.1}
+.mark{font:400 12px Inter,sans-serif;color:var(--soft);margin-top:30px}.mark a{color:var(--gold2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.mock .banner,.mock .music,.mock .back,.mock .mark{display:none!important}.mock .rv{opacity:1!important;transform:none!important;transition:none!important}.mock{scroll-behavior:auto!important}
+[hidden]{display:none!important}
+/* builder */
+.make{max-width:560px;margin:0 auto;padding:28px 18px 130px;font-family:Inter,sans-serif;font-size:15px;background:var(--bg);min-height:100vh}
+.make .top a{font-size:13px;color:var(--soft);text-decoration:none}
+.make h1{font:400 50px/1.05 'Vibes MN',cursive;margin:12px 0 6px}
+.make .sub{color:var(--soft);margin-bottom:16px}
+.make fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 8px;margin:0}
+.make legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);padding-right:10px}
+.f{margin-bottom:14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.f input,.f textarea,.prow input{width:100%;min-height:48px;border:1px solid #3a3238;border-radius:10px;background:#1b181c;padding:12px 14px;font-size:16px;color:var(--ink);color-scheme:dark}
+.f textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prow{display:grid;grid-template-columns:132px 1fr 44px;gap:8px;margin-bottom:8px}.prow input{padding:0 10px}
+.prow button,.add{border:1px dashed #5a4f56;border-radius:10px;min-height:46px}.add{width:100%;font-weight:500}
+.cols{display:flex;gap:10px;flex-wrap:wrap}.cols input{width:50px;height:50px;border:0;border-radius:50%;padding:0;background:none}
+.chk{display:flex;align-items:center;gap:10px;margin:8px 0}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:3/4;border:1px dashed #5a4f56;border-radius:12px;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--soft);background:#1b181c;padding:6px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .st{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:4px}
+.tile .x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;z-index:2}
+.tile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hint{font-size:12px;color:var(--soft);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(18,16,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));font-family:Inter,sans-serif}
+.bar div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.pill{flex:1;min-height:52px;border-radius:999px;font:600 15px Inter,sans-serif;border:1px solid var(--gold);color:var(--gold2);white-space:nowrap;padding:0 14px}
+.pill.dark{background:linear-gradient(100deg,#b8873d,#f3d998 45%,#c3924a);color:#231a12;border:0}
+.out{display:none;margin-top:18px;background:#1b181c;border:1px solid var(--line);border-radius:14px;padding:14px}.out.show{display:block}
+.out input{width:100%;min-height:44px;border:1px solid #3a3238;background:#121013;color:var(--ink);border-radius:10px;padding:0 10px;margin:10px 0;font-size:14px}
+.out .r{display:flex;gap:8px}.out .r>*{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--gold);display:grid;place-items:center;font-weight:600;font-size:14px;text-decoration:none;color:var(--gold2)}
+.paybox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:16px;font-family:Inter,sans-serif}
+.paycard{position:relative;width:min(100%,400px);background:#1b181c;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
+.paycard .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.paycard h3{font:400 40px 'Playfair Display',serif;margin:4px 0}.paycard p{color:var(--soft);font-size:14px;margin-bottom:10px}
+.payx{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:18px}
+#payQR{width:min(210px,64vw);aspect-ratio:1;display:block;margin:6px auto 10px;background:#fff;border-radius:12px;padding:8px}
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:10px}
+.banks a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:11px}
+.banks img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8873d"/><stop offset=".35" stop-color="#f7e2a8"/><stop offset=".6" stop-color="#c99a4c"/><stop offset="1" stop-color="#f3d998"/></linearGradient>
+  <linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8b0" stop-opacity=".95"/><stop offset="1" stop-color="#c9973f" stop-opacity=".9"/></linearGradient>
+  <radialGradient id="gBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6dc"/><stop offset=".35" stop-color="#d9b46c"/><stop offset=".8" stop-color="#6d4c1c"/><stop offset="1" stop-color="#3a280e"/></radialGradient>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12C16 12.8 12.8 16 12 24C11.2 16 8 12.8 0 12C8 11.2 11.2 8 12 0Z"/></symbol>
+  <symbol id="frame" viewBox="0 0 260 320"><g fill="none" stroke="url(#gGold)">
+    <rect x="10" y="10" width="240" height="300" rx="6" stroke-width="7"/><rect x="24" y="24" width="212" height="272" rx="3" stroke-width="2"/><rect x="34" y="34" width="192" height="252" stroke-width="1"/>
+    <g stroke-width="3"><path d="M10 52C30 50 50 30 52 10"/><path d="M250 52C230 50 210 30 208 10"/><path d="M10 268C30 270 50 290 52 310"/><path d="M250 268C230 270 210 290 208 310"/></g>
+    <g fill="url(#gGold)" stroke="none"><circle cx="20" cy="20" r="9"/><circle cx="240" cy="20" r="9"/><circle cx="20" cy="300" r="9"/><circle cx="240" cy="300" r="9"/>
+      <path d="M130 0l10 10-10 10-10-10z"/><path d="M130 300l10 10-10 10-10-10z"/><path d="M0 160l10-10 10 10-10 10z"/><path d="M260 160l-10-10-10 10 10 10z"/></g>
+    <g stroke-width="2"><path d="M80 10q25 14 50 0q25 14 50 0"/><path d="M80 310q25-14 50 0q25-14 50 0"/><path d="M10 110q14 25 0 50q14 25 0 50"/><path d="M250 110q-14 25 0 50q-14 25 0 50"/></g></g></symbol>
+</defs></svg>
+
+<div class="banner" id="banner" hidden></div>
+<button class="music" id="music" hidden aria-label="Хөгжим"><svg viewBox="0 0 24 24" fill="currentColor" id="musicIco"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="back" id="backEdit" hidden>← Засах</button>
+<canvas id="fx" hidden></canvas>
+
+<section class="cover" id="cover" hidden>
+  <div>
+    <div class="fr"><svg class="f" aria-hidden="true"><use href="#frame"/></svg>
+      <div class="in"><div class="k script gold" id="cK"></div><h1 class="disp" id="cT"></h1><div class="yr" id="cY"></div></div></div>
+    <button class="openb" id="openBtn">Урилга нээх</button>
+  </div>
+</section>
+
+<main id="page" hidden><div class="col">
+  <section class="hero">
+    <svg class="spk" style="left:12%;top:40px;--s:22px" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spk" style="right:14%;top:120px;--s:14px;--d:1s" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spk" style="left:8%;top:300px;--s:16px;--d:2s" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spk" style="right:10%;top:330px;--s:26px;--d:.5s" aria-hidden="true"><use href="#spark"/></svg>
+    <div class="k script gold" id="hK"></div><h1 class="disp" id="hT"></h1><div class="yr" id="hY"></div>
+    <svg class="cheers" viewBox="0 0 320 260" aria-hidden="true">
+      <g class="bang"><use href="#spark" x="142" y="18" width="36" height="36" fill="url(#gGold)"/></g>
+      <g class="gl l"><g transform="translate(14 30)"><path d="M10 40Q75 28 140 40Q132 96 75 104Q18 96 10 40Z" fill="rgba(255,255,255,.08)" stroke="#f4ead6" stroke-width="2"/>
+        <path d="M18 52Q75 44 132 52Q122 92 75 98Q28 92 18 52Z" fill="url(#gLiq)"/>
+        <g fill="#fff8e6"><circle class="bb" cx="56" cy="88" r="2.2" style="--d:0s"/><circle class="bb" cx="78" cy="92" r="1.6" style="--d:.8s"/><circle class="bb" cx="96" cy="86" r="2" style="--d:1.6s"/></g>
+        <ellipse cx="75" cy="40" rx="65" ry="7" fill="none" stroke="#f4ead6" stroke-width="2"/>
+        <path d="M71 103L72 176h6l1-73" fill="rgba(255,255,255,.15)" stroke="#f4ead6" stroke-width="2"/><ellipse cx="75" cy="182" rx="36" ry="7" fill="rgba(255,255,255,.1)" stroke="#f4ead6" stroke-width="2"/></g></g>
+      <g class="gl r"><g transform="translate(156 30)"><path d="M10 40Q75 28 140 40Q132 96 75 104Q18 96 10 40Z" fill="rgba(255,255,255,.08)" stroke="#f4ead6" stroke-width="2"/>
+        <path d="M18 52Q75 44 132 52Q122 92 75 98Q28 92 18 52Z" fill="url(#gLiq)"/>
+        <g fill="#fff8e6"><circle class="bb" cx="60" cy="90" r="1.8" style="--d:.4s"/><circle class="bb" cx="82" cy="86" r="2.3" style="--d:1.2s"/><circle class="bb" cx="100" cy="90" r="1.5" style="--d:2s"/></g>
+        <ellipse cx="75" cy="40" rx="65" ry="7" fill="none" stroke="#f4ead6" stroke-width="2"/>
+        <path d="M71 103L72 176h6l1-73" fill="rgba(255,255,255,.15)" stroke="#f4ead6" stroke-width="2"/><ellipse cx="75" cy="182" rx="36" ry="7" fill="rgba(255,255,255,.1)" stroke="#f4ead6" stroke-width="2"/></g></g>
+    </svg>
+  </section>
+
+  <section class="arch wine" id="sHello" style="padding-bottom:130px">
+    <div class="sal script" id="vSal"></div>
+    <p class="txt" id="vGreet"></p>
+    <div class="date" id="vDate"><svg class="star" aria-hidden="true"><use href="#spark"/></svg><div class="dd" id="dD"></div><div class="mo"><b id="dM"></b><span id="dY"></span><div class="tm" id="dT"></div></div></div>
+  </section>
+
+  <section class="venue rv" id="sVenue">
+    <button class="gframe" id="gFrame" aria-expanded="false" aria-label="Байршлыг харах"><svg class="f" aria-hidden="true"><use href="#frame"/></svg>
+      <div class="face a">Дарж<br>байршлаа<br>үзээрэй<small>✦</small></div>
+      <div class="face b"><b id="vVenue"></b><span id="vAddr"></span></div></button>
+    <div class="acts" id="vActs" hidden><a id="vMap" target="_blank" rel="noopener">Газрын зураг</a><button id="vIcs" type="button">Календарьт нэмэх</button></div>
+  </section>
+
+  <div class="cd rv" id="vCd" aria-live="off"><div><b id="cdD">0</b><small>өдөр</small></div><div><b id="cdH">0</b><small>цаг</small></div><div><b id="cdM">0</b><small>минут</small></div><div><b id="cdS">0</b><small>секунд</small></div></div>
+
+  <section class="prog rv" id="sProg">
+    <svg class="ball" viewBox="0 0 150 190" aria-hidden="true"><line x1="75" y1="0" x2="75" y2="40" stroke="#c99a4c" stroke-width="2"/>
+      <clipPath id="cB"><circle cx="75" cy="110" r="62"/></clipPath><circle cx="75" cy="110" r="62" fill="url(#gBall)"/>
+      <g clip-path="url(#cB)"><g class="sh" id="facets"></g></g><circle cx="52" cy="86" r="10" fill="#fff" opacity=".55"/></svg>
+    <h2 class="h2 disp">Үдэшлэгийн хөтөлбөр</h2>
+    <ul class="tl" id="vProg"></ul>
+  </section>
+
+  <section class="arch char rv" id="sDress">
+    <h2 class="h2 disp">Хувцаслалт</h2>
+    <p class="txt" id="vDress" style="margin-top:16px"></p>
+    <div class="sw" id="vSw"></div>
+    <div id="insW"><div class="ins script gold">санаа авах зургууд</div><div class="grid" id="vIns"></div></div>
+  </section>
+
+  <section class="arch wine rv" id="sWho" style="border-radius:0;padding-top:60px">
+    <h2 class="h2 disp">Холбоо барих</h2>
+    <p class="txt" id="vNote" style="margin-top:16px"></p>
+    <svg class="star" style="font-size:22px;margin-top:18px" aria-hidden="true"><use href="#spark"/></svg>
+    <div class="who"><b id="vOrg"></b><a id="vTel"></a></div>
+  </section>
+
+  <section class="rsvp rv" id="sRsvp">
+    <h2 class="h2 disp">Ирэх эсэхээ<br>мэдэгдээрэй</h2>
+    <div class="when script gold" id="rWhen"></div>
+    <form id="rsvp">
+      <input class="fld" id="rName" maxlength="40" placeholder="Овог нэр" required aria-label="Овог нэр">
+      <div class="q">Ирэх боломжтой юу?</div>
+      <label class="opt"><input type="radio" name="go" value="yes" checked> Тийм, заавал ирнэ!</label>
+      <label class="opt"><input type="radio" name="go" value="no"> Харамсалтай нь ирж чадахгүй</label>
+      <div id="rPlusW"><div class="q" style="margin-top:16px">Хамт ирэх хүн</div>
+        <label class="opt"><input type="radio" name="cnt" value="1" checked> Ганцаараа</label>
+        <label class="opt"><input type="radio" name="cnt" value="2"> +1 хүнтэй</label></div>
+      <div id="rDrW"><div class="q" style="margin-top:16px">Ямар ундаа илүүд үзэх вэ?</div><div id="rDr"></div></div>
+      <input class="fld" id="rMsg" maxlength="200" placeholder="Нэмэлт үг (заавал биш)" style="margin-top:16px" aria-label="Нэмэлт үг">
+      <button class="send" type="submit">Илгээх</button>
+      <p id="rOut" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="end">
+    <svg class="star" style="font-size:30px" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="script gold" id="eWish">Шинэ оны мэнд хүргэе!</p>
+    <p class="mark" id="mark" hidden></p>
+  </section>
+</div></main>
+
+<section class="make" id="make" hidden>
+  <div class="top"><a href="/">← Каталог руу буцах</a><h1 class="gold">Шинэ жил</h1><p class="sub">Байгууллагын корпоратив, найз нөхөд, гэр бүлийн үдэшлэгт зориулсан урилга. Бөглөөд урьдчилж хараарай.</p></div>
+  <fieldset><legend>Үдэшлэг</legend>
+    <div class="two"><div class="f"><label for="iK">Дээд бичиг</label><input id="iK" maxlength="30" value="Шинэ жилийн"></div><div class="f"><label for="iTt">Гарчиг</label><input id="iTt" maxlength="22" value="Үдэшлэг" placeholder="Корпоратив"></div></div>
+    <div class="two"><div class="f"><label for="iD">Өдөр</label><input id="iD" type="date"></div><div class="f"><label for="iT">Эхлэх цаг</label><input id="iT" type="time" value="18:00"></div></div>
+    <div class="f"><label for="iH">Хандах үг</label><input id="iH" maxlength="40" value="Эрхэм хамт олон оо!"></div>
+    <div class="f"><label for="iG">Урилгын текст</label><textarea id="iG" maxlength="320">Он гарахын өмнөхөн бүгдээрээ нэг дор цугларч, оны амжилтаа тэмдэглэн хундага өргөцгөөе. Таныг хүлээж байна!</textarea></div>
+  </fieldset>
+  <fieldset><legend>Байршил</legend>
+    <div class="f"><label for="iV">Газрын нэр</label><input id="iV" maxlength="60" value="Шангри-Ла зочид буудал"></div>
+    <div class="f"><label for="iAd">Хаяг</label><input id="iAd" maxlength="120" value="Улаанбаатар, Олимпийн гудамж 19А"></div>
+  </fieldset>
+  <fieldset><legend>Хөтөлбөр</legend><div id="prog"></div><button type="button" class="add" id="addRow">+ Мөр нэмэх</button></fieldset>
+  <fieldset><legend>Хувцаслалт</legend><div class="cols" id="cols"></div>
+    <div class="f" style="margin-top:12px"><label for="iDt">Тайлбар</label><textarea id="iDt" maxlength="240">Хар, алтлаг, шампан өнгө — энэ үдшийн өнгө. Хамгийн гоё хувцсаа өмсөж, гялалзаарай!</textarea></div>
+    <div class="tiles" id="tiles"></div><p class="hint">Санаа авах зураг 6 хүртэл (заавал биш). Зургийг автоматаар багасгана.</p></fieldset>
+  <fieldset><legend>Зохион байгуулагч</legend>
+    <div class="two"><div class="f"><label for="iOn">Нэр</label><input id="iOn" maxlength="40" placeholder="Сараа · хүний нөөц"></div><div class="f"><label for="iPh">Утас (хариу энд ирнэ)</label><input id="iPh" type="tel" maxlength="20" placeholder="9911xxxx"></div></div>
+    <div class="f"><label for="iNt">Тэмдэглэл</label><textarea id="iNt" maxlength="200">Сайхан сэтгэлээ л аваад ирээрэй — бусдыг нь бид бэлдчихсэн! Асуух зүйл байвал зохион байгуулагчтай холбогдоорой.</textarea></div>
+  </fieldset>
+  <fieldset><legend>Хариу (RSVP)</legend>
+    <div class="f"><label for="iR">Хариу өгөх хугацаа</label><input id="iR" type="date"></div>
+    <div class="f"><label for="iDr">Ундааны сонголт (таслалаар, хоосон бол асуухгүй)</label><input id="iDr" maxlength="240" value="Шампан, Улаан дарс, Цагаан дарс, Виски, Согтууруулахгүй ундаа"></div>
+    <label class="chk"><input type="checkbox" id="iPl" checked> «+1 хүнтэй ирэх үү» гэж асуух</label>
+    <label class="chk"><input type="checkbox" id="iMu" checked> Хөгжимтэй</label>
+  </fieldset>
+  <div class="out" id="out"><b>Таны урилга бэлэн боллоо</b><input id="linkOut" readonly aria-label="Урилгын холбоос"><div class="r"><button id="copy">Хуулах</button><a id="open" target="_blank" rel="noopener">Нээх</a></div></div>
+</section>
+<div class="bar" id="bar" hidden><div><button class="pill" id="preview">Урьдчилж харах</button><button class="pill dark" id="buy">Холбоос авах</button></div></div>
+<div class="paybox" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payT"><div class="paycard">
+  <button class="payx" id="payX" aria-label="Хаах">✕</button><div class="k">Шинэ жилийн урилга · QPay</div>
+  <h3 id="payT"></h3><p>Нэг урилга · хязгааргүй зочин · баннергүй холбоос</p>
+  <img id="payQR" alt="QPay төлбөрийн QR код" hidden><div class="banks" id="banks"></div>
+  <p id="payS" style="font-weight:600;color:var(--ink)"></p><button class="pill dark" id="payDemo" hidden style="width:100%">Демо: төлсөн болгох</button></div></div>
+
+<script>
+{
+const BRAND="Photobooth";
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clean=(s,n)=>String(s||"").replace(/[\u0000-\u0009\u000b-\u001f<>]/g,"").trim().slice(0,n);
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return null}};
+const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d),isTime=t=>/^\d{2}:\d{2}$/.test(t),isHex=c=>/^#[0-9a-f]{6}$/i.test(c);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const LOCAL=location.hostname==="localhost";
+const isImg=u=>typeof u=="string"&&(/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/invites\/[A-Za-z0-9._-]{1,120}$/.test(u)||(LOCAL&&/^http:\/\/localhost:9100\/blobs\/[A-Za-z0-9._-]{1,120}$/.test(u)));
+const img=u=>u?Object.assign(document.createElement("img"),{className:"ph",src:u,alt:"",decoding:"async"}):Object.assign(document.createElement("div"),{className:"ph",style:"background:#2a2428"});
+
+function norm(j){j=j||{};const im=j.im||{};
+  return{k:clean(j.k,30),tt:clean(j.tt,22),h:clean(j.h,40),g:clean(j.g,320),d:isDate(j.d)?j.d:"",t:isTime(j.t)?j.t:"",
+  v:clean(j.v,60),ad:clean(j.ad,120),p:(Array.isArray(j.p)?j.p:[]).slice(0,8).map(r=>[isTime(r&&r[0])?r[0]:"",clean(r&&r[1],40)]).filter(r=>r[1]),
+  c:(Array.isArray(j.c)?j.c:[]).filter(isHex).slice(0,5),dt:clean(j.dt,240),on:clean(j.on,40),ph:clean(j.ph,20).replace(/[^0-9+ ]/g,""),nt:clean(j.nt,200),
+  r:isDate(j.r)?j.r:"",pl:j.pl?1:0,dr:(Array.isArray(j.dr)?j.dr:[]).map(x=>clean(x,30)).filter(Boolean).slice(0,8),mu:j.mu?1:0,
+  im:{s:(Array.isArray(im.s)?im.s:[]).slice(0,6).map(u=>isImg(u)?u:"").filter(Boolean)}}}
+
+// demo "inspiration" pictures are drawn in the browser, so the demo ships no photos
+function art(seed,w=300,h=400){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const tones=[["#2a2226","#0f0d0f"],["#c9a25a","#5a3d16"],["#efe2c6","#9d8661"],["#6b1428","#240710"]][seed%4];
+  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,tones[0]);g.addColorStop(1,tones[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let i=0;i<10;i++){const cx=r()*w,cy=r()*h,rad=20+r()*120,rg=x.createRadialGradient(cx,cy,0,cx,cy,rad);rg.addColorStop(0,`rgba(255,240,210,${.1+r()*.25})`);rg.addColorStop(1,"rgba(255,240,210,0)");x.fillStyle=rg;x.fillRect(0,0,w,h)}
+  x.fillStyle="rgba(0,0,0,.28)";x.beginPath();x.ellipse(w/2,h*.62,w*.2,h*.36,0,0,7);x.fill();x.beginPath();x.arc(w/2,h*.2,w*.09,0,7);x.fill();return c.toDataURL("image/jpeg",.8)}
+const DEMO=(()=>{const y=new Date().getFullYear(),d=new Date().getMonth()==11&&new Date().getDate()>27?`${y+1}-12-27`:`${y}-12-27`;
+  const I=norm({k:"Шинэ жилийн",tt:"Үдэшлэг",h:"Эрхэм хамт олон оо!",g:"Он гарахын өмнөхөн бүгдээрээ нэг дор цугларч, оны амжилтаа тэмдэглэн хундага өргөцгөөе. Таныг хүлээж байна!",
+  d,t:"18:00",v:"Шангри-Ла зочид буудал",ad:"Улаанбаатар, Олимпийн гудамж 19А",
+  p:[["18:00","Зочдыг угтах · шампан"],["19:00","Баярын оройн зоог"],["20:00","Оны шагнал гардуулах"],["21:00","Шоу хөтөлбөр"],["22:00","Бүжиг ба DJ"]],
+  c:["#0d0c0d","#c79b4a","#e9dcc5","#6b1428"],dt:"Хар, алтлаг, шампан өнгө — энэ үдшийн өнгө. Хамгийн гоё хувцсаа өмсөж, гялалзаарай!",
+  on:"Сараа · хүний нөөц",ph:"9911 0000",nt:"Сайхан сэтгэлээ л аваад ирээрэй — бусдыг нь бид бэлдчихсэн! Асуух зүйл байвал зохион байгуулагчтай холбогдоорой.",
+  r:`${d.slice(0,4)}-12-20`,pl:1,dr:["Шампан","Улаан дарс","Цагаан дарс","Виски","Согтууруулахгүй ундаа"],mu:1});
+  I.im.s=[0,1,2,3,4,5].map(i=>art(i+1));return I})();
+
+// ── music: an original bell-like arpeggio, synthesised in the browser ──
+let actx=null,mOn=false,mTimer=null;const CH=[[64,67,71,76],[62,66,69,74],[60,64,67,72],[62,67,71,74]];
+function note(m,t,dur){for(const [mul,v] of [[1,.07],[2,.025],[3,.012]]){const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=440*Math.pow(2,(m-69)/12)*mul;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05)}}
+function loop(){if(!mOn)return;const t=actx.currentTime+.05;let k=0;for(const c of CH)for(const i of [0,2,1,3,2,1]){note(c[i]+12,t+k*.3,1.6);k++}mTimer=setTimeout(loop,k*300)}
+function music(on){if(!on&&!actx)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume()}catch(e){return}
+  mOn=on;$("musicIco").innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';clearTimeout(mTimer);if(on)loop()}
+$("music").onclick=()=>music(!mOn);
+
+// mirror-ball facets
+(()=>{const g=$("facets"),ns="http://www.w3.org/2000/svg";let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let y=44;y<180;y+=11)for(let x=0;x<190;x+=11){const q=document.createElementNS(ns,"rect");q.setAttribute("x",x);q.setAttribute("y",y);q.setAttribute("width",10);q.setAttribute("height",10);
+    const v=r();q.setAttribute("fill",v>.82?"#fff7de":v>.5?"#e8c780":"#5a3d16");q.setAttribute("opacity",(.25+v*.6).toFixed(2));g.append(q)}})();
+
+// gold confetti when the card opens
+function burst(){if(RM)return;const c=$("fx"),x=c.getContext("2d");c.hidden=false;c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:2+Math.random()*4,a:Math.random()*6,c:["#f5e0a8","#d6ad62","#b8873d","#7a1730","#fff"][Math.random()*5|0]}));
+  const t0=performance.now();(function f(t){const k=(t-t0)/2200;x.clearRect(0,0,c.width,c.height);if(k>1){c.hidden=true;return}
+    for(const p of P){p.vy+=.35;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.globalAlpha=1-k;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r)
+      ;x.restore()}requestAnimationFrame(f)})(t0)}
+
+let cdTimer=null;
+function render(I,{paid,demo}){
+  const [y,m,dd]=isDate(I.d)?I.d.split("-").map(Number):[0,0,0];
+  document.title=`${I.k} ${I.tt} · Урилга`;
+  for(const p of ["c","h"]){$(p+"K").textContent=I.k;$(p+"T").textContent=I.tt;$(p+"Y").textContent=y||""}
+  $("vSal").textContent=I.h;$("vGreet").textContent=I.g;
+  $("vDate").hidden=!isDate(I.d);$("dD").textContent=dd;$("dM").textContent=m?`${m}-р сар`:"";$("dY").textContent=y||"";$("dT").textContent=I.t?`${I.t} цагаас`:"";
+  $("vVenue").textContent=I.v;$("vAddr").textContent=I.ad;$("sVenue").hidden=!(I.v||I.ad);$("gFrame").classList.remove("open");$("vActs").hidden=true;
+  $("gFrame").onclick=()=>{const o=$("gFrame").classList.toggle("open");$("gFrame").setAttribute("aria-expanded",o);$("vActs").hidden=!o};
+  $("vMap").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(I.ad||I.v);
+  $("vIcs").hidden=!isDate(I.d);$("vIcs").onclick=()=>{const esc=s=>s.replace(/[\\;,]/g,c=>"\\"+c);const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+BRAND+"//NY//MN","BEGIN:VEVENT","UID:"+Date.now()+"@ny","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+I.d.replace(/-/g,"")+"T"+(I.t||"18:00").replace(":","")+"00","SUMMARY:"+esc(`${I.k} ${I.tt}`),"LOCATION:"+esc([I.v,I.ad].filter(Boolean).join(", ")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="shine-jil.ics";document.body.append(a);a.click();a.remove()};
+  const target=isDate(I.d)?new Date(`${I.d}T${I.t||"18:00"}:00`):null;$("vCd").hidden=!target||target<new Date();clearInterval(cdTimer);
+  const tick=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));const D=Math.floor(s/86400);s-=D*86400;const H=Math.floor(s/3600);s-=H*3600;const M=Math.floor(s/60);s-=M*60;$("cdD").textContent=D;$("cdH").textContent=H;$("cdM").textContent=M;$("cdS").textContent=s};
+  if(target){tick();cdTimer=setInterval(tick,1000)}
+  const ul=$("vProg");ul.innerHTML="";I.p.forEach(([t,x])=>{const li=document.createElement("li");li.append(Object.assign(document.createElement("time"),{textContent:t}),Object.assign(document.createElement("span"),{textContent:x}));ul.append(li)});$("sProg").hidden=!I.p.length;
+  $("vDress").textContent=I.dt;const sw=$("vSw");sw.innerHTML="";I.c.forEach(c=>{const i=document.createElement("i");i.style.background=`linear-gradient(125deg,${c} 15%,rgba(255,255,255,.4) 35%,${c} 55%,rgba(0,0,0,.25) 80%,${c})`;i.style.backgroundColor=c;sw.append(i)});
+  const gi=$("vIns");gi.innerHTML="";I.im.s.forEach(u=>gi.append(img(u)));$("insW").hidden=!I.im.s.length;$("sDress").hidden=!(I.dt||I.c.length||I.im.s.length);
+  $("vNote").textContent=I.nt;$("vOrg").textContent=I.on;$("vTel").textContent=I.ph;$("vTel").href="tel:"+I.ph.replace(/\s/g,"");$("vTel").hidden=!I.ph;$("sWho").hidden=!(I.nt||I.on||I.ph);
+  $("rWhen").textContent=I.r?`${Number(I.r.slice(5,7))}-р сарын ${Number(I.r.slice(8))}-ны дотор`:"";
+  $("rPlusW").hidden=!I.pl;const rd=$("rDr");rd.innerHTML="";I.dr.forEach(x=>{const l=document.createElement("label");l.className="opt";l.append(Object.assign(document.createElement("input"),{type:"checkbox",value:x}),x);rd.append(l)});
+  const sync=()=>{const go=document.querySelector("input[name=go]:checked").value=="yes";$("rPlusW").hidden=!go||!I.pl;$("rDrW").hidden=!go||!I.dr.length};document.querySelectorAll("input[name=go]").forEach(r=>r.onchange=sync);sync();
+  $("rsvp").onsubmit=async e=>{e.preventDefault();const go=document.querySelector("input[name=go]:checked").value=="yes";const plus=I.pl&&document.querySelector("input[name=cnt]:checked").value=="2";
+    const dr=[...rd.querySelectorAll("input:checked")].map(i=>i.value);
+    const txt=`✨ ${I.k} ${I.tt} · хариу\n${clean($("rName").value,40)}: ${go?"Ирнэ"+(plus?" (+1 хүнтэй)":""):"Ирэх боломжгүй"}${go&&dr.length?"\nУндаа: "+dr.join(", "):""}${$("rMsg").value.trim()?"\n"+clean($("rMsg").value,200):""}`;
+    if(I.ph){location.href=`sms:${I.ph.replace(/\s/g,"")}${/iPhone|iPad/.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(txt)}`;$("rOut").textContent="Мессеж бэлэн боллоо, илгээгээрэй";return}
+    try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);$("rOut").textContent="Хуулсан ✓ Зохион байгуулагчид илгээгээрэй"}}catch(err){}};
+  $("mark").hidden=paid;$("mark").innerHTML="";$("mark").append(`${BRAND}-аар хийсэн · `,Object.assign(document.createElement("a"),{href:"/",textContent:"Өөрийн урилгаа хийх"}));
+  $("banner").hidden=paid;$("banner").textContent=demo?"ЖИШЭЭ УРИЛГА":"ЗАГВАР · Энэ урилгын төлбөр төлөгдөөгүй байна";
+  $("music").hidden=!I.mu;
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in");RM?el.classList.add("in"):io.observe(el)})}
+
+function cover(I){$("page").hidden=true;$("cover").hidden=false;$("cover").classList.remove("go");window.scrollTo(0,0);
+  $("openBtn").onclick=()=>{if(I.mu)music(true);burst();$("page").hidden=false;window.scrollTo(0,0);if(RM){$("cover").hidden=true;return}$("cover").classList.add("go");setTimeout(()=>$("cover").hidden=true,1100)}}
+
+// ── builder ──
+function addRow(t="",x=""){if($("prog").children.length>=8)return;const r=document.createElement("div");r.className="prow";r.append(Object.assign(document.createElement("input"),{type:"time",value:t,ariaLabel:"Цаг"}),Object.assign(document.createElement("input"),{value:x,maxLength:40,placeholder:"Юу болох вэ",ariaLabel:"Үйл явдал"}));
+  const del=Object.assign(document.createElement("button"),{type:"button",textContent:"✕",ariaLabel:"Мөр устгах"});del.onclick=()=>r.remove();r.append(del);$("prog").append(r)}
+DEMO.p.forEach(r=>addRow(...r));$("addRow").onclick=()=>addRow();
+DEMO.c.forEach(c=>$("cols").append(Object.assign(document.createElement("input"),{type:"color",value:c,ariaLabel:"Хувцасны өнгө"})));
+$("iD").value=DEMO.d;$("iR").value=DEMO.r;
+const photos={};
+function resize(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.84)};im.onerror=no;im.src=u})}
+[0,1,2,3,4,5].forEach(i=>{const k="s"+i,label="Зураг "+(i+1);const t=document.createElement("label");t.className="tile";const sp=document.createElement("span");sp.textContent="+ "+label;const inp=Object.assign(document.createElement("input"),{type:"file",accept:"image/*",ariaLabel:label});t.append(sp,inp);$("tiles").append(t);
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;t.querySelectorAll("img,.st,.x").forEach(e=>e.remove());
+    const pv=Object.assign(document.createElement("img"),{src:URL.createObjectURL(f),alt:""});const st=Object.assign(document.createElement("div"),{className:"st",textContent:"Байршуулж байна…"});t.append(pv,st);
+    try{const b=await resize(f);const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":"image/jpeg"},body:b});const j=await r.json();if(!r.ok||!isImg(j.url))throw new Error(j.error||"fail");photos[k]=j.url;st.textContent="✓";setTimeout(()=>st.remove(),1200)}
+    catch(e){delete photos[k];st.textContent=String(e.message).includes("storage")?"Зураг хадгалах тохиргоо хийгдээгүй":"Алдаа гарлаа, дахин оролдоно уу"}
+    const x=Object.assign(document.createElement("button"),{type:"button",className:"x",textContent:"✕",ariaLabel:"Зураг устгах"});x.onclick=e=>{e.preventDefault();delete photos[k];pv.remove();x.remove();t.querySelector(".st")?.remove();inp.value=""};t.append(x)}});
+function gather(){return norm({k:$("iK").value,tt:$("iTt").value,h:$("iH").value,g:$("iG").value,d:$("iD").value,t:$("iT").value,v:$("iV").value,ad:$("iAd").value,
+  p:[...$("prog").children].map(r=>[r.children[0].value,r.children[1].value]),c:[...$("cols").querySelectorAll("input")].map(i=>i.value),dt:$("iDt").value,
+  on:$("iOn").value,ph:$("iPh").value,nt:$("iNt").value,r:$("iR").value,pl:$("iPl").checked,dr:$("iDr").value.split(/[,\n]/).map(x=>x.trim()),mu:$("iMu").checked,
+  im:{s:[0,1,2,3,4,5].map(i=>photos["s"+i])}})}
+function showMaker(){$("page").hidden=true;$("cover").hidden=true;$("banner").hidden=true;$("backEdit").hidden=true;$("music").hidden=true;$("make").hidden=false;$("bar").hidden=false;music(false);window.scrollTo(0,0)}
+$("preview").onclick=()=>{const I=gather();$("make").hidden=true;$("bar").hidden=true;render(I,{paid:false,demo:false});$("banner").textContent="УРЬДЧИЛСАН ХАРАГДАЦ · Баннер төлбөр төлсний дараа арилна";$("backEdit").hidden=false;cover(I)};
+$("backEdit").onclick=()=>{if(/[#&]demo/.test(location.hash))history.replaceState(null,"",location.pathname);showMaker()};
+$("buy").onclick=()=>{const I=gather();if(!I.tt){$("iTt").focus();return}if(!isDate(I.d)){$("iD").focus();return}openPay(enc(I))};
+$("copy").onclick=async()=>{const v=$("linkOut").value;try{if(navigator.share&&/Mobi|iPhone|Android/i.test(navigator.userAgent))await navigator.share({url:v,text:"Шинэ жилийн урилга ✨"});else{await navigator.clipboard.writeText(v);$("copy").textContent="Хуулсан ✓"}}catch(e){$("linkOut").select()}};
+function showLink(url){$("linkOut").value=url;$("open").href=url;$("out").classList.add("show");window.scrollTo(0,$("out").getBoundingClientRect().top+window.scrollY-120);try{localStorage.setItem("ny-last",url)}catch(e){}}
+
+// ── QPay ──
+let pay={mode:"off",prices:{ny:0}};
+fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.mode=="string"){pay=j;if(j.mode!="off"&&j.prices?.ny)$("buy").textContent=`Холбоос авах · ${(+j.prices.ny).toLocaleString("en-US")}₮`}}).catch(()=>{});
+let payTimer=null,payInv=null,payData="";
+async function checkPay(id,sim){try{const r=await fetch(`/api/qpay/check?id=${encodeURIComponent(id)}&product=ny&sign=${payData}${sim?"&simulate=1":""}`,{cache:"no-store"});const j=await r.json();
+  if(j.paid&&j.sig){clearInterval(payTimer);payInv=null;$("payS").textContent="Төлбөр амжилттай ✓ Баярлалаа!";setTimeout(()=>{$("pay").hidden=true;showLink(`${location.origin}${location.pathname}#d=${payData}&s=${j.sig}`)},900)}}catch(e){}}
+async function openPay(data){payData=data;
+  if(pay.mode=="off"){showLink(`${location.origin}${location.pathname}#d=${data}`);return}
+  $("pay").hidden=false;$("payT").textContent=`${(+pay.prices?.ny||0).toLocaleString("en-US")}₮`;$("payQR").hidden=true;$("banks").innerHTML="";$("payDemo").hidden=true;$("payS").textContent="Нэхэмжлэх үүсгэж байна…";
+  try{const r=await fetch("/api/qpay/invoice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product:"ny"})});const j=await r.json();if(!r.ok||!j.invoice_id)throw 0;payInv=j.invoice_id;
+    if(j.demo){$("payS").textContent="Демо горим: жинхэнэ мөнгө татагдахгүй.";$("payDemo").hidden=false;$("payDemo").onclick=()=>checkPay(j.invoice_id,true);return}
+    if(j.qr_image&&/^[A-Za-z0-9+/=]+$/.test(j.qr_image)){$("payQR").src="data:image/png;base64,"+j.qr_image;$("payQR").hidden=false}
+    for(const u of (j.urls||[])){if(!u.link||/^\s*(javascript|data):/i.test(u.link))continue;const a=document.createElement("a");a.href=u.link;if(/^https:\/\//.test(u.logo)){const im=document.createElement("img");im.src=u.logo;im.alt="";a.append(im)}a.append(Object.assign(document.createElement("span"),{textContent:u.description||u.name||"Банк"}));$("banks").append(a)}
+    $("payS").textContent="QR уншуулах эсвэл банкаа сонгоно уу.";const s0=Date.now();clearInterval(payTimer);
+    payTimer=setInterval(()=>{if(Date.now()-s0>15*60e3){clearInterval(payTimer);$("payS").textContent="Хугацаа дууслаа. Дахин оролдоно уу.";return}checkPay(j.invoice_id,false)},3000)}
+  catch(e){$("payS").textContent="Төлбөрийн систем түр ажиллахгүй байна."}}
+$("payX").onclick=()=>{clearInterval(payTimer);payInv=null;$("pay").hidden=true};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&payInv&&!$("pay").hidden)checkPay(payInv,false)});
+
+// ── start: #d=…&s=… guest · #demo sample · else builder ──
+function start(){const h=location.hash,m=h.match(/[#&]d=([A-Za-z0-9_-]{1,6000})/),s=(h.match(/[&]s=([A-Za-z0-9_-]{10,40})/)||[])[1];
+  $("make").hidden=true;$("bar").hidden=true;
+  if(m){const I=norm(dec(m[1]));if(!I.tt){showMaker();return}render(I,{paid:false,demo:false});cover(I);
+    fetch(`/api/verify?d=${m[1]}&s=${s||""}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){$("banner").hidden=true;$("mark").hidden=true}}).catch(()=>{});return}
+  const q=new URLSearchParams(h.slice(1));if(!q.has("demo")){showMaker();try{const last=localStorage.getItem("ny-last");if(last){$("linkOut").value=last;$("open").href=last;$("out").classList.add("show")}}catch(e){}return}
+  const mock=q.get("mock")=="1",at=q.get("at")||"cover";document.documentElement.classList.toggle("mock",mock);render(DEMO,{paid:false,demo:true});$("backEdit").hidden=mock;
+  if(mock&&at!="cover"){$("cover").hidden=true;$("page").hidden=false;const el=at=="top"?null:document.getElementById(at);requestAnimationFrame(()=>{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY);else window.scrollTo(0,0)});return}
+  cover(DEMO)}
+start();addEventListener("hashchange",start);
+}
+</script>
+</body>
+</html>
