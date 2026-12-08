@@ -76,7 +76,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .from{margin-top:auto;padding-top:10px;font-size:clamp(24px,7vw,30px);line-height:1.2}
 .from small{display:block;font:400 10px 'Tenor Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 .from span{padding:0 .25em}
-.logo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);margin-bottom:8px}
+.logo{width:62px;height:62px;border-radius:50%;object-fit:contain;padding:9px;background:radial-gradient(circle at 40% 35%,#fffaf0,#efe0c4);border:1.5px solid var(--gold);margin-bottom:8px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.slogo{position:absolute;left:24%;top:24%;width:52%;height:52%;background:linear-gradient(135deg,#5e3d10,#9a6b28 50%,#6e4a17);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(255,241,200,.75)) drop-shadow(0 -1px 0 rgba(90,55,15,.7))}
+.seal.lg .sst{display:none}
 .acts{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .acts button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(243,220,162,.55);color:var(--gold2);font:500 13px Inter,sans-serif;background:rgba(60,4,12,.45)}
 .acts .pri{background:linear-gradient(100deg,#b8873d,#f3d998 45%,#c3924a);color:#2a1a0c;border:0}
@@ -164,8 +166,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
       <path d="M50 2C60 1 68 6 77 9C88 15 95 25 97 37C100 50 98 62 92 73C85 85 74 94 60 97C47 100 33 98 22 91C11 84 4 72 2 59C0 45 3 32 11 21C20 10 33 3 50 2Z" fill="url(#gSeal)"/>
       <path d="M50 2C60 1 68 6 77 9C88 15 95 25 97 37C100 50 98 62 92 73C85 85 74 94 60 97C47 100 33 98 22 91C11 84 4 72 2 59C0 45 3 32 11 21C20 10 33 3 50 2Z" fill="#000" filter="url(#leaf)" opacity=".5"/>
       <circle cx="50" cy="50" r="33" fill="none" stroke="#8a5f22" stroke-width="2.5" opacity=".55"/><circle cx="50" cy="50" r="29" fill="#c79a4e" opacity=".35"/>
-      <path d="M50 26L56.5 43.5L75 44L60.5 55L66 73L50 62.5L34 73L39.5 55L25 44L43.5 43.5Z" fill="#e2bd75" stroke="#7a5420" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M50 26L56.5 43.5L75 44L60.5 55L50 48Z" fill="#fff1c8" opacity=".55"/></svg></button>
+      <path d="M50 26L56.5 43.5L75 44L60.5 55L66 73L50 62.5L34 73L39.5 55L25 44L43.5 43.5Z" class="sst" fill="#e2bd75" stroke="#7a5420" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="sst" d="M50 26L56.5 43.5L75 44L60.5 55L50 48Z" fill="#fff1c8" opacity=".55"/></svg><span class="slogo" id="sLogo" hidden></span></button>
   </div>
 
   <div class="cardW" id="cardW" hidden>
@@ -198,6 +200,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
   </fieldset>
   <fieldset><legend>Лого эсвэл зураг (заавал биш)</legend>
     <label class="tile" id="lTile"><span>+ Лого</span><input type="file" id="iL" accept="image/*" aria-label="Лого"></label>
+    <label class="chk"><input type="checkbox" id="iSl" checked> Лацан дээр лого тавих</label>
     <p class="hint2">Оруулбал картын ар талд алтан хүрээтэй дугуй зураг болж гарна.</p>
     <label class="chk"><input type="checkbox" id="iMu" checked> Хөгжимтэй</label>
   </fieldset>
@@ -226,7 +229,7 @@ const LOCAL=location.hostname==="localhost";
 const isImg=u=>typeof u=="string"&&(/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/invites\/[A-Za-z0-9._-]{1,120}$/.test(u)||(LOCAL&&/^http:\/\/localhost:9100\/blobs\/[A-Za-z0-9._-]{1,120}$/.test(u)));
 const NY=(()=>{const d=new Date();return d.getMonth()>=9?d.getFullYear()+1:d.getFullYear()})();
 function norm(j){j=j||{};const y=parseInt(j.y,10);
-  return{to:clean(j.to,40),k:clean(j.k,30),y:y>=2024&&y<=2100?y:NY,g:clean(j.g,300),f:clean(j.f,40),l:isImg(j.l)?j.l:"",mu:j.mu?1:0}}
+  return{to:clean(j.to,40),k:clean(j.k,30),y:y>=2024&&y<=2100?y:NY,g:clean(j.g,300),f:clean(j.f,40),l:isImg(j.l)?j.l:"",sm:isImg(j.sm)?j.sm:"",sl:j.sl?1:0,mu:j.mu?1:0}}
 const DEMO=norm({to:"Харилцагч танаа",k:"Шинэ оны мэнд",y:NY,g:"Өнгөрч буй онд бидэнтэй хамт байсанд чин сэтгэлээсээ баярлалаа. Шинэ онд танд эрүүл энх, аз жаргал, амжилт бүтээл ивээх болтугай!",f:"Номин Групп",mu:1});
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
 const rnd=seed=>()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -292,10 +295,12 @@ function dust(){if(RM)return;const c=$("fx"),x=c.getContext("2d");c.hidden=false
   (function f(t){const k=(t-t0)/7000;x.clearRect(0,0,W,H);if(k>1){c.hidden=true;return}x.globalAlpha=Math.min(1,(1-k)*2);
     for(const p of P){p.y+=p.v;p.s+=.03;x.fillStyle=p.r>2?"#fff1c8":"#d6ad62";x.beginPath();x.arc(p.x+Math.sin(p.s)*8,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)})(t0)}
 
+// the company logo pressed into the wax seal (a one-colour mask made in the builder)
+function sealLogo(url){const sl=$("seal"),m=$("sLogo");sl.classList.toggle("lg",!!url);m.hidden=!url;if(url)m.style.setProperty("--m",`url("${url}")`)}
 let CUR=null;
 function render(I,{paid,demo}){CUR=I;const who=clean(new URLSearchParams(location.hash.slice(1)).get("to"),40)||I.to;
   document.title=`${I.k} ${I.y}`;$("eTo").textContent=who;$("cK").textContent=I.k;$("cY").textContent=I.y;$("cDear").textContent="Эрхэм хүндэт "+who;$("cMsg").textContent=I.g;$("cFrom").textContent=I.f;
-  $("cLogo").hidden=!I.l;$("crest").style.display=I.l?"none":"";if(I.l)$("cLogo").src=I.l;
+  $("cLogo").hidden=!I.l;$("crest").style.display=I.l?"none":"";if(I.l)$("cLogo").src=I.l;sealLogo(I.sl?I.sm:"");
   $("mark").hidden=paid;$("mark").innerHTML="";$("mark").append(`${BRAND}-аар хийсэн · `,Object.assign(document.createElement("a"),{href:"/",textContent:"Өөрийн мэндчилгээг хийх"}));
   $("banner").hidden=paid;$("banner").textContent=demo?"ЖИШЭЭ МЭНДЧИЛГЭЭ":"ЗАГВАР · Төлбөр төлөгдөөгүй байна";$("music").hidden=!I.mu;
   $("reply").onclick=async()=>{const txt=`${I.f?I.f+" — ":""}Танд ч бас шинэ оны мэнд хүргэе! ✨`;try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);$("reply").textContent="Хуулсан ✓"}}catch(e){}};
@@ -310,11 +315,21 @@ const turn=()=>$("flip").classList.toggle("back");$("flip").onclick=turn;$("flip
 
 // ── builder ──
 $("iY").value=DEMO.y;$("iG").value=DEMO.g;let logo="";
+// the logo is stored twice: as-is for the card, and as a one-colour shape for pressing into the wax seal
+const toBlob=(c,t)=>new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),t,.88));
+const upBlob=async b=>{const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":b.type},body:b});const j=await r.json();if(!r.ok||!isImg(j.url))throw new Error(j.error||"fail");return j.url};
+function sealMask(im){const k=Math.min(1,240/Math.max(im.width,im.height)),W=Math.max(1,Math.round(im.width*k)),H=Math.max(1,Math.round(im.height*k)),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(im,0,0,W,H);
+  const d=x.getImageData(0,0,W,H),a=d.data;let clear=0;for(let i=3;i<a.length;i+=4)if(a[i]<200)clear++;const own=clear>a.length/4*.04;
+  // transparent logos keep their own shape; logos on a white box keep only their dark parts
+  for(let i=0;i<a.length;i+=4){const L=.3*a[i]+.59*a[i+1]+.11*a[i+2];a[i+3]=own?a[i+3]:Math.max(0,Math.min(255,(232-L)*2));a[i]=a[i+1]=a[i+2]=0}x.putImageData(d,0,0);return c}
+let smask="";
 $("iL").onchange=async()=>{const f=$("iL").files[0],t=$("lTile");if(!f)return;t.querySelectorAll("img,.st").forEach(e=>e.remove());const pv=Object.assign(document.createElement("img"),{src:URL.createObjectURL(f),alt:""});const st=Object.assign(document.createElement("div"),{className:"st",textContent:"Байршуулж байна…"});t.append(pv,st);
-  try{const b=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(x=>x?ok(x):no(),"image/jpeg",.88)};im.onerror=no;im.src=u});
-    const r=await fetch("/api/upload",{method:"POST",headers:{"Content-Type":"image/jpeg"},body:b});const j=await r.json();if(!r.ok||!isImg(j.url))throw new Error(j.error||"fail");logo=j.url;st.textContent="✓";setTimeout(()=>st.remove(),1200)}
-  catch(e){logo="";st.textContent=String(e.message).includes("storage")?"Тохиргоо хийгдээгүй":"Алдаа гарлаа"}};
-function gather(){return norm({to:$("iTo").value,k:$("iK").value,y:$("iY").value,g:$("iG").value,f:$("iF").value,l:logo,mu:$("iMu").checked})}
+  const png=/png|webp|gif|svg/.test(f.type);logo="";smask="";
+  try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();
+    const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    const [u1,u2]=await Promise.all([upBlob(await toBlob(c,png?"image/png":"image/jpeg")),upBlob(await toBlob(sealMask(im),"image/png"))]);logo=u1;smask=u2;st.textContent="✓";setTimeout(()=>st.remove(),1200)}
+  catch(e){logo="";smask="";st.textContent=String(e.message).includes("storage")?"Тохиргоо хийгдээгүй":"Алдаа гарлаа"}};
+function gather(){return norm({to:$("iTo").value,k:$("iK").value,y:$("iY").value,g:$("iG").value,f:$("iF").value,l:logo,sm:smask,sl:$("iSl").checked,mu:$("iMu").checked})}
 function showMaker(){document.body.classList.add("making");$("make").hidden=false;$("bar").hidden=false;$("banner").hidden=true;$("backEdit").hidden=true;$("music").hidden=true;music(false);window.scrollTo(0,0)}
 function hideMaker(){document.body.classList.remove("making");$("make").hidden=true;$("bar").hidden=true}
 $("preview").onclick=()=>{const I=gather();hideMaker();render(I,{paid:false,demo:false});$("banner").textContent="УРЬДЧИЛСАН ХАРАГДАЦ · Баннер төлбөр төлсний дараа арилна";$("backEdit").hidden=false;$("backEdit").textContent="← Засах"};
