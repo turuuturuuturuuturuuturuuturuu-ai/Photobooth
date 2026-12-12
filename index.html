@@ -51,9 +51,19 @@ nav a:hover{color:var(--ink)}
 /* catalog cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{background:var(--card);border-radius:28px;padding:22px 22px 24px;display:flex;flex-direction:column;position:relative}
-.badge{position:absolute;top:16px;right:16px;z-index:5;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:500 12px 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:#3b352f;
-  background:radial-gradient(circle at 30% 25%,#fff,#e4d6b7 45%,#c3a974 80%,#a88d57);box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.badge.hit{background:radial-gradient(circle at 30% 25%,#fff,#dcdcdc 45%,#b9b9b9 80%,#9a9a9a)}
+/* badge: round metal medal — gold for "Шинэ", silver for "Хит" */
+.badge{position:absolute;top:14px;right:14px;z-index:5;width:62px;height:62px;display:grid;place-items:center;transform:rotate(-12deg);
+  font:700 11px/1 Montserrat,Inter,sans-serif;letter-spacing:.02em;color:#7a5418;text-shadow:0 1px 0 rgba(255,244,214,.75),0 -1px 0 rgba(90,55,10,.35);
+  filter:drop-shadow(0 6px 8px rgba(60,40,10,.28)) drop-shadow(0 1px 1px rgba(0,0,0,.2));
+  --hex:circle(50%);
+  --rim:linear-gradient(140deg,#fff1c4 0%,#d9a64b 28%,#9c6a22 48%,#f3d58c 66%,#8a5a1c 100%);
+  --face:radial-gradient(circle at 34% 28%,#fff3cf 0%,#f0cf86 26%,#d4a14a 58%,#b07a2c 100%)}
+.badge::before,.badge::after{content:"";position:absolute;clip-path:var(--hex);z-index:-1}
+.badge::before{inset:0;background:var(--rim)}
+.badge::after{inset:5px;background:var(--face);box-shadow:inset 0 2px 3px rgba(255,255,255,.6)}
+.badge.hit{color:#5d6168;text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(40,44,50,.3);
+  --rim:linear-gradient(140deg,#ffffff 0%,#c4c8ce 28%,#868c94 48%,#eef0f3 66%,#7b8189 100%);
+  --face:radial-gradient(circle at 34% 28%,#ffffff 0%,#e8eaed 28%,#c3c7cc 60%,#9aa0a7 100%)}
 .mock{position:relative;height:340px;margin-bottom:18px;display:block;text-decoration:none}
 .phone{position:absolute;bottom:0;width:38%;aspect-ratio:9/19.3;border-radius:20px;background:#111;padding:4px;box-shadow:0 12px 26px rgba(0,0,0,.18)}
 .phone .scr{width:100%;height:100%;border-radius:16px;overflow:hidden;background:var(--white);position:relative}
