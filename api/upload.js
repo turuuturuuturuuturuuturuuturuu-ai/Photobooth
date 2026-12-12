@@ -5,7 +5,11 @@ const TYPES = { jpg: [0xff, 0xd8, 0xff], png: [0x89, 0x50, 0x4e, 0x47], webp: [0
 const MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
 function kind(buf) {
-  for (const [k, sig] of Object.entries(TYPES)) if (sig.every((b, i) => buf[i] === b)) return k;
+  for (const [k, sig] of Object.entries(TYPES)) if (sig.every((b, i) => buf[i] === b)) {
+    // "RIFF" alone also matches WAV/AVI files — a WebP has "WEBP" at bytes 8–11
+    if (k === "webp" && buf.toString("ascii", 8, 12) !== "WEBP") return null;
+    return k;
+  }
   return null;
 }
 async function readBody(req) {

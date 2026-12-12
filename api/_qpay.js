@@ -40,12 +40,14 @@ async function token() {
   return cache.token;
 }
 
-async function qpay(path, body, method = "POST") {
+async function qpay(path, body, method = "POST", retried = false) {
   const r = await fetch(BASE + path, {
     method,
     headers: { Authorization: "Bearer " + (await token()), "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
   });
+  // token expired or revoked early → get a fresh one and try once more
+  if (r.status === 401 && !retried) { cache = { token: null, exp: 0 }; return qpay(path, body, method, true); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j && (j.message || j.error_code)) || "QPay error " + r.status);
   return j;
@@ -55,9 +57,15 @@ async function qpay(path, body, method = "POST") {
 const crypto = require("crypto");
 const SECRET = process.env.SIGN_SECRET || PASS || "demo-only-secret";
 const sign = data => crypto.createHmac("sha256", SECRET).update(String(data)).digest("base64url").slice(0, 24);
+const sha = data => crypto.createHash("sha256").update(String(data)).digest("base64url");
+// Products whose links get signed after payment (everything except the 24h "premium" unlock).
+const SIGNED = Object.keys(PRICES).filter(k => k !== "premium");
+// Ties one invoice to one product + one invitation, so a paid invoice can't sign a dearer product or other invitations.
+const bindFor = (invoiceId, product, data) => sign("bind:" + invoiceId + ":" + product + ":" + sha(data));
+const validData = d => typeof d === "string" && /^[A-Za-z0-9_-]{1,6000}$/.test(d);
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
 const send = (res, code, obj) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(obj)); };
 const validId = id => typeof id === "string" && /^[A-Za-z0-9_-]{6,80}$/.test(id);
 
-module.exports = { BASE, INVOICE_CODE, PRICE, PRICES, NAMES, HOURS, mode, qpay, send, validId, sign, same };
+module.exports = { BASE, INVOICE_CODE, PRICE, PRICES, NAMES, HOURS, SIGNED, mode, qpay, send, validId, validData, sign, same, bindFor };

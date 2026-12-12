@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f4ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&family=Prata&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&family=Prata&family=Manrope:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#f7f4ee;--card:#efebe4;--ink:#1d1b19;--soft:#77706a;--line:#e2dcd2;--white:#fbfaf7}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -106,6 +106,41 @@ footer .wrap{display:grid;gap:22px;grid-template-columns:1.2fr 1fr 1fr}
 footer h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;font-weight:500}
 footer a{display:block;text-decoration:none;margin:6px 0}
 footer small{display:block;color:var(--soft);font-size:12px;margin-top:12px}
+
+/* New Year promo banner (hero image: /img/ny-globe.webp, made with Higgsfield) */
+.nyb{position:relative;overflow:hidden;border-radius:28px;margin:6px 0 10px;min-height:640px;color:#f6ead2;isolation:isolate;
+  background:radial-gradient(ellipse 60% 70% at 50% 62%,#c3121d 0%,#8d0a14 38%,#4a050b 78%,#2a0306 100%)}
+.nyb::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.18;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nyb canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.nyb .ttl{position:relative;z-index:1;margin:0;padding:42px 3% 0;text-align:center;font:700 clamp(56px,10vw,150px)/.95 Montserrat,Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:#fff;
+  text-shadow:0 6px 30px rgba(60,0,6,.35)}
+/* lettering image (white on black): "screen" drops the black. No z-index on the title, or the blend can't see the red behind it */
+.nyb .ttl{z-index:auto}
+.nyb .ttl img{display:block;width:min(64%,820px);height:auto;margin:-1% auto 0;mix-blend-mode:screen}
+@media(max-width:760px){.nyb .ttl img{width:100%;margin:0 auto -6%}}
+.nyb .globe{position:absolute;z-index:2;left:50%;bottom:-13%;width:min(48%,500px);aspect-ratio:1;transform:translateX(-50%);
+  -webkit-mask:radial-gradient(closest-side,#000 80%,transparent 100%);mask:radial-gradient(closest-side,#000 80%,transparent 100%)}
+.nyb .globe img{width:100%;height:100%;object-fit:cover;display:block}
+.nyb .lede{position:absolute;z-index:3;left:5%;top:52%;max-width:270px;font:400 clamp(17px,1.7vw,21px)/1.35 Inter,sans-serif;color:#fbefdc}
+.nyb .lede small{display:block;margin-top:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e8b9a6}
+.nyb .buy{position:absolute;z-index:3;left:5%;bottom:34px;display:grid;gap:2px;text-decoration:none;color:#fbefdc}
+.nyb .buy span{font:400 14px Inter,sans-serif;color:#d9a99a}
+.nyb .buy b{display:flex;align-items:center;gap:10px;font:500 22px Manrope,Inter,sans-serif;font-variant-numeric:lining-nums}
+.nyb .buy svg{width:20px;height:20px}
+.nyb .play{position:absolute;z-index:3;right:5%;bottom:22%;display:flex;align-items:center;gap:16px;text-decoration:none;color:#fbefdc;font:500 13px/1.35 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.nyb .play i{position:relative;flex:none;width:62px;height:62px;border-radius:50%;background:#fbefdc;color:#7a0912;display:grid;place-items:center;font-style:normal}
+.nyb .play i::before,.nyb .play i::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(251,239,220,.25)}
+.nyb .play i::after{inset:-46px;border-color:rgba(251,239,220,.12)}
+.nyb .play:hover i{transform:scale(1.06)}.nyb .play i{transition:transform .2s}
+.nyb .play svg{width:18px;height:18px;margin-left:3px}
+.nyb .x{position:absolute;z-index:5;top:14px;right:14px;width:40px;height:40px;border-radius:50%;color:#fbefdc;font-size:18px;opacity:.6}
+.nyb .x:hover{opacity:1}
+@media(max-width:760px){
+  .nyb{min-height:0;padding-bottom:28px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .nyb .ttl{padding-top:34px;white-space:normal;font-size:clamp(44px,15vw,76px);line-height:1}
+  .nyb .globe{position:relative;left:auto;bottom:auto;transform:none;width:86%;margin:-14% auto -4%}
+  .nyb .lede,.nyb .buy,.nyb .play{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:none;margin:8px 20px 0}
+  .nyb .buy{justify-items:center;margin-top:18px}.nyb .play{margin-top:30px}.nyb .play i{width:52px;height:52px}.nyb .play i::after{inset:-34px}}
 </style>
 </head>
 <body>
@@ -121,6 +156,17 @@ footer small{display:block;color:var(--soft);font-size:12px;margin-top:12px}
     <div class="k">Дижитал урилга</div>
     <h1>Цахим урилгын <em>каталог</em></h1>
     <p>Загвараа сонгоод өөрөө бөглөнө. Төлбөрөө төлмөгц урилгын холбоос шууд гарна — зочиддоо Messenger, Instagram-аар илгээхэд бэлэн.</p>
+  </section>
+
+  <!-- New Year promo banner: shown until NY_UNTIL (see script) -->
+  <section class="nyb" id="nyb" aria-label="Шинэ жилийн урамшуулал">
+    <canvas id="nybSnow" aria-hidden="true"></canvas>
+    <h2 class="ttl"><img src="/img/ny-title.webp" alt="Шинэ оны мэнд" onerror="this.replaceWith(this.alt)"></h2>
+    <div class="globe"><img src="/img/ny-globe.webp" alt="Цасан бөмбөлөг доторх монгол гэр" width="1024" height="1024" fetchpriority="high"></div>
+    <p class="lede">Хамт олон, найз нөхөддөө шинэ жилийн урилга, 3D мэндчилгээ илгээгээрэй<small>Цахим · 5 минутад бэлэн</small></p>
+    <a class="buy" href="/card/"><span>3D мэндчилгээ</span><b><em id="nybPrice" style="font-style:normal">9,900 ₮</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></b></a>
+    <a class="play" href="/ny/#demo"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></i><span>Шинэ жилийн<br>урилгын демо</span></a>
+    <button class="x" id="nybX" aria-label="Баннер хаах">✕</button>
   </section>
 
   <div class="tools" id="catalog">
@@ -250,6 +296,22 @@ if(CONTACT.instagram)links.push(`<a href="https://instagram.com/${enc(CONTACT.in
 if(CONTACT.tiktok)links.push(`<a href="https://www.tiktok.com/@${enc(CONTACT.tiktok)}" target="_blank" rel="noopener">TikTok</a>`);
 if(CONTACT.phone)links.push(`<a href="tel:${CONTACT.phone.replace(/[^0-9+]/g,"")}">${CONTACT.phone.replace(/[<>&]/g,"")}</a>`);
 if(links.length)soc.innerHTML=links.join("");
+
+// ── New Year banner: falling snow, live price, hides itself after NY_UNTIL or when closed ──
+{const NY_UNTIL=new Date("2027-01-10T00:00:00+08:00"),b=document.getElementById("nyb");
+ let closed=false;try{closed=localStorage.getItem("nyb-x")==="2027"}catch(e){}
+ if(Date.now()>NY_UNTIL||closed)b.remove();
+ else{document.getElementById("nybX").onclick=()=>{try{localStorage.setItem("nyb-x","2027")}catch(e){}b.remove()};
+  const cv=document.getElementById("nybSnow"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,P=[],on=true;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1),r=b.getBoundingClientRect();W=cv.width=r.width*d;H=cv.height=r.height*d;
+    P=Array.from({length:Math.round(r.width*r.height/2600)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()<.8?.5+Math.random():1.4+Math.random()*1.4)*d,v:(10+Math.random()*26)*d,p:Math.random()*6.3}))};
+  const draw=t=>{x.clearRect(0,0,W,H);x.fillStyle="#fff6ea";for(const p of P){x.globalAlpha=.35+.5*(p.r/(3*(devicePixelRatio||1)));x.beginPath();x.arc(p.x+Math.sin(t/1200+p.p)*6,p.y,p.r,0,6.3);x.fill()}};
+  let last=0;const step=t=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(on){for(const p of P){p.y+=p.v*dt;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}}draw(t)}requestAnimationFrame(step)};
+  // keep the one-line title inside the banner whatever font loads (desktop only; phones wrap it)
+  const ttl=b.querySelector(".ttl"),fit=()=>{ttl.style.fontSize="";if(getComputedStyle(ttl).whiteSpace!="nowrap")return;let f=parseFloat(getComputedStyle(ttl).fontSize);while(ttl.scrollWidth>ttl.clientWidth&&f>40){f-=2;ttl.style.fontSize=f+"px"}};
+  fit();document.fonts&&document.fonts.ready.then(fit);addEventListener("resize",fit);
+  size();addEventListener("resize",size);new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(b);rm?draw(0):requestAnimationFrame(step);
+  fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{const v=c&&c.prices&&+c.prices.card;if(v)document.getElementById("nybPrice").textContent=v.toLocaleString("en-US")+" ₮"}).catch(()=>{})}}
 </script>
 </body>
 </html>

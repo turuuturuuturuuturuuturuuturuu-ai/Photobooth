@@ -656,14 +656,17 @@ $("copy").onclick=async()=>{const v=$("linkOut").value;try{if(navigator.share&&/
 function showLink(url){$("linkOut").value=url;$("open").href=url;$("out").classList.add("show");$("out").scrollIntoView({behavior:"smooth",block:"center"});try{localStorage.setItem("tmpl-last",url)}catch(e){}}
 
 let pay={mode:"off",prices:{}};
-fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.mode=="string"){pay=j;if(j.mode!="off"&&j.prices?.[PRODUCT])$("buy").textContent=`Холбоос авах · ${(+j.prices[PRODUCT]).toLocaleString("en-US")}₮`}}).catch(()=>{});
-let payTimer=null,payInv=null,payData="";
-async function checkPay(id,sim){try{const r=await fetch(`/api/qpay/check?id=${encodeURIComponent(id)}&product=${PRODUCT}&sign=${payData}${sim?"&simulate=1":""}`,{cache:"no-store"});const j=await r.json();
+fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.mode=="string"){pay={...j,loaded:true};if(j.mode!="off"&&j.prices?.[PRODUCT])$("buy").textContent=`Холбоос авах · ${(+j.prices[PRODUCT]).toLocaleString("en-US")}₮`}}).catch(()=>{});
+let payTimer=null,payInv=null,payData="",payBind="";
+async function checkPay(id,sim){try{const r=await fetch(`/api/qpay/check?id=${encodeURIComponent(id)}&product=${PRODUCT}&sign=${payData}&bind=${encodeURIComponent(payBind)}${sim?"&simulate=1":""}`,{cache:"no-store"});const j=await r.json();
   if(j.paid&&j.sig){clearInterval(payTimer);payInv=null;$("payS").textContent="Төлбөр амжилттай ✓ Баярлалаа!";setTimeout(()=>{$("pay").hidden=true;showLink(`${location.origin}${location.pathname}#d=${payData}&s=${j.sig}`)},900)}}catch(e){}}
-async function openPay(data){payData=data;
+async function openPay(data){payData=data;payBind="";
+  // settings not loaded yet: ask again. No /api at all → free links; network error → don't hand out an unpaid link
+  if(!pay.loaded){try{const r=await fetch("/api/config",{cache:"no-store"});const j=r.ok?await r.json().catch(()=>null):null;pay=j&&typeof j.mode=="string"?{...j,loaded:true}:{mode:"off",prices:{},loaded:true}}
+    catch(e){$("pay").hidden=false;$("payQR").hidden=true;$("banks").innerHTML="";$("payDemo").hidden=true;$("payT").textContent="";$("payS").textContent="Сервертэй холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.";return}}
   if(pay.mode=="off"){showLink(`${location.origin}${location.pathname}#d=${data}`);return}
   $("pay").hidden=false;$("payT").textContent=`${(+pay.prices?.[PRODUCT]||0).toLocaleString("en-US")}₮`;$("payQR").hidden=true;$("banks").innerHTML="";$("payDemo").hidden=true;$("payS").textContent="Нэхэмжлэх үүсгэж байна…";
-  try{const r=await fetch("/api/qpay/invoice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product:PRODUCT})});const j=await r.json();if(!r.ok||!j.invoice_id)throw 0;payInv=j.invoice_id;
+  try{const r=await fetch("/api/qpay/invoice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product:PRODUCT,data})});const j=await r.json();if(!r.ok||!j.invoice_id||!j.bind)throw 0;payInv=j.invoice_id;payBind=j.bind;
     if(j.demo){$("payS").textContent="Демо горим: жинхэнэ мөнгө татагдахгүй.";$("payDemo").hidden=false;$("payDemo").onclick=()=>checkPay(j.invoice_id,true);return}
     if(j.qr_image&&/^[A-Za-z0-9+/=]+$/.test(j.qr_image)){$("payQR").src="data:image/png;base64,"+j.qr_image;$("payQR").hidden=false}
     for(const u of (j.urls||[])){if(!u.link||/^\s*(javascript|data):/i.test(u.link))continue;const a=document.createElement("a");a.href=u.link;if(/^https:\/\//.test(u.logo)){const im=document.createElement("img");im.src=u.logo;im.alt="";a.append(im)}a.append(Object.assign(document.createElement("span"),{textContent:u.description||u.name||"Банк"}));$("banks").append(a)}
