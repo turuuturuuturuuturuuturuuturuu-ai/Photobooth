@@ -89,6 +89,66 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .ctl{position:fixed;z-index:55;bottom:max(16px,env(safe-area-inset-bottom));height:46px;border-radius:999px;border:1px solid var(--line);background:rgba(60,6,12,.6);color:var(--cream);display:grid;place-items:center}
 #music{right:16px;width:46px}#backEdit{left:16px;padding:0 16px;font:500 13px Inter,sans-serif}.ctl svg{width:16px;height:16px}
 .mark{font:400 12px Inter,sans-serif;color:var(--soft);margin-top:14px;text-align:center}.mark a{color:var(--cream)}
+
+/* ── photo look (Higgsfield images in /card/img/). Turned on by script only once all four have loaded;
+      until then the clean drawn look above shows. ── */
+.img .scene{background:#5a0a12 url(img/bg.webp) center/cover no-repeat}
+.img .scene::after{display:none}
+.img .scene>svg{display:none}
+.img .paper{background:#8c1520 url(img/env.webp) center/100% 100% no-repeat}
+.img .env .flap{background-size:100% 303%;background-position:50% 0;filter:brightness(1.08)}
+.img .env .flap::after{background:linear-gradient(90deg,transparent,rgba(240,205,140,.45),transparent)}
+.img #wreath{display:none}
+.img .env .to{top:60%}
+.img .env .to b{color:#f6e2b0;text-shadow:0 1px 2px rgba(50,0,6,.8),0 0 14px rgba(90,6,16,.9)}
+.img .velvet{background:#f6f0e4 url(img/face.webp) center/100% 100% no-repeat}
+.img .face{box-shadow:0 22px 40px rgba(25,0,4,.45)}
+.img .face>svg.deco{display:none}
+.img .slot svg{display:none}
+.img.imgseal .seal{width:23%;background:url(img/seal.webp) center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(40,0,6,.45))}
+.img.imgseal .seal::after{inset:-4px}
+.img.imgseal .seal svg{opacity:0}
+/* the sender's initial, pressed into the blank centre of the wax seal */
+.seal{container-type:inline-size}
+.sini{display:none;position:absolute;inset:0;place-items:center;padding-top:3%;font:400 38cqw/1 Prata,Georgia,serif;color:rgba(118,78,40,.7);
+  text-shadow:0 .6cqw 0 rgba(255,243,222,.75),0 -.5cqw 0 rgba(92,56,22,.35);pointer-events:none}
+.img.imgseal .seal:not(.lg) .sini{display:grid}
+.img.imgseal .slogo{background:rgba(120,80,42,.6);filter:drop-shadow(0 .6cqw 0 rgba(255,243,222,.7))}
+.img .flipper .face{color:#5c0d16}
+.img .flipper .foil,.img .flipper .msg,.img .flipper .from span{color:#5c0d16}
+.img .flipper .f-yr{color:#a8813f}
+.img .flipper .dear,.img .flipper .from small,.img .flipper .f-hint{color:#9a7a5e}
+.img .env .foil{color:#f1d9a2}
+.img .face .fstar,.img .crest{fill:#b8913f}
+.img .from{border-top-color:rgba(168,129,63,.35)}
+.img .logo{background:transparent}
+
+/* ── photo scene: the user's own photo of the envelopes on the star chart is the opening screen.
+      The name sits in the floral oval of the front envelope (tilted with it); the gold star sticker is the button. ── */
+.hero{display:none}
+.scene3 .env{position:fixed;inset:0;width:auto;aspect-ratio:auto;transform:none;display:grid;place-items:center;overflow:hidden;z-index:2}
+.scene3 .env>.slot,.scene3 .env>.body,.scene3 .env>.flap{display:none}
+.scene3 .hero{--hw:108vw;display:block;position:absolute;left:50%;top:50%;width:var(--hw);margin:calc(var(--hw)/-2) 0 0 calc(var(--hw)/-2);container-type:inline-size;max-width:none;aspect-ratio:1;flex:none;transition:transform 1.6s cubic-bezier(.5,0,.2,1),opacity .9s ease,filter .9s}
+@media (min-aspect-ratio:1/1){.scene3 .hero{--hw:max(100vw,100vh)}}
+/* phones: the square photo is wider than tall-screen crops allow, so it fades into the background above and below */
+@media (max-aspect-ratio:1/1){.scene3 .hero img{-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}}
+.scene3 .hero img{display:block;width:100%;height:100%}
+.hname{position:absolute;left:37.4%;top:55.2%;width:30%;transform:translate(-50%,-50%) rotate(34deg);text-align:center;color:#f3dca6;pointer-events:none;
+  text-shadow:0 1px 1px rgba(40,0,6,.7),0 0 10px rgba(70,4,12,.8)}
+.hname small{display:block;font:500 max(6px,.95cqw) Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.85}
+.hname b{display:block;font:400 max(11px,2.5cqw)/1.15 Prata,Georgia,serif;margin-top:.4em}
+/* the seal button sits right on the gold sticker in the photo */
+.scene3 .seal{position:absolute;left:auto;top:auto;width:auto;transform:none;filter:none;background:none!important;z-index:3}
+.scene3 .seal>svg,.scene3 .seal .sini{display:none!important}
+.scene3 .seal{inset:auto}
+.scene3 .seal.sp{left:var(--sx);top:var(--sy);width:var(--sw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.scene3 .seal::after{inset:-8px;border-color:rgba(255,226,160,.8)}
+.scene3 .slogo{left:22%;top:22%;width:56%;height:56%;background:rgba(120,70,20,.55)}
+.scene3 .env.open .hero{transform:scale(1.25);filter:brightness(.6)}
+.scene3 .env.open .seal{transform:translate(-50%,-50%) scale(1.4);opacity:0}
+.scene3 .env.gone{transform:none;opacity:1}.scene3 .env.gone .hero{opacity:0}
+.scene3 .stage{padding-top:56px}
+.scene3 .hint{bottom:max(84px,calc(env(safe-area-inset-bottom) + 70px));z-index:4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .making{overflow:auto}.making .stage,.making .hint{display:none!important}
 .make{position:relative;z-index:5;max-width:560px;margin:0 auto;padding:28px 18px 130px;font-family:Inter,sans-serif;font-size:15px}
@@ -160,13 +220,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 
 <main class="stage">
   <div class="env" id="env">
+    <div class="hero" aria-hidden="true"><img src="img/scene.webp" alt="" width="1600" height="1600" decoding="async"><div class="hname"><small>Эрхэм хүндэт</small><b id="hTo"></b></div></div>
     <div class="slot velvet" id="slot"></div>
     <div class="body paper"><svg id="wreath" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="to"><b class="foil" id="eTo"></b></div></div>
     <div class="flap paper"></div>
     <button class="seal" id="seal" aria-label="Мэндчилгээг нээх"><svg viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="48" fill="#f4e8cf"/><circle cx="50" cy="50" r="40" fill="none" stroke="#8c1520" stroke-width="1.2" opacity=".55"/>
-      <use href="#star" class="sst" x="32" y="32" width="36" height="36" fill="#8c1520"/></svg><span class="slogo" id="sLogo" hidden></span></button>
+      <use href="#star" class="sst" x="32" y="32" width="36" height="36" fill="#8c1520"/></svg><span class="slogo" id="sLogo" hidden></span><span class="sini" id="sIni" aria-hidden="true"></span></button>
   </div>
 
   <div class="cardW" id="cardW" hidden>
@@ -257,6 +318,16 @@ async function askGyro(){try{if(typeof DeviceOrientationEvent!="undefined"&&Devi
 if(!(typeof DeviceOrientationEvent!="undefined"&&DeviceOrientationEvent.requestPermission))addEventListener("deviceorientation",onOri);
 let idle=0,odd=0,busyTurn=0;const fine=matchMedia("(pointer:fine)").matches;(function drift(){odd^=1;if(odd&&!gyro&&!RM&&!fine&&!busyTurn&&!root.classList.contains("mock")){idle+=.024;tilt(Math.sin(idle)*.6,Math.cos(idle*.7)*.4)}requestAnimationFrame(drift)})();
 
+
+// switch to the photo look only when every image is really there
+(()=>{const ld=n=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src="img/"+n+".webp"});
+  Promise.all(["bg","env","face"].map(ld)).then(()=>root.classList.add("img")).catch(()=>{});
+  ld("seal").then(()=>root.classList.add("imgseal")).catch(()=>{})})();
+
+// photo scene (img/scene.webp): the seal button follows the gold sticker at (62.4%, 41.4%) of the photo
+(()=>{const i=new Image();i.onload=()=>{root.classList.add("scene3");place();addEventListener("resize",place)};i.src="img/scene.webp";
+  function place(){const h=document.querySelector(".hero"),e=$("env"),sl=$("seal");if(!h)return;if(sl.parentNode!==h)h.append(sl);sl.classList.add("sp");
+    sl.style.setProperty("--sx","62.4%");sl.style.setProperty("--sy","41.4%");sl.style.setProperty("--sw","5.8%")}})();
 // ── music: original bell arpeggio ──
 let actx=null,mOn=false,mTimer=null;const CH=[[64,67,71,76],[62,66,69,74],[60,64,67,72],[62,67,71,74]];
 function note(m,t,dur){for(const [mul,v] of [[1,.07],[2,.025],[3,.012]]){const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=440*Math.pow(2,(m-69)/12)*mul;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.05)}}
@@ -275,8 +346,8 @@ function dust(){if(RM)return;const c=$("fx"),x=c.getContext("2d");c.hidden=false
 function sealLogo(url){const sl=$("seal"),m=$("sLogo");sl.classList.toggle("lg",!!url);m.hidden=!url;if(url)m.style.setProperty("--m",`url("${url}")`)}
 let CUR=null;
 function render(I,{paid,demo}){CUR=I;const who=clean(new URLSearchParams(location.hash.slice(1)).get("to"),40)||I.to;
-  document.title=`${I.k} ${I.y}`;$("eTo").textContent=who;$("cK").textContent=I.k;$("cY").textContent=I.y;$("cDear").textContent="Эрхэм хүндэт "+who;$("cMsg").textContent=I.g;$("cFrom").textContent=I.f;
-  $("cLogo").hidden=!I.l;$("crest").style.display=I.l?"none":"";if(I.l)$("cLogo").src=I.l;sealLogo(I.sl?I.sm:"");
+  document.title=`${I.k} ${I.y}`;$("eTo").textContent=who;$("hTo").textContent=who;$("cK").textContent=I.k;$("cY").textContent=I.y;$("cDear").textContent="Эрхэм хүндэт "+who;$("cMsg").textContent=I.g;$("cFrom").textContent=I.f;
+  $("sIni").textContent=(I.f||I.k||"Ш").trim().charAt(0).toUpperCase();$("cLogo").hidden=!I.l;$("crest").style.display=I.l?"none":"";if(I.l)$("cLogo").src=I.l;sealLogo(I.sl?I.sm:"");
   $("mark").hidden=paid;$("mark").innerHTML="";$("mark").append(`${BRAND}-аар хийсэн · `,Object.assign(document.createElement("a"),{href:"/",textContent:"Өөрийн мэндчилгээг хийх"}));
   $("banner").hidden=paid;$("banner").textContent=demo?"ЖИШЭЭ МЭНДЧИЛГЭЭ":"ЗАГВАР · Төлбөр төлөгдөөгүй байна";$("music").hidden=!I.mu;
   $("reply").onclick=async()=>{const txt=`${I.f?I.f+" — ":""}Танд ч бас шинэ оны мэнд хүргэе! ✨`;try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);$("reply").textContent="Хуулсан ✓"}}catch(e){}};
